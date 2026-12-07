@@ -515,7 +515,7 @@ async function loadData(){let j=null;try{const r=await fetch('templates.json',{c
  if(!j||!Array.isArray(j.templates)||!j.templates.length)j={categories:[],photos:[],templates:[{id:'t0',n:'기본',color:'생일 핑크',font:1,tc:0,sh:'shadow',fr:'none',fx:'confetti',stk:[]}]};
  FEAT=j.featured||[];PHOTOS=j.photos||[];TPL=j.templates;OCCS=j.occasions||[];STYS=(j.styles||[]).filter(s=>s.id!=='new');BG=[...PHOTOS,...COLORS,{n:'기본 컬러',custom:1}];CI=BG.length-1;URL_=BG.map(b=>b.custom?'':b.f?`ph/${b.f}.jpg`:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(b.sv()));ccSet()}
 let CI=-1;function ccSet(){const c=/^#[0-9a-f]{6}$/i.test(S.cc||'')?S.cc:'#ff6b9a';S.cc=c;if(CI>=0)URL_[CI]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="${c}"/></svg>`)}
-function applyTpl(i){const t=TPL[i];if(!S.bgmSet||!bgmOk(S.bgm))S.bgm=OCC_BGM[(t.occ||[])[0]]||'lofi';Object.assign(S,{bg:tplBg(t),fx:t.fx,font:t.font,tc:t.tc,sh:t.sh,fr:t.fr,stk:JSON.parse(JSON.stringify(t.stk)),tpl:i})}
+function applyTpl(i){const t=TPL[i];if(!S.bgmSet||!bgmOk(S.bgm))S.bgm=OCC_BGM[(t.occ||[])[0]]||'lofi';Object.assign(S,{bg:tplBg(t),fx:t.fx,font:t.font,tc:t.tc,sh:t.sh,fr:S.fr||'none',stk:S.stk||[],tpl:i})}
 
 /* ---------- 꾸미기 데이터 ---------- */
 const FX=[{k:'none',n:'없음',i:'✕'},{k:'snow',n:'눈',i:'❄️'},{k:'confetti',n:'꽃가루',i:'🎊'},{k:'spark',n:'반짝이',i:'✨'},{k:'heart',n:'하트',i:'💗'},{k:'bubble',n:'거품',i:'🫧'},{k:'star',n:'별똥별',i:'🌠'},{k:'money',n:'돈비',i:'💸'},{k:'gold',n:'골드 가루',i:'✨',p:1},{k:'bokeh',n:'보케 조명',i:'🔆',p:1},{k:'firework',n:'불꽃놀이',i:'🎆',p:1},{k:'snow2',n:'함박눈',i:'🌨️',p:1},{k:'petal',n:'꽃잎',i:'🌸',p:1},{k:'balloon',n:'풍선',i:'🎈',p:1},{k:'rball',n:'빨간 풍선',i:'🎈',p:1},{k:'bunch',n:'풍선 다발',i:'🎈',p:1},{k:'ribbon',n:'리본 꽃가루',i:'🎉',p:1},{k:'leak',n:'필름 감성',i:'🎞️',p:1},{k:'cv:fireworks',n:'불꽃 축제',i:'🎇',p:1,g:'kit'},{k:'cv:lights',n:'무대 조명',i:'🔦',p:1,g:'kit'},{k:'cv:confetti',n:'호일 꽃가루',i:'🎊',p:1,g:'kit'},{k:'ov:encore',n:'단톡방 앙코르',img:'fx/encore.png',p:1,g:'kit'},{k:'ov:soda',n:'탄산 파티',img:'fx/soda.png',p:1,g:'kit'},{k:'ov:vip',n:'오늘은 내가 셀럽',img:'fx/vip.png',p:1,g:'kit'},{k:'ov:aurora',n:'새벽 오로라',img:'fx/aurora.png',p:1,g:'kit'},{k:'ov:pop',n:'팝콘각 모임',img:'fx/pop.png',p:1,g:'kit'},{k:'ov:late',n:'5분만 기다려',img:'fx/late.png',p:1,g:'kit'},{k:'ov:receipt',n:'일단 내가 쏠게',img:'fx/receipt.png',p:1,g:'kit'},{k:'ov:karaoke',n:'마지막 곡만 세 번째',img:'fx/karaoke.png',p:1,g:'kit'}];
@@ -902,13 +902,10 @@ function recommend(){const occ=S.occ||fOcc,r=Math.random;
  const pool=TPL.map((x,i)=>[x,i]).filter(([x,i])=>i!==S.tpl&&i!==recLast&&!(x.style||[]).includes('solid')&&(!occ||(x.occ||[]).includes(occ)));
  const ph=pool.filter(([x])=>tplBg(x)<PHOTOS.length),use=ph.length?ph:pool;if(!use.length)return;
  const [tp,ti]=use[Math.floor(r()*use.length)];recLast=S.tpl;
- const keep=S.stk.filter(s=>s.k==='t');applyTpl(ti);if(occ&&OCC_FX[occ]&&r()<.5)S.fx=OCC_FX[occ];
- const ems=[...(OCC_EM[occ]||Object.values(PACK).flat())].sort(()=>r()-.5).slice(0,3),spots=[[.17,.13],[.83,.2],[.8,.5]];
- const pp=OCC_P[occ]||Object.keys(PREM),pk=pp[Math.floor(r()*pp.length)];S.dc=true;
- S.stk=[...keep,{k:'p',v:pk,x:spots[0][0]+(r()-.5)*.05,y:spots[0][1]+(r()-.5)*.04,s:.17+r()*.05,r:Math.round(r()*24-12)},...ems.slice(0,2).map((e,k)=>({k:'e',v:e,x:spots[k+1][0]+(r()-.5)*.06,y:spots[k+1][1]+(r()-.5)*.05,s:.11+r()*.05,r:Math.round(r()*30-15)}))];
+ applyTpl(ti);if(occ&&OCC_FX[occ]&&r()<.5)S.fx=OCC_FX[occ];/* 스티커는 자동으로 붙이지 않음 — 사용자가 붙인 것만 유지 */
  sel=null;S.touched=true;P();if(tool)renderOpts();const st=$('#recst');if(st)st.textContent=`‘${tp.n}’ 디자인을 적용했어요`}
 $('#recbtn').addEventListener('click',recommend);
-function resetDesign(){if(media){try{URL.revokeObjectURL(media.u)}catch(_){}media=null}sel=null;S.bgmSet=false;Object.assign(S,{dd:'tag',mm:'full',fit:'auto',z:1,px:0,py:0});applyTpl(Math.max(0,TPL.findIndex(t=>t.id===FEAT[0])));S.stk=[];closeSheet();tool=null;renderTools();P()}
+function resetDesign(){if(media){try{URL.revokeObjectURL(media.u)}catch(_){}media=null}sel=null;S.bgmSet=false;Object.assign(S,{dd:'tag',mm:'full',fit:'auto',z:1,px:0,py:0,fr:'none'});applyTpl(Math.max(0,TPL.findIndex(t=>t.id===FEAT[0])));S.stk=[];closeSheet();tool=null;renderTools();P()}
 function addStk(o){const r=Math.random;S.stk.push(Object.assign({x:.25+r()*.5,y:.15+r()*.4,s:o.k==='e'?.16:.14,r:Math.round(r()*24-12)},o));sel=S.stk.length-1;P();const pr=$('#pst').getBoundingClientRect();if(pr.top<0||pr.bottom>innerHeight)$('#pst').scrollIntoView({behavior:'smooth',block:'start'})}
 function editStk(i){const t=S.stk[i],el=$('#pst').querySelector(`.stk[data-i="${i}"]`);if(!t||!el)return;sel=i;
  el.querySelectorAll('.hd').forEach(h=>h.remove());el.textContent=t.v||'문구 입력';el.classList.add('editing','picked');
@@ -1166,7 +1163,7 @@ $('#mk').addEventListener('click',startFromDesign);
 $('#rsvp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;if(ONLINE)return onRsvp(r);me=me===r?null:r;if(me!=='yes')myStk=null;renderInvite()});
 
 $('#cf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;if(ONLINE)return onComment(v);comments.push({n:'나',t:v});$('#ci').value='';renderInvite()});
-$('#svimg').addEventListener('click',async()=>{const src=$('#story').src;if(!src)return;try{const blob=await (await fetch(src)).blob(),f=new File([blob],'kkomo-invite.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}const a=document.createElement('a');a.href=src;a.download='nollewa-invite.png';document.body.appendChild(a);a.click();a.remove()});
+$('#svimg').addEventListener('click',async()=>{const src=$('#story').src;if(!src)return;try{const blob=await (await fetch(src)).blob(),f=new File([blob],'como-invite.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}const a=document.createElement('a');a.href=src;a.download='nollewa-invite.png';document.body.appendChild(a);a.click();a.remove()});
 $('#hide').addEventListener('change',e=>{S2.hide=e.target.checked;drawCard()});
 $('#showc').addEventListener('change',e=>{S2.showc=e.target.checked;drawCard()});
 /* ---------- 서버 연동 (Supabase) : config.js 가 없으면 데모 모드 ---------- */
@@ -1326,7 +1323,7 @@ function stashCurrent(){if(!hasContent(S))return false;const a=getDrafts();a.uns
 function freshS(){S=JSON.parse(JSON.stringify(DEF));if(media){try{URL.revokeObjectURL(media.u)}catch(_){}}media=null;sel=null;me=null;party=null;myStk=null;stkWant=undefined}
 function startNew(occ){stashCurrent();freshS();const pool=TPL.map((x,i)=>[x,i]).filter(([x])=>!occ||(x.occ||[]).includes(occ));
  const r=x=>{const k=FEAT.indexOf(x.id);return k<0?999:k},so=x=>(x.style||[]).includes('solid')?1:0;const pr=x=>occ&&(x.occ||[])[0]===occ?0:1,ph=x=>tplBg(x)<PHOTOS.length?0:1;pool.sort((a,b)=>so(a[0])-so(b[0])||ph(a[0])-ph(b[0])||pr(a[0])-pr(b[0])||r(a[0])-r(b[0])||a[1]-b[1]);
- applyTpl(pool.length?pool[0][1]:0);S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)}
+ S.fr='none';applyTpl(pool.length?pool[0][1]:0);S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)}
 function resumeDraft(k){const a=getDrafts(),d=a[k];if(!d)return;a.splice(k,1);if(hasContent(S))a.unshift(Object.assign(JSON.parse(JSON.stringify(S)),{savedAt:Date.now()}));setDrafts(a);
  freshS();S=Object.assign(S,d);delete S.savedAt;if(!BG[S.bg])S.bg=0;ccSet();if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;tool=null;save();renderTools();show(0)}
 function renderStart(){const occs=['birthday','home','drink','xmas','newyear','formal'].map(id=>OCCS.find(o=>o.id===id)).filter(Boolean);
