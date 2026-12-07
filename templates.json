@@ -52,7 +52,22 @@
     {"n": "햇살 그림자", "f": "shadow", "a": "#8a9a6b"},
     {"n": "골드 아치", "f": "arch", "a": "#c9a24a"},
     {"n": "수채화 가든", "f": "watercolor", "a": "#e8a0a8"},
-    {"n": "캔들 디너", "f": "linen", "a": "#e8c37a"}
+    {"n": "캔들 디너", "f": "linen", "a": "#e8c37a"},
+    {"n": "산타 패턴", "f": "xmas_pattern", "a": "#c8323c"},
+    {"n": "토끼 패턴", "f": "bunny_pattern", "a": "#6b8fd6"},
+    {"n": "봄 들판", "f": "meadow", "a": "#5fbf8a"},
+    {"n": "파스텔 풍선", "f": "pastel_balloons", "a": "#f2a6a0"},
+    {"n": "수채화 솔가지", "f": "xmas_wreath", "a": "#2f7a55"},
+    {"n": "토끼 생일 카드", "f": "bunny_card", "a": "#e85c8a"},
+    {"n": "파티 액자", "f": "party_frame", "a": "#f28fa8"},
+    {"n": "고양이 선물", "f": "xmas_kitten", "a": "#9b6bc4"},
+    {"n": "눈사람", "f": "snowman", "a": "#e08a2c"},
+    {"n": "수채화 산타", "f": "santa_wc", "a": "#d23b3b"},
+    {"n": "북극곰 코코아", "f": "polarbear", "a": "#2d5fb8"},
+    {"n": "크리스마스 수채", "f": "xmas_wc", "a": "#e0574a"},
+    {"n": "트리 편지지", "f": "xmas_letter", "a": "#3d8a5a"},
+    {"n": "노움", "f": "nisse", "a": "#d9363e"},
+    {"n": "미니멀 트리", "f": "tree_min", "a": "#4f6f5f"}
   ],
   "templates": [
     {"id": "t001", "n": "노쇼하면 평생 놀림", "occ": ["drink"], "style": ["fun"], "color": "햇살 선버스트", "font": 0, "tc": 4, "sh": "none", "fr": "none", "fx": "confetti", "stk": [], "added": "2026-12-04"},
