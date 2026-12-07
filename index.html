@@ -194,6 +194,7 @@ body.locked{position:fixed;left:0;right:0;overflow:hidden}
 .tpls{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
 .tpls .tp{flex:none;width:104px;scroll-snap-align:start}.tpls .more{flex:none;width:104px;aspect-ratio:4/5;margin:2px 0 0;border-radius:14px;border:2px dashed var(--line);background:var(--bg);color:var(--sub);font:600 13px/1.3 var(--sys)}
 .sw.frp b{position:relative;container-type:inline-size;overflow:hidden;background-size:cover;background-position:center}.sw.frp .frame{border-radius:0}.sw.frp .fr-pola{border-radius:2px}
+.nokakao [data-login],.nokakao .lgcap{display:none!important}
 .adel{position:absolute;top:4px;right:4px;z-index:5;width:24px;height:24px;border-radius:50%;background:#e5243b;color:#fff;font:700 14px/24px var(--sys);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer}
 .admin #opts [data-hk]{position:relative;overflow:visible}.admin .bgr{position:relative}
 .admbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#fff1f2;border:1px solid #fecdd3;font:600 13px/1.4 var(--sys);color:#9f1239}.admbar button{border:1px solid #fda4af;background:#fff;border-radius:999px;padding:4px 10px;font:600 12px var(--sys);color:#9f1239}
@@ -1150,6 +1151,8 @@ $('#hide').addEventListener('change',e=>{S2.hide=e.target.checked;drawCard()});
 $('#showc').addEventListener('change',e=>{S2.showc=e.target.checked;drawCard()});
 /* ---------- 서버 연동 (Supabase) : config.js 가 없으면 데모 모드 ---------- */
 const CFG=window.NOLLEWA_CFG||{},ONLINE=!!(CFG.url&&CFG.key);
+/* Supabase 에서 카카오 로그인이 꺼져 있으면 로그인 버튼을 숨기고 바로 게스트로 만든다 */
+let KAKAO_ON=true;if(ONLINE)fetch(CFG.url.replace(/\/$/,'')+'/auth/v1/settings',{headers:{apikey:CFG.key}}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.external&&j.external.kakao===false){KAKAO_ON=false;document.documentElement.classList.add('nokakao')}}).catch(()=>{});
 const QID=new URLSearchParams(location.search).get('i'),GUEST=ONLINE&&!!QID;
 let party=null,pollT=null;
 const H=()=>AUTH.token?{apikey:CFG.key,Authorization:'Bearer '+AUTH.token}:/^eyJ/.test(CFG.key)?{apikey:CFG.key,Authorization:'Bearer '+CFG.key}:{apikey:CFG.key};// 새 sb_publishable_ 키는 apikey 헤더에만
@@ -1225,7 +1228,7 @@ function openMine(k){const p=MINE[k];if(!p)return;stashCurrent();freshS();const 
  const bi=d.bgu?URL_.indexOf(d.bgu):-1;S.bg=bi>=0?bi:0;ccSet();if(d.media&&d.media.u)media={t:d.media.t,u:d.media.u,w:d.media.w,h:d.media.h,remote:d.media.u};
  me=ls('nw_me_'+p.id)||null;tool=null;save();renderTools();show(0)}
 let publishing=false,guestOk=false;
-async function goInvite(){if(!ONLINE)return show(1);if(publishing)return;if(missing().length)return openInfo(true);if(!AUTH.user&&!S.pid&&!guestOk){await authInit();if(!AUTH.user)return openLogin('publish')}publishing=true;const b=$('#pvgo')||document.createElement('button'),t0=b.innerHTML;b.disabled=true;b.setAttribute('aria-busy','true');b.textContent=S.pid?'반영하는 중…':'링크 만드는 중…';const fresh=!S.pid;
+async function goInvite(){if(!ONLINE)return show(1);if(publishing)return;if(missing().length)return openInfo(true);if(!AUTH.user&&!S.pid&&!guestOk&&KAKAO_ON){await authInit();if(!AUTH.user)return openLogin('publish')}publishing=true;const b=$('#pvgo')||document.createElement('button'),t0=b.innerHTML;b.disabled=true;b.setAttribute('aria-busy','true');b.textContent=S.pid?'반영하는 중…':'링크 만드는 중…';const fresh=!S.pid;
  try{const id=await publish();me=ls('nw_me_'+id)||null;shareFresh=fresh;show(3);loadMine()}
  catch(e){$('#shb').innerHTML=`<h4>저장하지 못했어요</h4><p class="err">${String(e.message).startsWith('size')?'영상이 30MB보다 커요. 더 짧은 영상으로 바꿔 주세요.':'인터넷 연결을 확인하고 다시 시도해 주세요.'}</p><p class="mini">꾸민 내용은 그대로 남아 있어요.</p><button class="cta" type="button" id="pubre">다시 시도</button><button class="cta ghost" type="button" onclick="closeSheet()">닫기</button>`;$('#sheet').hidden=false;$('#pubre').addEventListener('click',()=>{closeSheet();goInvite()})}
  finally{publishing=false;if(document.contains(b)){b.disabled=false;b.removeAttribute('aria-busy');b.innerHTML=t0}}}
@@ -1310,7 +1313,7 @@ function renderStart(){const occs=['birthday','home','drink','xmas','newyear','f
  const nm=s=>esc(String(s.title||'').trim()||'제목 없는 초대장');const drafts=getDrafts();
  $('#stcont').innerHTML=hasContent(S)?`<div class="cont"><div class="cont-pv"><div class="poster" id="pst0"></div></div><div class="cont-tx"><p class="t-cap">작성 중인 초대장</p><p class="cont-t">${nm(S)}</p><button class="cta" type="button" id="resume">이어서 꾸미기</button></div></div>`:'';
  if(hasContent(S)){poster($('#pst0'),0);$('#resume').addEventListener('click',()=>{tool=null;renderTools();show(0)})}
- const mine=MINE.length?`<h3 class="h" style="margin:24px 0 4px">내 초대장</h3>${AUTH.user?'':`<p class="t-cap" style="margin:-2px 0 4px">이 폰에서 만든 초대장이에요. <button type="button" class="lnk" data-login style="min-height:0;padding:0;font-size:inherit">로그인</button>하면 다른 폰에서도 볼 수 있어요.</p>`}`+MINE.map((p,k)=>`<button type="button" class="strow sm" data-mine="${k}"><span>${esc(String((p.data||{}).title||'').trim()||'제목 없는 초대장')} <small>공유 중</small></span>${ic('chev',18)}</button>`).join(''):'';
+ const mine=MINE.length?`<h3 class="h" style="margin:24px 0 4px">내 초대장</h3>${AUTH.user?'':`<p class="t-cap lgcap" style="margin:-2px 0 4px">이 폰에서 만든 초대장이에요. <button type="button" class="lnk" data-login style="min-height:0;padding:0;font-size:inherit">로그인</button>하면 다른 폰에서도 볼 수 있어요.</p>`}`+MINE.map((p,k)=>`<button type="button" class="strow sm" data-mine="${k}"><span>${esc(String((p.data||{}).title||'').trim()||'제목 없는 초대장')} <small>공유 중</small></span>${ic('chev',18)}</button>`).join(''):'';
  $('#stmine').innerHTML=mine;
  $('#stlist').innerHTML=occs.map(o=>`<button type="button" class="strow" data-occ-new="${esc(o.id)}"><span class="em" aria-hidden="true">${o.i}</span><span>${esc(o.n)}</span>${ic('chev',18)}</button>`).join('')
   +`<button type="button" class="strow" data-occ-new=""><span class="em" aria-hidden="true">✏️</span><span>직접 만들기 <small>모든 디자인에서 고르기</small></span>${ic('chev',18)}</button>`
