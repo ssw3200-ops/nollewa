@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>꼬모 · 꼭 모이자, 친구 모임 초대장</title>
+<title>꼬모 COMO · 초대장은 힙하게, 모임은 완벽하게</title>
 <meta property="og:title" content="꼬모 · 초대장이 도착했어요 💌">
 <meta property="og:description" content="링크를 눌러 초대장을 열고 참석 여부를 알려 주세요">
 <meta property="og:type" content="website">
@@ -23,6 +23,12 @@
    PICTURE: 4:5 포스터가 화면 위, 아래에 도구 탭과 옵션
    COLOUR and TYPE: 핫핑크 브랜드 + 장면별 색 / Black Han Sans·Jua·Pacifico·Bungee + Gowun Dodum
    LAYOUT: 폰 폭 한 컬럼, 3단계 탭, 포스터, 빠른 버튼, 도구 탭, 옵션 */
+.onb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#1d1824 0%,#3a1630 55%,#ff3d6e 140%);color:#fff;animation:fadein .3s ease}.onb.out{opacity:0;transition:opacity .3s}
+.onb-c{position:relative;width:min(100%,380px);text-align:center;padding:56px 8px 8px}.onb-skip{position:absolute;top:0;right:0;border:0;background:none;color:rgba(255,255,255,.7);font:600 14px var(--sys,sans-serif);padding:8px;cursor:pointer}
+.onb-ic{font-size:64px;line-height:1;margin-bottom:24px;animation:slideup .4s ease}.onb-k{margin:0 0 8px;font:700 12px var(--sys,sans-serif);letter-spacing:.2em;color:#ff9ab6}
+.onb h2{margin:0 0 12px;font-size:26px;line-height:1.3;font-weight:800;word-break:keep-all}.onb-d{margin:0 0 28px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.8);word-break:keep-all}
+.onb-dots{display:flex;justify-content:center;gap:6px;margin-bottom:24px}.onb-dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.35);transition:width .2s}.onb-dots i.on{width:20px;background:#fff}
+.onb-next{width:100%}
 :root{color-scheme:light dark;--bg:light-dark(#fff6f4,#141118);--card:light-dark(#ffffff,#211c27);--ink:light-dark(#1d1824,#f4eff8);--sub:light-dark(#6d6577,#b3aabd);--line:light-dark(#efe4e6,#3a3242);--brand:#ff3d6e;--brand2:light-dark(#ffe1e8,#4a1d2b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -227,8 +233,8 @@ textarea{min-height:76px;resize:vertical}
 <section class="panel" id="ps" aria-labelledby="ps-h">
   <div id="stcont"></div>
   <div id="stmine"></div>
-  <h2 class="t-title" id="ps-h">어떤 모임에 초대할까요?</h2>
-  <p class="t-sub">고르면 바로 꾸미기를 시작해요. 모임 정보는 꾸미면서 넣어도 돼요.</p>
+  <h2 class="t-title" id="ps-h">어떤 모임을 디자인할까요?</h2>
+  <p class="t-sub">모임의 첫인상은 초대장에서 결정돼요. 고르면 바로 꾸미기를 시작해요.</p>
   <div class="stlist" id="stlist"></div>
 </section>
 <section class="panel" id="p0" aria-label="초대장 꾸미기">
@@ -836,7 +842,7 @@ function optScroll(o){const m={},n={};o.querySelectorAll('.row,#tgrid,.grid,.chi
 function renderOpts(){const o=$('#opts'),same=o.dataset.tool===String(tool),sv=same?optScroll(o):null,top=o.scrollTop,wy=window.scrollY;_renderOpts();o.dataset.tool=tool||'';
  if(sv){const n={};o.querySelectorAll('.row,#tgrid,.grid,.chips,.tags,.occg').forEach(e=>{const c=e.id||e.className;n[c]=(n[c]||0)+1;const v=sv[c+'#'+n[c]];if(v)e.scrollLeft=v});o.scrollTop=top;if(Math.abs(window.scrollY-wy)>2)window.scrollTo(0,wy)}}
 function _renderOpts(){const o=$('#opts');let h='';document.body.classList.toggle('toolopen',!!tool);unmountCv(o);if(!tool){o.hidden=true;o.innerHTML='';return}o.hidden=false;
- const TPLH=`<input class="tq" id="tq" type="search" placeholder="🔍 템플릿 검색 (예: 생일, 골드, 치킨)" value="${esc(q)}" aria-label="템플릿 검색"><div class="fchips"><button data-sheet="occ" class="${fOcc?'on':''}">${fOcc?esc(occN(fOcc)):'모임 종류'} ▾</button><button data-sheet="sty" class="${fSty?'on':''}">${fSty?esc(styN(fSty)):'스타일'} ▾</button>${fOcc||fSty||q?'<button data-resetf="1">전체 보기</button>':''}</div><p class="mini" id="tcount"></p><div class="tpls" id="tgrid"></div><div id="tmore"></div>`;
+ const TPLH=`<input class="tq" id="tq" type="search" placeholder="🔍 템플릿 검색 (예: 생일, 골드, 루프탑)" value="${esc(q)}" aria-label="템플릿 검색"><div class="fchips"><button data-sheet="occ" class="${fOcc?'on':''}">${fOcc?esc(occN(fOcc)):'모임 종류'} ▾</button><button data-sheet="sty" class="${fSty?'on':''}">${fSty?esc(styN(fSty)):'스타일'} ▾</button>${fOcc||fSty||q?'<button data-resetf="1">전체 보기</button>':''}</div><p class="mini" id="tcount"></p><div class="tpls" id="tgrid"></div><div id="tmore"></div>`;
  if(tool==='ph'){
   h=`<div class="up"><label>${ic('ph')}사진 넣기<input type="file" accept="image/*" id="ph"></label><label>${ic('fx')}영상 넣기<input type="file" accept="video/*" id="vd"></label></div><p class="mini">세로·가로 어떤 비율이든 자동으로 맞춰요.</p>`;
   if(media){const m=fitMode(S.mm==='full'?.8:1);
@@ -1137,7 +1143,7 @@ async function drawCard(o={}){
  if(S2.showc){x.fillText(`🙋  ${going()}명 참석 예정`,PX+50,y+260);
   gList().filter(q=>q.r==='yes').slice(0,5).forEach((q,i)=>{const cx=PX+PW-80-i*62;x.fillStyle=q.n===meName()?'#ff3d6e':colOf(q.n);x.beginPath();x.arc(cx,y+244,36,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=6;x.stroke();x.fillStyle='#fff';x.font='32px "Black Han Sans"';x.textAlign='center';x.fillText([...q.n][0],cx,y+256);x.textAlign='left'})}
  x.textAlign='center';x.fillStyle='rgba(255,255,255,.95)';x.font='44px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';x.fillText('초대받은 사람만 올 수 있어요 🤫',540,1800);
- x.font='40px "Black Han Sans"';x.fillStyle='#ff9ab6';x.fillText('꼭 모이자, 꼬모',540,1866);
+ x.font='40px "Black Han Sans"';x.fillStyle='#ff9ab6';x.fillText('모임의 첫인상, COMO',540,1866);
  if(o.ret)return c;$('#story').src=c.toDataURL('image/png');$('#ld').style.display='none';
 }
 
@@ -1150,7 +1156,7 @@ function show(i){cur=i;if(i!==1)closeGd();['s',0,1,2,3].forEach(k=>$('#p'+k).cla
  if(i===2)drawCard();if(i===3)renderShare();if(i==='s'){renderStart();if(AUTH.user)loadMine().then(()=>{if(cur==='s')renderStart()})}
  renderTop();window.scrollTo({top:0});
  const h=document.querySelector(`#p${i} h2, #top .ttl`);if(h&&i!==0&&i!=='s'){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(_){}}}
-function renderTop(){const i=cur,el=$('#top'),logo='<h1 class="logo">꼬모<small>꼭 모이자</small></h1>';
+function renderTop(){const i=cur,el=$('#top'),logo='<h1 class="logo">꼬모<small>모임의 첫인상</small></h1>';
  const back=(to,lab)=>`<button type="button" class="back" data-nav="${to}">${ic('back',20)}<span>${lab}</span></button>`;
  if(GUEST){el.innerHTML=logo;return}
  const acct=!ONLINE?'':AUTH.user?`<button type="button" class="tlink" data-acct="1">${esc(uname())}님</button>`:`<button type="button" class="tlink klog" data-login="1">카카오 로그인</button>`;
@@ -1198,7 +1204,7 @@ async function makeOg(){const c=await drawCard({ret:1});if(!c)return null;const 
  x.fillStyle='#2a1630';x.textAlign='center';x.font='700 40px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
  const tt=String(V('title')||'초대장');x.fillText(tt.length>16?tt.slice(0,15)+'…':tt,400,690);
  x.font='30px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';x.fillStyle='#8a5a6e';x.fillText(fmt(),400,742);
- x.font='26px "Black Han Sans",sans-serif';x.fillStyle='#ff3d6e';x.fillText('꼭 모이자, 꼬모',400,784);
+ x.font='26px "Black Han Sans",sans-serif';x.fillStyle='#ff3d6e';x.fillText('모임의 첫인상, COMO',400,784);
  const blob=await new Promise(res=>o.toBlob(res,'image/jpeg',.85));return blob?uploadBlob(blob,'jpg','og/'):null}
 async function uploadMedia(){if(!media)return null;
  if(!media.remote){const blob=await fetch(media.u).then(r=>r.blob());if(blob.size>30*1024*1024)throw new Error('size');
@@ -1354,7 +1360,14 @@ function delDraft(k){const a=getDrafts(),gone=a.splice(k,1)[0];if(!gone)return;s
 $('#stlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(swMoved){swMoved=false;e.preventDefault();return}if(b.dataset.del!==undefined)return delDraft(+b.dataset.del);
  const sw=b.closest('.swipe');if(sw&&sw.classList.contains('open')){sw.classList.remove('open');b.style.transform='';return}
  if(b.dataset.draft!==undefined)return resumeDraft(+b.dataset.draft);if(b.dataset.occNew!==undefined)startNew(b.dataset.occNew)});
-async function boot(){if(ONLINE){document.body.classList.add('online');document.title='꼬모 · 꼭 모이자'}if(GUEST){document.body.classList.add('guest');renderTop();return bootGuest()}await loadData();const fi=Math.max(0,TPL.findIndex(t=>t.id===FEAT[0]));applyTpl(fi);S.stk=[];
+/* 첫 방문 온보딩 3단계 (만드는 사람만, 한 번) */
+const ONB=[['🎨','모임의 첫인상을 디자인하다','평범한 일정 초대 대신, 감각적인 초대장으로 시선을 사로잡으세요.'],['💬','연결은 심플하게, 소통은 자유롭게','간편한 응답과 메시지로 모임의 기대감을 채워갑니다.'],['✨','가장 세련된 모임의 시작, COMO','당신만의 특별한 순간을 지금 초대해 보세요.']];
+function showOnb(){try{if(localStorage.getItem('nw_onb'))return}catch(e){return}let i=0;const el=document.createElement('div');el.className='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','onb-t');
+ const done=()=>{try{localStorage.setItem('nw_onb','1')}catch(e){}el.classList.add('out');setTimeout(()=>el.remove(),300);document.body.style.overflow=''};
+ const draw=()=>{const [ic_,t,d]=ONB[i],last=i===ONB.length-1;el.innerHTML=`<div class="onb-c"><button type="button" class="onb-skip">건너뛰기</button><div class="onb-ic" aria-hidden="true">${ic_}</div><p class="onb-k">STEP ${i+1}</p><h2 id="onb-t">${t}</h2><p class="onb-d">${d}</p><div class="onb-dots" aria-hidden="true">${ONB.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button type="button" class="cta onb-next">${last?'초대장 만들기':'다음'}</button></div>`;
+  el.querySelector('.onb-skip').onclick=done;el.querySelector('.onb-next').onclick=()=>{if(last)done();else{i++;draw()}};el.querySelector('.onb-next').focus()};
+ draw();document.body.appendChild(el);document.body.style.overflow='hidden'}
+async function boot(){if(ONLINE){document.body.classList.add('online');document.title='꼬모 COMO · 모임의 첫인상'}if(GUEST){document.body.classList.add('guest');renderTop();return bootGuest()}setTimeout(showOnb,300);await loadData();const fi=Math.max(0,TPL.findIndex(t=>t.id===FEAT[0]));applyTpl(fi);S.stk=[];
  let seed=null;try{seed=JSON.parse(sessionStorage.getItem('nw_seed')||'null');sessionStorage.removeItem('nw_seed')}catch(e){}
  if(seed){let kept=false;try{const pv=JSON.parse(localStorage.getItem('nollewa9')||'null');if(hasContent(pv)){const a=getDrafts();a.unshift(Object.assign(pv,{savedAt:Date.now()}));setDrafts(a);kept=true}}catch(e){}
   applySeed(seed);S.touched=true;save();showSeedbar(kept)}
