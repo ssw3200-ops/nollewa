@@ -1403,7 +1403,7 @@ el.addEventListener('keydown',e=>{if(e.key==='Escape'){done();return}if(e.key===
 document.head.appendChild(style);document.body.appendChild(el);if(app)app.inert=true;document.body.style.overflow='hidden';draw();next.focus({preventScroll:true});
 };})();
 
-function showOnb(){try{if(localStorage.getItem('nw_onb'))return}catch(e){return}window.COMOOnboarding({onDone:()=>{try{localStorage.setItem('nw_onb','1')}catch(e){}}})}
+function showOnb(){if(QID)return;const preview=new URLSearchParams(location.search).get('intro')==='1';if(!preview){try{if(localStorage.getItem('nw_onb'))return}catch(e){return}}window.COMOOnboarding({onDone:()=>{if(!preview){try{localStorage.setItem('nw_onb','1')}catch(e){}}}})}
 async function boot(){if(ONLINE){document.body.classList.add('online');document.title='꼬모 COMO · 초대장은 힙하게, 모임은 완벽하게'}if(GUEST){document.body.classList.add('guest');renderTop();return bootGuest()}setTimeout(showOnb,300);await loadData();const fi=Math.max(0,TPL.findIndex(t=>t.id===FEAT[0]));applyTpl(fi);S.stk=[];
  let seed=null;try{seed=JSON.parse(sessionStorage.getItem('nw_seed')||'null');sessionStorage.removeItem('nw_seed')}catch(e){}
  if(seed){let kept=false;try{const pv=JSON.parse(localStorage.getItem('nollewa9')||'null');if(hasContent(pv)){const a=getDrafts();a.unshift(Object.assign(pv,{savedAt:Date.now()}));setDrafts(a);kept=true}}catch(e){}
