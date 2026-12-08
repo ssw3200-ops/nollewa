@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, copyFileSync, statSync } from 'node:fs';
 const base='http://127.0.0.1:4173/';
 mkdirSync('release-artifacts',{recursive:true});
 const browser=await chromium.launch({headless:true});
@@ -90,4 +90,27 @@ try{
  if(ge.length)throw Error(ge.join('\n'));
  console.log('Valid design retained; malformed remote invitation rendered without script execution.');
  await gctx.close();
+
+ // Store listing graphic uses a screenshot of the actual app, not invented functionality.
+ const icon=readFileSync('icon/icon-512.png');
+ if(icon.toString('hex',0,8)!=='89504e470d0a1a0a'||icon.readUInt32BE(16)!==512||icon.readUInt32BE(20)!==512||icon.length>1024*1024)throw Error('Play icon dimensions/size invalid');
+ copyFileSync('icon/icon-512.png','release-artifacts/play-icon-512.png');
+ const screenshot=readFileSync('release-artifacts/04-invitation.png').toString('base64');
+ const graphicPage=await browser.newPage({viewport:{width:1024,height:500},deviceScaleFactor:1});
+ await graphicPage.goto(base);
+ await graphicPage.setContent(`<!doctype html><html lang="ko"><meta charset="utf-8"><style>
+ *{box-sizing:border-box}body{margin:0;width:1024px;height:500px;overflow:hidden;background:#fff5f3;font-family:"Noto Sans CJK KR",sans-serif;color:#2b2024}
+ main{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 83% 20%,#ffb7ce 0,transparent 42%),linear-gradient(120deg,#fff5f3,#ffe4e9)}
+ .copy{position:absolute;left:62px;top:80px;width:565px;z-index:2}
+ .brand{font-size:25px;font-weight:800;color:#d62b61;letter-spacing:-1px;margin:0 0 22px}
+ h1{font-size:49px;letter-spacing:-3px;line-height:1.35;margin:0 0 22px;font-weight:900}
+ p.sub{font-size:22px;letter-spacing:-1px;color:#634753;margin:0;line-height:1.5}
+ .device{position:absolute;right:68px;top:34px;width:259px;height:459px;background:white;border:7px solid #33262c;border-radius:27px;overflow:hidden;box-shadow:0 18px 42px #9c345b55;transform:rotate(5deg)}
+ .device img{width:100%;height:100%;object-fit:cover}
+ .label{position:absolute;left:62px;bottom:38px;color:#8e5366;font-size:15px;letter-spacing:.04em}
+ </style><main><div class="copy"><div class="brand">꼬모 · GGomo</div><h1>초대장은 힙하게,<br>모임은 완벽하게.</h1><p class="sub">꾸미고 공유하고, 참석 응답까지 한 번에.</p></div><div class="device"><img src="data:image/png;base64,${screenshot}" alt="실제 꼬모 초대장 화면"></div><div class="label">친구 모임을 위한 초대장</div></main></html>`);
+ await graphicPage.evaluate(()=>document.fonts.ready);
+ await graphicPage.screenshot({path:'release-artifacts/play-feature-1024x500.jpg',type:'jpeg',quality:94});
+ await graphicPage.close();
+ console.log('Play icon and 1024x500 feature graphic created.');
 }catch(e){console.error(e);process.exitCode=1}finally{await browser.close()}
