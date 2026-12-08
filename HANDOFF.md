@@ -1,0 +1,54 @@
+# 꼬모(COMO) 인수인계
+
+기준일: 2026-12-08. 새 작업 전 AGENTS.md와 TASKS.md도 읽는다.
+
+## 서비스
+2030 친구 모임용 모바일 초대장 웹앱(한국판 Partiful). 만든 사람이 초대장을 꾸며 카톡 링크로 공유하면 친구가 앱 설치·로그인 없이 참석 응답·댓글을 남긴다.
+- 이름: 꼬모(COMO), 슬로건: 초대장은 힙하게, 모임은 완벽하게
+- 운영: 세아이랩(개인, 사업자 미등록), 소셜 네트워킹
+- 저장소: ssw3200-ops/nollewa
+- 운영: https://ssw3200-ops.github.io/nollewa/ (main)
+- 개인정보처리방침: https://ssw3200-ops.github.io/nollewa/privacy.html
+- 개발 기준: dev (공통 인수인계 문서). 운영 승인 전 main 병합 금지.
+
+## 기술 구성
+- index.html 단일 파일(classic script): #ps 시작, #p0 꾸미기, #p1 초대장 보기, #p2 스토리, #p3 공유
+- templates.json(80개, 인수인계 기준), ph/, bgm/, stk/(STK_PACKS), fx/, icon/
+- manifest.json, sw.js: PWA. privacy.html: 개인정보처리방침.
+- Supabase 프로젝트 hgngtiwutjygcpplbmgs, ap-northeast-1(인수인계 기준). RLS 및 SECURITY DEFINER RPC 중심, 일부 관리자/Storage 접근은 별도 권한 정책 확인.
+- config.js: 기존 공개 키/URL 유지, secret/service_role 금지.
+- SQL 적용 완료라고 전달받은 범위: schema.sql, 002_rsvp_sticker.sql, 003_kakao_login.sql, 004_guest_mode.sql, 005_hidden_items.sql. 실제 운영 DB 적용 상태는 별도 검증 필요.
+- 카카오 로그인: Supabase Auth Kakao provider. 선택 로그인. 개인 개발자 비즈 앱 전환 완료(인수인계 기준). 닉네임 필수, 프로필 사진·이메일 선택. 채널: 꼬모 - 친구 모임 초대장.
+- Auth Site URL: https://ssw3200-ops.github.io/nollewa/ ; Redirect URLs: https://ssw3200-ops.github.io/nollewa/** (인수인계 기준)
+- android/ TWA, 패키지 com.seailab.kkomo. .github/workflows/android.yml. 서명 없는 AAB 빌드 성공(인수인계 기준). 실제 main의 android/app/build.gradle에서 compileSdk/targetSdk 36 확인(2026-12-08). 신규 빌드와 서명은 미검증.
+- README.md: 서버 설정. 일부 내용은 과거 이름/설계이므로 실제 코드 및 최신 문서와 대조한다.
+
+## 기존 기능 (인수인계 기준, 전체 회귀 테스트 미실시)
+- 템플릿·포토 배경·프레임·스티커(움직이는 것 포함)·특수효과·문구·글꼴·BGM·디데이.
+- 템플릿/랜덤은 배경·효과만 변경. 사용자 스티커·프레임·문구 스타일 유지.
+- 상단 저장 버튼, 다른 초대장으로 이동할 때 저장 여부 확인.
+- 시작 화면 모임 종류, 내 초대장, 보관한 초안 접기/펴기.
+- 초대장 봉투 애니메이션, 게스트 응답(갈게/고민 중/못 가), 응답 스티커, 댓글.
+- 선택 카카오 로그인, 게스트 생성 후 계정 이전, 여러 기기에서 로그인한 초대장 수정.
+- 관리자 ?admin=1 / ?admin=0, 항목 숨김 및 서버 공유.
+- 뒤로가기/새로고침 화면 복귀, 첫 방문 온보딩 3단계.
+
+## 현재 출시 목표
+- 개인 개발자 계정, 크리스마스 전 비공개 테스트 시작 목표.
+- 신규 개인 계정 테스트 목표: 15~20명 모집, 최소 12명 연속 14일 참여. 정책 및 콘솔 요구사항은 신청 당시 재확인.
+- 정식 출시 목표 2026년 12월 말~2027년 1월(검토 기간에 따라 변경).
+- PWABuilder 또는 기존 android/ Actions로 AAB 생성. com.seailab.kkomo / 꼬모 / 1.0.0 / code 1(첫 업로드 기준). 업로드 키·비밀번호는 안전하게 백업하고 저장소에 올리지 않는다.
+- TWA 도메인 검증: 현재 프로젝트 경로와 호스트 루트의 차이를 고려해 /.well-known/assetlinks.json 배치 가능 여부를 확인. 커스텀 도메인은 후보이며 미구매. Play App Signing 인증서 지문을 확인한다.
+
+## 2026-12-08 코드 점검 및 진행 상태
+- main에 AGENTS.md, HANDOFF.md, TASKS.md가 없어서 dev 브랜치에 신규 작성한다.
+- main index.html의 openAcct()에는 로그아웃만 확인됨. 계정 삭제 요청/처리, 외부 삭제 요청 URL 구현 필요.
+- parties.owner는 auth.users 삭제 시 SET NULL, rsvps/comments는 parties 삭제 시 CASCADE. Auth 사용자만 삭제하면 초대장/공개 미디어가 남을 수 있다. Storage API로 파일 삭제 및 게스트/댓글 데이터 범위 검토 필요.
+- 기존 Storage는 media 버킷에 익명 업로드 허용 정책이 있어 남용 및 파일 수명 관리 점검 필요.
+- 기존 관리자 기능은 디자인 항목 숨김이다. 사용자 생성 콘텐츠 신고·차단과 별도로 구현/검증한다.
+- release/account-deletion-request-20261208 브랜치를 이전에 생성했지만 delete-account.html 및 supabase/006_account_deletion_requests.sql은 조회 시 404였다. 구현 완료로 간주하지 않는다. dev에서 작업을 새로 시작해도 된다.
+- 운영 SQL, config.js, main 변경 없음. 실제 모바일 테스트 및 운영 DB 검증 미실시.
+- 상세 우선순위와 완료 조건은 TASKS.md 참조.
+
+## 운영자가 해야 할 일
+Play Console 가입/인증($25, 실제 결제 화면 확인), 테스터 모집, 서명키 백업, 카카오 이름/아이콘 변경, 도메인 구매 여부 결정. 상표 출원 전 지정상품·서비스 재검토. 기존 KIPRIS 조사 결과는 확정 권리 판단 아님.
