@@ -85,6 +85,7 @@ begin
 end $$;
 revoke all on function public.create_party(jsonb),public.update_party(text,text,jsonb),public.get_party(text),public.report_content(text,bigint,text,text) from public;
 grant execute on function public.create_party(jsonb),public.update_party(text,text,jsonb),public.get_party(text),public.report_content(text,bigint,text,text) to anon,authenticated;
+grant execute on function public.get_party(text),public.update_party(text,text,jsonb) to service_role;
 revoke all on function public.claim_party(text,text),public.my_parties() from public,anon;
 grant execute on function public.claim_party(text,text),public.my_parties() to authenticated;
 commit;
