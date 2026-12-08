@@ -1286,7 +1286,7 @@ function authInit(){if(!ONLINE||GUEST)return Promise.resolve();if(AUTH.ready)ret
   s.onload=async()=>{try{AUTH.sb=supabase.createClient(CFG.url,CFG.key,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storageKey:'nw_auth'}});
    const {data}=await AUTH.sb.auth.getSession();setSess(data&&data.session);AUTH.sb.auth.onAuthStateChange((_e,ss)=>setSess(ss))}catch(e){}clearTimeout(to);res()};
   s.onerror=()=>{clearTimeout(to);res()};document.head.appendChild(s)});return AUTH.ready}
-async function login(next){try{if(media&&!media.remote&&!await agreeToPublish())return;ls('nw_after',next||'');if(media&&!media.remote){try{await uploadMedia()}catch(e){}}save();
+async function login(next){try{if(media&&!media.remote&&!await agreeToPublish()){openLogin(next);return}ls('nw_after',next||'');if(media&&!media.remote){try{await uploadMedia()}catch(e){}}save();
  await authInit();if(!AUTH.sb)throw new Error('sdk');
  const {error}=await AUTH.sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname,scopes:'profile_nickname profile_image'}});if(error)throw error}
  catch(e){ls('nw_after',null);$('#shb').innerHTML=`<h4>로그인을 시작하지 못했어요</h4><p class="err">잠시 후 다시 시도해 주세요. 꾸민 내용은 그대로 남아 있어요.</p><button class="cta" type="button" onclick="closeSheet()">확인</button>`;$('#sheet').hidden=false}}
