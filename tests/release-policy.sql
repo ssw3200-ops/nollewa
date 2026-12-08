@@ -52,10 +52,16 @@ begin
  if jsonb_array_length(public.get_party(p)->'comments')<>0 then raise exception 'moderated comment leaked'; end if;
 end $$;
 reset role;
+create schema storage;
+create table storage.objects(name text,owner_id text,bucket_id text);
+insert into storage.objects values('2026-12/own.jpg','11111111-1111-4111-8111-111111111111','media'),('2026-12/legacy.jpg',null,'media'),('2026-12/foreign.jpg','22222222-2222-4222-8222-222222222222','media');
+insert into public.party_media_history(party_id,url) select id,'https://test.supabase.co/storage/v1/object/public/media/2026-12/legacy.jpg' from public.parties;
+insert into public.party_media_history(party_id,url) select id,'https://test.supabase.co/storage/v1/object/public/media/2026-12/foreign.jpg' from public.parties;
 set local role service_role;
-do $$
+do $
 declare u uuid:='11111111-1111-4111-8111-111111111111'; p text:=(current_setting('ggomo.test.party')::jsonb)->>'id';
 begin
+ if jsonb_array_length(public.account_media_inventory(u,'https://test.supabase.co')->'owned')<>1 or jsonb_array_length(public.account_media_inventory(u,'https://test.supabase.co')->'legacy')<>1 or jsonb_array_length(public.account_media_inventory(u,'https://test.supabase.co')->'foreign')<>1 then raise exception 'media classification failed'; end if;
  if jsonb_array_length(public.prepare_account_deletion(u)->'parties')<>1 then raise exception 'inventory failed'; end if;
  if public.get_party(p) is not null then raise exception 'party not hidden'; end if;
  if public.update_party(p,(current_setting('ggomo.test.party')::jsonb)->>'token','{"title":"repost"}') then raise exception 'moderated party editable'; end if;
