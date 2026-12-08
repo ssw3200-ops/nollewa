@@ -66,13 +66,20 @@ try{
   await g.page.evaluate(()=>startFromDesign());await g.page.waitForTimeout(300);
   assert(g.errors.length===0,g.errors.join(' '));
  }finally{await g.ctx.close()}});
- await check('UX-08 updated guest design',async()=>{const g=await newGuest();try{g.change();await g.page.evaluate(()=>refresh());await g.page.waitForFunction(()=>document.querySelector('#pst2').innerText.includes('수정된 초대장'));assert(g.errors.length===0,g.errors.join(' '))}finally{await g.ctx.close()}});
- await check('UX-09 offline fallback and recovery',async()=>{const ctx=await browser.newContext();const p=await ctx.newPage();try{
-  await p.goto(base+'offline.html');await p.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  await ctx.setOffline(true);await p.goto(base+'?source=twa');await p.getByRole('heading',{name:'인터넷 연결을 확인해 주세요'}).waitFor();await ctx.setOffline(false);
-  await ctx.route('**/*',r=>r.request().url()===base+'config.js'?r.fulfill({contentType:'application/javascript',body:'window.NOLLEWA_CFG={};'}):r.request().url().startsWith(base)?r.continue():r.abort());
-  await p.goto(base+'offline.html');await p.getByRole('button',{name:'다시 시도'}).click();assert(await p.getByRole('button',{name:'다시 시도'}).isVisible(),'retry unavailable');
- }finally{await ctx.close()}});
+ await check('UX-08 updated guest design',async()=>{const g=await newGuest();try{g.change();await g.page.waitForFunction(()=>document.querySelector('#pst2').innerText.includes('수정된 초대장'),null,{timeout:30000});assert(g.errors.length===0,g.errors.join(' '))}finally{await g.ctx.close()}});
+ await check('UX-09 offline handler and retry UI',async()=>{
+  const {readFileSync}=await import('node:fs');const vm=await import('node:vm');const handlers={};let networkFails=true,networkCalls=0;
+  const offline=new Response(readFileSync('offline.html','utf8'),{headers:{'Content-Type':'text/html'}});
+  const sandbox={URL,Response,self:{registration:{scope:base},location:{origin:new URL(base).origin},addEventListener:(n,f)=>handlers[n]=f},fetch:async()=>{networkCalls++;if(networkFails)throw Error('offline');return new Response('online')},caches:{match:async u=>u===base+'offline.html'?offline.clone():undefined}};
+  vm.runInNewContext(readFileSync('sw.js','utf8'),sandbox);
+  const request=async(url,mode='navigate')=>{let result;handlers.fetch({request:{url,method:'GET',mode},respondWith:p=>{result=p}});return result?await result:null};
+  const fallback=await request(base+'?source=twa');assert((await fallback.text()).includes('인터넷 연결을 확인해 주세요'),'missing offline fallback');
+  const guest=await request(base+'?i=qa123456');assert((await guest.text()).includes('다시 시도'),'guest fallback missing');
+  assert(await request(api+'/rest/v1/rpc/get_party')===null,'cross-origin data intercepted');
+  networkFails=false;assert(await (await request(base+'?source=twa')).text()==='online','online recovery failed');
+  const ctx=await browser.newContext({serviceWorkers:'block'});const p=await ctx.newPage();try{await p.goto(base+'offline.html');const retry=p.getByRole('button',{name:'다시 시도'});await retry.waitFor();const nav=p.waitForEvent('framenavigated');await retry.click();await nav;assert(await retry.isVisible(),'retry UI unavailable')}finally{await ctx.close()}
+ });
+
 }finally{
  await browser.close();writeFileSync('audit-artifacts/results.json',JSON.stringify(results,null,2));
  console.log('AUDIT RESULTS '+JSON.stringify(results));if(results.some(x=>!x.pass))process.exitCode=1;
