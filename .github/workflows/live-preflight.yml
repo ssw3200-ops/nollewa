@@ -1,0 +1,17 @@
+name: Deployed web and API preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/final-hardening']
+    paths: ['tests/live-preflight.mjs','.github/workflows/live-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/live-preflight.mjs
