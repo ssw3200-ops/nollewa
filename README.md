@@ -15,7 +15,7 @@
 ## 1. Supabase 프로젝트 만들기 (5분)
 
 1. https://supabase.com 에 가입하고 **New project**를 누릅니다.
-   - Region: **Northeast Asia (Seoul)**
+   - Region: **Northeast Asia (Tokyo) — existing project region: ap-northeast-1**
    - Database password: 아무 데나 따로 적어 두기
 2. 왼쪽 메뉴 **SQL Editor** → `supabase/schema.sql` 내용을 전부 붙여 넣고 **Run**을 누릅니다.
    - 이미 예전 schema.sql 을 실행했다면 `supabase/002_rsvp_sticker.sql` 만 추가로 Run 하면 됩니다 (모임 스티커 기능).
