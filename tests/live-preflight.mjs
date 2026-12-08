@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const site='https://ssw3200-ops.github.io/nollewa/';
 const expectedOrigin='https://hgngtiwutjygcpplbmgs.supabase.co';
-const get=(url,opts={})=>fetch(url,{...opts,signal:AbortSignal.timeout(15000),redirect:'error'});
+const get=(url,opts={})=>fetch(url,{signal:AbortSignal.timeout(15000),redirect:'error',...opts});
 for(const [path,marker] of [['','꼬모'],['privacy.html','개인정보처리방침'],['terms.html','운영정책'],['delete-account.html','계정 및 데이터 삭제'],['moderation.html','신고 관리']]){
  const r=await get(site+path);
  assert.equal(r.status,200,path+' HTTP status');
