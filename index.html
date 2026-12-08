@@ -1092,7 +1092,7 @@ function renderMyStk(){const el=$('#mystk'),show=me==='yes'&&(!ONLINE||!!curPid(
 async function pickStk(k){const cur=stkWant!==undefined?stkWant:myStk,v=cur===k?null:k;
  if(!ONLINE){myStk=v;return renderInvite()}stkWant=v;stkErr=false;renderMyStk();pumpStk()}
 async function pumpStk(){const id=curPid();if(stkBusy||!id||stkWant===undefined)return;stkBusy=true;renderMyStk();const v=stkWant;let ok=false;
- try{const r=await rpc('set_rsvp_sticker',{p_id:id,p_guest:gtok(),p_sticker:v});ok=true;if(r!==false){myStk=v;ls('nw_stk_'+id,v||'')}}catch(e){stkErr=true}
+ try{const r=await rpc('set_rsvp_sticker',{p_id:id,p_guest:gtok(),p_sticker:v});if(r===false)throw Error('unavailable');ok=true;myStk=v;ls('nw_stk_'+id,v||'')}catch(e){stkErr=true}
  stkBusy=false;if(ok&&stkWant!==v)return pumpStk();if(ok){stkWant=undefined;await refresh()}else renderMyStk()}
 
 /* ---------- 스토리 카드 (캔버스) ---------- */
@@ -1212,11 +1212,11 @@ function renderTop(){const i=cur,el=$('#top'),logo='<h1 class="logo">꼬모<smal
  const back=(to,lab)=>`<button type="button" class="back" data-nav="${to}">${ic('back',20)}<span>${lab}</span></button>`;
  if(GUEST){el.innerHTML=logo;return}
  const acct=!ONLINE?'':AUTH.user?`<button type="button" class="tlink" data-acct="1">${esc(uname())}님</button>`:`<button type="button" class="tlink klog" data-login="1">카카오 로그인</button>`;
- el.innerHTML=i==='s'?logo+acct:i===0?logo+`<span class="tacts"><button type="button" class="tlink tsave${isSaved()&&S.did?' done':''}" data-save="1">${isSaved()&&S.did?'저장됨':'저장'}</button><button type="button" class="tlink" data-nav="s">처음 화면</button></span>`
+ el.innerHTML=i==='s'?logo+`<span class="tacts">${acct}<button type="button" class="tlink" data-block-settings="1">차단 관리</button></span>`:i===0?logo+`<span class="tacts"><button type="button" class="tlink tsave${isSaved()&&S.did?' done':''}" data-save="1">${isSaved()&&S.did?'저장됨':'저장'}</button><button type="button" class="tlink" data-nav="s">처음 화면</button></span>`
   :i===1?back(0,'다시 꾸미기')+`<span class="ttl">${S.pid?'내 초대장':'미리보기'}</span>`
   :i===3?back(1,'초대장')+`<span class="ttl">공유하기</span>`
   :i===2?(S.pid?back(3,'공유하기'):back(1,'초대장'))+`<span class="ttl">스토리 이미지</span>`:logo}
-$('#top').addEventListener('click',e=>{if(e.target.closest('[data-save]'))return saveDraft();if(e.target.closest('[data-login]'))return openLogin('');if(e.target.closest('[data-acct]'))return openAcct();const b=e.target.closest('[data-nav]');if(!b)return;const v=b.dataset.nav;show(v==='s'?'s':+v)});
+$('#top').addEventListener('click',e=>{if(e.target.closest('[data-block-settings]'))return confirmClearBlocks();if(e.target.closest('[data-save]'))return saveDraft();if(e.target.closest('[data-login]'))return openLogin('');if(e.target.closest('[data-acct]'))return openAcct();const b=e.target.closest('[data-nav]');if(!b)return;const v=b.dataset.nav;show(v==='s'?'s':+v)});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go==='s'?'s':+b.dataset.go)});
 $('#infobar').addEventListener('click',()=>openInfo(false));
@@ -1235,7 +1235,7 @@ let KAKAO_ON=true;if(ONLINE)fetch(CFG.url.replace(/\/$/,'')+'/auth/v1/settings',
 const QID=new URLSearchParams(location.search).get('i'),GUEST=ONLINE&&!!QID;
 let party=null,pollT=null;
 const H=()=>AUTH.token?{apikey:CFG.key,Authorization:'Bearer '+AUTH.token}:/^eyJ/.test(CFG.key)?{apikey:CFG.key,Authorization:'Bearer '+CFG.key}:{apikey:CFG.key};// 새 sb_publishable_ 키는 apikey 헤더에만
-async function rpc(fn,args){const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(fn+' '+r.status);return r.json()}
+async function rpc(fn,args){const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error(fn+' '+r.status);return r.json()}
 const rid=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 const gtok=()=>{let t=ls('nw_gt');if(!t){t=rid();ls('nw_gt',t)}return t};
@@ -1244,6 +1244,8 @@ const curPid=()=>GUEST?QID:(ONLINE?S.pid:null);
 const meName=()=>ONLINE?(ls('nw_name')||''):'나';
 const gList=()=>ONLINE?(party&&party.id===curPid()?party.rsvps:[]).filter(r=>!blockedAuthors().has(r.author)).map(r=>({n:r.name,r:r.status,s:r.status==='yes'&&RSTK[r.sticker]?r.sticker:null})):list();
 const blockedAuthors=()=>{try{return new Set(JSON.parse(ls('nw_blocked_authors_v2')||'[]'))}catch(e){return new Set()}};
+function clearBlocks(){try{for(const k of Object.keys(localStorage))if(k.startsWith('nw_hidden_party_'))ls(k,null)}catch(e){}ls('nw_blocked_authors_v2',null)}
+function confirmClearBlocks(){if(confirm('이 기기에 저장된 모든 작성자·초대장 차단을 해제할까요?')){clearBlocks();toastMsg('차단을 해제했어요');return true}return false}
 const gComments=()=>ONLINE?(party&&party.id===curPid()?party.comments:[]).filter(c=>!blockedAuthors().has(c.author)).map(c=>({n:c.name,t:c.body,id:c.id,author:c.author})):comments;
 const linkOf=id=>location.origin+location.pathname.replace(/index\.html$/,'')+'?i='+id;
 const KEYS=['title','date','time','place','addr','tbd','dc','host','msg','cc','fx','font','tc','sh','fr','mm','fit','z','px','py','stk','bgm','dd'];
@@ -1269,10 +1271,10 @@ async function publish(){const d={v:1};KEYS.forEach(k=>d[k]=S[k]);d.tplId=TPL[S.
  try{d.og=await Promise.race([makeOg(),new Promise((_,j)=>setTimeout(()=>j(new Error('og timeout')),6000))]);if(d.og)S.og=d.og}catch(e){d.og=S.og||null}
  const my=myParties();
  if(S.pid&&!(await rpc('update_party',{p_id:S.pid,p_token:my[S.pid]||null,p_data:d})))throw new Error('party unavailable');
- if(!S.pid){const r=await rpc('create_party',{p_data:d});S.pid=r.id;my[r.id]=r.token;ls('nw_my',JSON.stringify(my))}
+ if(!S.pid){const r=await rpc('create_party',{p_data:d});S.pid=r.id;if(!AUTH.user){my[r.id]=r.token;ls('nw_my',JSON.stringify(my))}}
  save();return S.pid}
 async function refresh(){const id=curPid();if(!id)return;try{const mr=await rpc('my_rsvp',{p_id:id,p_guest:gtok()});me=mr&&mr.status||null;ls('nw_me_'+id,me||'');if(stkWant===undefined&&!stkBusy)myStk=mr&&mr.status==='yes'&&RSTK[mr.sticker]?mr.sticker:null}catch(e){if(stkWant===undefined&&!stkBusy)myStk=me==='yes'&&RSTK[ls('nw_stk_'+id)]?ls('nw_stk_'+id):null}
- try{const r=await rpc('get_party',{p_id:id});if(r){party=r;if($('#p1').classList.contains('on'))renderInvite()}else if(GUEST){clearInterval(pollT);location.reload()}}catch(e){}}
+ try{const r=await rpc('get_party',{p_id:id});if(r){const changed=GUEST&&party&&JSON.stringify(party.data)!==JSON.stringify(r.data);party=r;if(changed){const old=S.bgm;applyGuestDesign(r);if(old!==S.bgm)bgmStop();toastMsg('주최자가 초대장을 수정했어요')}if($('#p1').classList.contains('on'))renderInvite()}else if(GUEST){clearInterval(pollT);location.reload()}}catch(e){}}
 const missing=()=>[!String(S.title||'').trim()&&'모임 이름',!S.date&&'날짜',!S.tbd&&!String(S.place||'').trim()&&'장소(또는 \'미정\' 선택)'].filter(Boolean);
 /* ---------- 카카오 로그인 (Supabase Auth) ---------- */
 const AUTH={sb:null,user:null,token:null,ready:null};window.NW_AUTH=AUTH;
@@ -1301,22 +1303,22 @@ function openReport(comment){const id=curPid();if(!id)return;
  $('#shb').innerHTML=`<h4>${comment?'댓글 신고·차단':'초대장 신고·주최자 차단'}</h4><p class="mini">신고는 운영자가 확인해요. 차단하면 이 기기에서 해당 작성자의 댓글·응답 또는 주최자의 초대장이 숨겨져요.</p><label for="report-reason">신고 사유</label><select id="report-reason"><option value="abuse">괴롭힘·혐오·폭력</option><option value="sexual">부적절한 성적 콘텐츠</option><option value="spam">스팸·사기</option><option value="privacy">개인정보·권리 침해</option><option value="other">기타</option></select><button class="cta" type="button" id="report-send">신고하기</button><button class="cta ghost" type="button" id="report-block">${comment?'작성자 차단':'주최자 차단'}</button><p class="mini" id="report-status" role="status"></p><button class="cta ghost" type="button" onclick="closeSheet()">닫기</button>`;
  $('#sheet').hidden=false;
  $('#report-send').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{if(!await rpc('report_content',{p_id:id,p_comment:comment?comment.id:null,p_guest:gtok(),p_reason:$('#report-reason').value}))throw Error();$('#report-status').textContent='신고가 접수됐어요.'}catch(e){$('#report-status').textContent='신고하지 못했어요. 다시 시도해 주세요.';b.disabled=false}};
- $('#report-block').onclick=()=>{if(comment&&comment.author){const a=blockedAuthors();a.add(comment.author);ls('nw_blocked_authors_v2',JSON.stringify([...a]));closeSheet();renderInvite()}else if(!comment){const a=blockedAuthors();if(party&&party.host_author)a.add(party.host_author);ls('nw_blocked_authors_v2',JSON.stringify([...a]));ls('nw_hidden_party_'+id,'1');location.href=location.pathname}else{$('#report-status').textContent='작성자 정보를 확인할 수 없어요.'}};
+ $('#report-block').onclick=()=>{if(comment&&comment.author){const a=blockedAuthors();a.add(comment.author);ls('nw_blocked_authors_v2',JSON.stringify([...a]));closeSheet();renderInvite()}else if(!comment){const a=blockedAuthors();if(party&&party.host_author)a.add(party.host_author);ls('nw_blocked_authors_v2',JSON.stringify([...a]));ls('nw_hidden_party_'+id,party&&party.host_author?'author:'+party.host_author:'1');location.href=location.pathname}else{$('#report-status').textContent='작성자 정보를 확인할 수 없어요.'}};
 }
 function agreeToPublish(){if(ls('nw_terms_v1')==='yes')return true;const d=document.createElement('dialog');d.style.cssText='max-width: min(90vw,360px);border:0;border-radius:16px;padding:22px;color:#2b2024';d.innerHTML=`<h4>이용약관에 동의해 주세요</h4><p>불법 콘텐츠, 괴롭힘, 타인의 권리 침해는 금지됩니다.</p><p><a href="terms.html" target="_blank" rel="noopener">이용약관 및 커뮤니티 운영정책 전문 보기</a></p><form method="dialog"><label><input type="checkbox" required> 약관 및 운영정책에 동의합니다.</label><button class="cta" value="agree">동의하고 계속</button><button class="cta ghost" value="cancel" formnovalidate>취소</button></form>`;document.body.appendChild(d);return new Promise(res=>{d.addEventListener('close',()=>{const ok=d.returnValue==='agree'&&d.querySelector('input').checked;if(ok)ls('nw_terms_v1','yes');d.remove();res(ok)},{once:true});d.showModal()})}
-function openAcct(){$('#shb').innerHTML=`<h4>${esc(uname())}님</h4><p class="mini">카카오 계정으로 로그인되어 있어요. 내 초대장은 처음 화면의 ‘내 초대장’에서 볼 수 있어요.</p><button class="cta ghost" type="button" id="lgo">로그아웃</button><a class="cta ghost" href="delete-account.html">계정 삭제 요청</a><a class="lnk" href="terms.html">이용약관 및 운영정책</a><button class="cta ghost" type="button" id="clear-blocks">차단 목록 초기화</button>`;$('#sheet').hidden=false;$('#lgo').addEventListener('click',logout);$('#clear-blocks').onclick=()=>{if(confirm('이 기기에 저장된 작성자 차단을 해제할까요?')){ls('nw_blocked_authors_v2',null);closeSheet()}}}
+function openAcct(){$('#shb').innerHTML=`<h4>${esc(uname())}님</h4><p class="mini">카카오 계정으로 로그인되어 있어요. 내 초대장은 처음 화면의 ‘내 초대장’에서 볼 수 있어요.</p><button class="cta ghost" type="button" id="lgo">로그아웃</button><a class="cta ghost" href="delete-account.html">계정 삭제 요청</a><a class="lnk" href="terms.html">이용약관 및 운영정책</a><button class="cta ghost" type="button" id="clear-blocks">차단 목록 초기화</button>`;$('#sheet').hidden=false;$('#lgo').addEventListener('click',logout);$('#clear-blocks').onclick=()=>{if(confirmClearBlocks())closeSheet()}}
 let alP=null,alU=null,returningForDeletion=false;function afterLogin(){if(!AUTH.user||returningForDeletion)return Promise.resolve();if(ls('nw_after')==='delete-account'){returningForDeletion=true;ls('nw_after',null);location.replace(new URL('delete-account.html',location.href).href);return Promise.resolve()}if(alP&&alU===AUTH.user.id)return alP;alU=AUTH.user.id;return alP=afterLogin_()}
-async function afterLogin_(){if(!AUTH.user)return;const key='nw_claimed_'+AUTH.user.id;let done=[];try{done=JSON.parse(ls(key)||'[]');if(!Array.isArray(done))done=[]}catch(e){done=[]}let moved=false;for(const [id,tok] of Object.entries(myParties())){if(done.includes(id))continue;try{if(await rpc('claim_party',{p_id:id,p_token:tok})){moved=true;done.push(id)}}catch(e){}}ls(key,JSON.stringify(done));await loadMine();if(cur==='s')renderStart();
+async function afterLogin_(){if(!AUTH.user)return;const key='nw_claimed_'+AUTH.user.id;let done=[];try{done=JSON.parse(ls(key)||'[]');if(!Array.isArray(done))done=[]}catch(e){done=[]}let moved=false;for(const [id,tok] of Object.entries(myParties())){if(done.includes(id))continue;try{if(await rpc('claim_party',{p_id:id,p_token:tok})){moved=true;done.push(id);const local=myParties();delete local[id];ls('nw_my',JSON.stringify(local))}}catch(e){}}ls(key,JSON.stringify(done));await loadMine();if(cur==='s')renderStart();
  const nx=ls('nw_after');ls('nw_after',null);if(nx==='publish'){show(1);goInvite()}}
 let MINE=[];
 async function loadMine(){if(AUTH.user){try{MINE=await rpc('my_parties',{})||[]}catch(e){MINE=[]}return}
- const ids=Object.keys(myParties()).slice(-20).reverse();const rs=await Promise.all(ids.map(id=>rpc('get_party',{p_id:id}).catch(()=>null)));MINE=rs.filter(r=>r&&r.id).map(r=>({id:r.id,data:r.data}))}
-function openMine(k){const p=MINE[k];if(!p)return;if(S.pid&&S.pid===p.id){tool=null;renderTools();return show(0)}askKeep(()=>openMine_(p))}
+ const ids=Object.keys(myParties()).slice(-20).reverse();const rs=await Promise.all(ids.map(id=>rpc('get_party',{p_id:id}).catch(()=>null)));MINE=rs.filter(r=>r&&r.id&&!r.account_owned).map(r=>({id:r.id,data:r.data}))}
+function openMine(k){const p=MINE[k];if(!p)return;if(p.moderated){toastMsg('운영정책에 따라 숨겨진 초대장이에요.');return}if(S.pid&&S.pid===p.id){tool=null;renderTools();return show(0)}askKeep(()=>openMine_(p))}
 function openMine_(p){freshS();const d=safePartyData(p.data);S=Object.assign(S,d,{pid:p.id,infoDone:true,touched:true});
  ccSet();const bi=d.bgu?URL_.indexOf(d.bgu):-1;S.bg=bi>=0?bi:0;if(d.media&&d.media.u)media={t:d.media.t,u:d.media.u,w:d.media.w,h:d.media.h,remote:d.media.u};
  me=ls('nw_me_'+p.id)||null;tool=null;save();renderTools();show(0)}
 let publishing=false,guestOk=false;
-async function goInvite(){if(!ONLINE)return show(1);if(publishing)return;if(missing().length)return openInfo(true);if(!await agreeToPublish())return;if(!AUTH.user&&!S.pid&&!guestOk&&KAKAO_ON){await authInit();if(!AUTH.user)return openLogin('publish')}publishing=true;const b=$('#pvgo')||document.createElement('button'),t0=b.innerHTML;b.disabled=true;b.setAttribute('aria-busy','true');b.textContent=S.pid?'반영하는 중…':'링크 만드는 중…';const fresh=!S.pid;
+async function goInvite(){if(!ONLINE)return show(1);if(publishing)return;if(missing().length)return openInfo(true);if(!await agreeToPublish())return;if(S.pid&&!AUTH.user&&!myParties()[S.pid]){await authInit();if(!AUTH.user)return openLogin('publish')}if(!AUTH.user&&!S.pid&&!guestOk&&KAKAO_ON){await authInit();if(!AUTH.user)return openLogin('publish')}publishing=true;const b=$('#pvgo')||document.createElement('button'),t0=b.innerHTML;b.disabled=true;b.setAttribute('aria-busy','true');b.textContent=S.pid?'반영하는 중…':'링크 만드는 중…';const fresh=!S.pid;
  try{const id=await publish();me=ls('nw_me_'+id)||null;shareFresh=fresh;show(3);loadMine()}
  catch(e){$('#shb').innerHTML=`<h4>저장하지 못했어요</h4><p class="err">${String(e.message).startsWith('size')?'영상이 30MB보다 커요. 더 짧은 영상으로 바꿔 주세요.':'인터넷 연결을 확인하고 다시 시도해 주세요.'}</p><p class="mini">꾸민 내용은 그대로 남아 있어요.</p><button class="cta" type="button" id="pubre">다시 시도</button><button class="cta ghost" type="button" onclick="closeSheet()">닫기</button>`;$('#sheet').hidden=false;$('#pubre').addEventListener('click',()=>{closeSheet();goInvite()})}
  finally{publishing=false;if(document.contains(b)){b.disabled=false;b.removeAttribute('aria-busy');b.innerHTML=t0}}}
@@ -1347,10 +1349,10 @@ function askName(){const n=ls('nw_name');if(n)return Promise.resolve(n);return n
  document.addEventListener('sheetclose',()=>res(null),{once:true})})}
 async function onRsvp(r){const id=curPid();if(!id){$('#shb').innerHTML=`<h4>아직 링크가 없어요</h4><p class="mini">꾸미기 화면에서 '초대장 완성'을 누르면 링크가 만들어져요.</p><button class="cta" type="button" onclick="closeSheet()">확인</button>`;$('#sheet').hidden=false;return}
  if(r!==me&&r!==null&&!await agreeToPublish())return;const nm=await askName();if(!nm)return;const next=me===r?null:r;
- try{await rpc('set_rsvp',{p_id:id,p_guest:gtok(),p_name:nm,p_status:next});const was=me;me=next;ls('nw_me_'+id,next);if(next!=='yes'||was!=='yes'){myStk=null;stkWant=undefined;stkErr=false;ls('nw_stk_'+id,'')}await refresh()}catch(e){}}
+ try{if(!await rpc('set_rsvp',{p_id:id,p_guest:gtok(),p_name:nm,p_status:next}))throw Error('unavailable');const was=me;me=next;ls('nw_me_'+id,next);if(next!=='yes'||was!=='yes'){myStk=null;stkWant=undefined;stkErr=false;ls('nw_stk_'+id,'')}await refresh()}catch(e){toastMsg('참석 응답을 저장하지 못했어요. 다시 시도해 주세요.')}}
 async function onComment(v){const id=curPid();if(!id)return onRsvp(null);if(!await agreeToPublish())return;const nm=await askName();if(!nm)return;
- try{await rpc('add_comment',{p_id:id,p_guest:gtok(),p_name:nm,p_body:v});$('#ci').value='';await refresh()}catch(e){}}
-function startFromDesign(){const d=(party&&party.data)||{};const app=new Set(URL_.slice(0,CI+1).filter(Boolean));
+ try{if(!await rpc('add_comment',{p_id:id,p_guest:gtok(),p_name:nm,p_body:v}))throw Error('unavailable');$('#ci').value='';await refresh()}catch(e){toastMsg('댓글을 저장하지 못했어요. 다시 시도해 주세요.')}}
+function startFromDesign(){const d=safePartyData(party&&party.data);const app=new Set(URL_.slice(0,CI+1).filter(Boolean));
  const tpl=d.tplId?TPL.find(x=>x.id===d.tplId):null,em=new Set(Object.values(PACK).flat()),num=(v,f)=>Number.isFinite(+v)?+v:f;
  const seed={tplId:tpl?tpl.id:null,bgu:app.has(d.bgu)&&!/^https?:/.test(d.bgu)?d.bgu:null,cc:/^#[0-9a-f]{6}$/i.test(d.cc||'')?d.cc:null,
   fx:d.fx,font:d.font,tc:d.tc,sh:d.sh,fr:d.fr,dd:d.dd,bgm:bgmOk(d.bgm)?d.bgm:null,
@@ -1398,13 +1400,13 @@ function safePartyData(value){
  o.og=safeRemoteMediaURL(d.og);
  return o
 }
-async function bootGuest(){document.body.classList.add('guest');if(ls('nw_hidden_party_'+QID)==='1'){document.querySelector('main,.wrap,body').insertAdjacentHTML('beforeend','<p class="center">숨긴 초대장이에요. <button type="button" id="unhide-party">다시 보기</button></p>');$('#p1').hidden=true;$('#unhide-party').onclick=()=>{ls('nw_hidden_party_'+QID,null);location.reload()};return}await loadData();let r=null;try{r=await rpc('get_party',{p_id:QID})}catch(e){}
- if(!r){document.querySelector('main,.wrap,body').insertAdjacentHTML('beforeend','<p class="center">초대장을 찾을 수 없어요.<br>링크를 다시 확인해 주세요.</p>');$('#p1').hidden=true;return}
- if(r.host_author&&blockedAuthors().has(r.host_author)){document.querySelector('main,.wrap,body').insertAdjacentHTML('beforeend','<p class="center">차단한 주최자의 초대장이에요. <button type="button" id="unblock-host">차단 해제</button></p>');$('#p1').hidden=true;$('#unblock-host').onclick=()=>{const a=blockedAuthors();a.delete(r.host_author);ls('nw_blocked_authors_v2',JSON.stringify([...a]));ls('nw_hidden_party_'+QID,null);location.reload()};return}
- party=r;const d=safePartyData(r.data);S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);ccSet();
- let bi=d.bgu?URL_.indexOf(d.bgu):-1;S.bg=Math.max(0,bi);
- media=d.media&&d.media.u?{t:d.media.t,u:d.media.u,w:d.media.w,h:d.media.h,remote:d.media.u}:null;
- me=ls('nw_me_'+QID)||null;document.title=(S.title||'초대장')+' · 꼬모';show(1);playIntro()}
+function applyGuestDesign(r){const d=safePartyData(r.data);S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);ccSet();S.bg=Math.max(0,d.bgu?URL_.indexOf(d.bgu):-1);media=d.media&&d.media.u?{t:d.media.t,u:d.media.u,w:d.media.w,h:d.media.h,remote:d.media.u}:null;document.title=(S.title||'초대장')+' · 꼬모'}
+function guestMessage(message,label,handler){$('#p1').hidden=true;const root=document.querySelector('main,.wrap,body'),p=document.createElement('p');p.className='center';p.setAttribute('role','status');p.textContent=message;if(label){const b=document.createElement('button');b.type='button';b.id=label==='다시 보기'?'unhide-party':label==='차단 해제'?'unblock-host':'guest-retry';b.textContent=label;b.onclick=handler;p.append(' ',b)}root.append(p)}
+async function bootGuest(){document.body.classList.add('guest');await loadData();let r=null;try{r=await rpc('get_party',{p_id:QID})}catch(e){guestMessage('인터넷 연결을 확인하고 다시 시도해 주세요.','다시 시도',()=>location.reload());return}
+ if(!r){guestMessage('초대장을 찾을 수 없어요. 링크를 다시 확인해 주세요.');return}
+ const hidden=ls('nw_hidden_party_'+QID),blocked=!!(r.host_author&&blockedAuthors().has(r.host_author));
+ if(hidden||blocked){guestMessage(hidden?'숨긴 초대장이에요.':'차단한 주최자의 초대장이에요.',hidden?'다시 보기':'차단 해제',()=>{const a=blockedAuthors();if(r.host_author)a.delete(r.host_author);if(hidden&&hidden.startsWith('author:'))a.delete(hidden.slice(7));ls('nw_blocked_authors_v2',JSON.stringify([...a]));ls('nw_hidden_party_'+QID,null);location.reload()});return}
+ party=r;applyGuestDesign(r);me=ls('nw_me_'+QID)||null;show(1);playIntro()}
 function playIntro(){let seen=false;try{seen=sessionStorage.getItem('nw_intro_'+QID)}catch(e){}if(seen)return;bgmStop();
  const host=String(S.host||'').trim(),title=String(S.title||'').trim()||'모임',el=document.createElement('div');el.className='intro';el.id='intro';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
  const cols=['#ff3d6e','#ffd23f','#5ef2c2','#4d7cff','#ff8a00','#b98cff'];
@@ -1445,7 +1447,7 @@ function renderStart(){const occs=['birthday','home','drink','xmas','newyear','f
  const nm=s=>esc(String(s.title||'').trim()||'제목 없는 초대장');const drafts=getDrafts();
  $('#stcont').innerHTML=hasContent(S)?`<div class="cont"><div class="cont-pv"><div class="poster" id="pst0"></div></div><div class="cont-tx"><p class="t-cap">작성 중인 초대장${isSaved()?' · 저장됨':' · 저장 안 됨'}</p><p class="cont-t">${nm(S)}</p><button class="cta" type="button" id="resume">이어서 꾸미기</button></div></div>`:'';
  if(hasContent(S)){poster($('#pst0'),0);$('#resume').addEventListener('click',()=>{tool=null;renderTools();show(0)})}
- const mine=MINE.length?`<details class="stfold" data-fold="mine"${STF.mine?' open':''}><summary><span>내 초대장 <small>${MINE.length}</small></span>${ic('chev',18)}</summary>${AUTH.user?'':`<p class="t-cap lgcap" style="margin:-2px 0 4px">이 폰에서 만든 초대장이에요. <button type="button" class="lnk" data-login style="min-height:0;padding:0;font-size:inherit">로그인</button>하면 다른 폰에서도 볼 수 있어요.</p>`}`+MINE.map((p,k)=>`<button type="button" class="strow sm" data-mine="${k}"><span>${esc(String((p.data||{}).title||'').trim()||'제목 없는 초대장')} <small>공유 중</small></span>${ic('chev',18)}</button>`).join('')+'</details>':'';
+ const mine=MINE.length?`<details class="stfold" data-fold="mine"${STF.mine?' open':''}><summary><span>내 초대장 <small>${MINE.length}</small></span>${ic('chev',18)}</summary>${AUTH.user?'':`<p class="t-cap lgcap" style="margin:-2px 0 4px">이 폰에서 만든 초대장이에요. <button type="button" class="lnk" data-login style="min-height:0;padding:0;font-size:inherit">로그인</button>하면 다른 폰에서도 볼 수 있어요.</p>`}`+MINE.map((p,k)=>`<button type="button" class="strow sm" data-mine="${k}"><span>${esc(String((p.data||{}).title||'').trim()||'제목 없는 초대장')} <small>${p.moderated?'숨김 처리됨':'공유 중'}</small></span>${ic('chev',18)}</button>`).join('')+'</details>':'';
  $('#stmine').innerHTML='';
  $('#stlist').innerHTML=occs.map(o=>`<button type="button" class="strow" data-occ-new="${esc(o.id)}"><span class="em" aria-hidden="true">${o.i}</span><span>${esc(o.n)}</span>${ic('chev',18)}</button>`).join('')
   +`<button type="button" class="strow" data-occ-new=""><span class="em" aria-hidden="true">✏️</span><span>직접 만들기 <small>모든 디자인에서 고르기</small></span>${ic('chev',18)}</button>`
