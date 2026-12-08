@@ -42,6 +42,24 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .app{max-width:480px;margin:0 auto;padding:0 14px 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="compact-mobile-fix">
+#p0.on>.dock{position:static;flex-shrink:0}
+#p0.on>.tools{flex-shrink:0}
+#pst .title-edit{background:#29232e;color:#fff;border:1px solid #fff;box-shadow:0 1px 3px #0006}
+#pst .title-edit::after{inset:auto;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+#p1.on:has(#pvdock:not([hidden])){padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+#p1.on #pvdock:not([hidden]){position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);box-sizing:border-box;margin:0;z-index:26}
+@media(max-width:360px),(max-height:600px){
+ #p0.on>.stage>.poster{width:min(76%,calc(37dvh * .8))}
+ #p0.on>.recrow{margin:6px 0 0}
+ #p0.on>.tools{margin-top:6px}
+ #p0.on>.dock{margin-top:8px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+ #p0.on>.dock .cta{min-height:44px}
+ #p0.on>.dock .infobar{padding:0 10px}
+ body.toolopen #p0.on{height:auto;overflow:visible}
+ body.toolopen #p0.on>#opts{flex:auto;max-height:32dvh;min-height:100px}
+}
+</style>
 </head>
 <body>
 <div class="app" id="app">
