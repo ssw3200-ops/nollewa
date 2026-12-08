@@ -91,6 +91,50 @@ try{
  console.log('Valid design retained; malformed remote invitation rendered without script execution.');
  await gctx.close();
 
+
+ // External deletion page: isolated OAuth SDK stand-in, no real accounts.
+ const dctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ let signedIn=false,failRequest=true,requests=0,claims=0,oauth=0;
+ await dctx.addInitScript(()=>{localStorage.setItem('nw_onb','1');localStorage.setItem('nw_gt','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');localStorage.setItem('nw_my','{"example":"test-guest-edit-token"}')});
+ await dctx.route('**/*',async route=>{
+  const url=route.request().url();
+  if(url===base+'config.js')return route.fulfill({contentType:'text/javascript',body:'window.NOLLEWA_CFG={url:"https://ggomo-test.invalid",key:"test-public-key"};'});
+  if(url.includes('cdn.jsdelivr.net/npm/@supabase/supabase-js@')){
+   const stub=`window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:${signedIn?' {access_token:"test-token",user:{id:"test-user",user_metadata:{nickname:"Test"}}}':'null'}},error:null}),onAuthStateChange:()=>({}),signInWithOAuth:async({provider,options})=>{if(provider!=='kakao'||options.redirectTo!==location.origin+'/')throw Error('unexpected callback');await fetch('/test-oauth');location.href=options.redirectTo;return {error:null}}},rpc:async(name,args)=>{const r=await fetch('/test-delete',{method:'POST',body:JSON.stringify({name,args})});return r.ok?{data:true,error:null}:{data:null,error:new Error('test failure')}}})};`;
+   return route.fulfill({contentType:'text/javascript',body:stub});
+  }
+  if(url===base+'test-oauth'){signedIn=true;oauth++;return route.fulfill({json:{ok:true}})}
+  if(url===base+'test-delete'){
+   const body=JSON.parse(route.request().postData());
+   if(body.name!=='request_account_deletion_v2'||body.args.p_guest!=='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')throw Error('wrong request');
+   requests++;return route.fulfill({status:failRequest?500:200,json:{}});
+  }
+  if(url.startsWith('https://ggomo-test.invalid/')){
+   if(url.endsWith('/claim_party'))claims++;
+   return route.fulfill({json:url.endsWith('/my_parties')?[]:null});
+  }
+  if(url.startsWith(base))return route.continue();
+  return route.abort();
+ });
+ const dp=await dctx.newPage();const de=[];dp.on('pageerror',e=>de.push(String(e)));
+ await dp.goto(base+'delete-account.html');
+ await dp.locator('#delete-login').waitFor({state:'visible'});
+ if(await dp.locator('#request').isVisible())throw Error('anonymous delete form visible');
+ await dp.locator('#delete-login').click();
+ await dp.waitForURL(base+'delete-account.html');
+ await dp.locator('#request').waitFor({state:'visible'});
+ if(oauth!==1||claims!==0)throw Error('delete OAuth flow unexpectedly claimed guest invitations');
+ await dp.locator('#submit').click();if(requests!==0)throw Error('submitted without consent');
+ await dp.locator('#agree').check();
+ await dp.locator('#submit').click();
+ await dp.waitForFunction(()=>document.querySelector('#status').textContent.includes('접수하지 못했습니다'));
+ if(await dp.locator('#submit').isDisabled())throw Error('request failure cannot retry');
+ failRequest=false;await dp.locator('#submit').click();
+ await dp.waitForFunction(()=>document.querySelector('#status').textContent.includes('접수되었습니다'));
+ if(await dp.locator('#request').isVisible()||requests!==2||de.length)throw Error('deletion request recovery failed '+de.join(' '));
+ console.log('Deletion page OAuth return, no guest claim, consent, failure/retry and receipt passed (mock SDK).');
+ await dctx.close();
+
  // Store listing graphic uses a screenshot of the actual app, not invented functionality.
  const icon=readFileSync('icon/icon-512.png');
  if(icon.toString('hex',0,8)!=='89504e470d0a1a0a'||icon.readUInt32BE(16)!==512||icon.readUInt32BE(20)!==512||icon.length>1024*1024)throw Error('Play icon dimensions/size invalid');
