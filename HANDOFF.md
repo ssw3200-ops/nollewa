@@ -62,3 +62,10 @@
 - 업로드 제한: 30MiB 기존 버킷, 허용 형식 및 파일 경로, 베타 전체 일일 150건·로그인 계정 일일 40건·저장량 약 570MiB 기준(최대 파일 여유) 적용. 실제 파일 업로드 및 과부하 검증 필요; 엄격한 비용 상한이 아님.
 - account-cleanup Edge Function v3 ACTIVE / JWT 검증 활성화. 신고 파일 개별 삭제, 검토된 레거시 파일 제거, 공유/타인 파일 자동 삭제 금지. 관리자 화면 연동. 실제 Storage 객체와 Auth 사용자 삭제 E2E는 미완료.
 - PR #5: 최신 테스트 결과 확인 후 웹 반영 판단. 실제 사용자용 최종 키 AAB, TWA host-root DAL, Play Console 인증/비공개 테스트, 실기기 검증, 문의 채널 및 스토어 등록자료 최종 확인 필요.
+
+## main 배포 및 최종 서명 차단 — 2026-12-09
+- 출시 PR #5 병합 완료: cf8ff3e17a999bffaca32465837bfca4499df404. GitHub Pages 배포 성공(run 48091969753). config.js 및 Google 소유권 인증 파일 유지.
+- Android signing-readiness 점검(run 48092221336): 실제 업로드 서명 Secrets 미등록 확인. 빌드 안전하게 건너뜀. 임시 키 검증은 성공했으나 제출용 AAB는 아직 없음.
+- 신뢰 가능한 개인 Windows PC에서 release/setup-upload-key.ps1로 기존 키 재사용 또는 최초 키 생성, GitHub Secrets 직접 등록, 선택적으로 Android AAB 실행. 키나 비밀번호를 채팅·저장소·로그에 노출 금지.
+- Google Play Console 신원 인증·전화번호/기기 확인, 최초 앱 생성 및 실제 서명 AAB 업로드, Google Play 앱 서명 SHA-256 발급 후 사용자 사이트 루트 /.well-known/assetlinks.json 등록 필요.
+- 실제 로그인, Storage 및 Auth 삭제 E2E와 Play 설치본 검증 미완료. 일반 사용자 정식 출시 전에 확인. 문의 채널 유효성도 확인 필요.
