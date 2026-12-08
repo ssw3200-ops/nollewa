@@ -46,3 +46,12 @@
 - 남은 일: 006→007→008 SQL 스테이징 적용, 운영자 권한 확인, Edge Function 배포·테스트 후 운영 적용. DB 백업 필요. 실제 파일 업로드·삭제, 신고 대상 파일 제거, 카카오 연동 계정 삭제, 익명 업로드 남용 방지, 실제 연락처·리전 확인.
 - 사용자 사이트 저장소 ssw3200-ops.github.io 조회 시 404; Play 앱 서명 지문 확보 후 호스트 루트 DAL 배치. 기존 링크 유지.
 - 업로드 키 확인 및 Secrets 등록, 서명 AAB 생성. Play 신원 심사 및 전화번호·기기 인증, 테스트 트랙, 실제 그래픽 검토.
+
+## 3차 출시 검증 — 2026-12-08
+- 정책 CI 성공: https://github.com/ssw3200-ops/nollewa/actions/runs/48086378094 (006~008 권한/신고/DB 삭제/미디어 분류 포함).
+- 모바일 브라우저 CI 성공: https://github.com/ssw3200-ops/nollewa/actions/runs/48086835883 (320/390/430px 클릭, 실제 모임 정보 입력 및 데모 화면 캡처). 스크린샷 초안 아티팩트 ggomo-store-screenshot-drafts, ID 16180166267. 실제 로그인/서버/실기기 테스트와 스토어 이미지 검토는 미완료.
+- 임시 키 Android AAB 빌드 및 서명 지문 대조 성공: https://github.com/ssw3200-ops/nollewa/actions/runs/48086937067. 임시 키/산출물 폐기; 실제 업로드 키 등록과 AAB 생성은 미완료.
+- release/upgrade-006-008.sql: 기존 001~005 적용 DB 대상, 단일 트랜잭션 통합 마이그레이션. 실제 DB 실행하지 않음.
+- release/DEPLOY.md: Supabase 배포, 실제 서명키, TWA 호스트 루트, 운영 반영 체크리스트.
+- PR #5 draft 유지. config.js, main 및 운영 DB는 이번 차수에서 변경하지 않음.
+- 다음 차단 요건: 실제 Supabase 로그인/리전/관리자/백업 및 테스트 프로젝트 확인, 계정 정리 Edge Function 배포·검증, 업로드 남용 및 신고 파일 삭제 운영 검증, 업로드 키 등록, 호스트 루트 DAL, Play 신원 승인/전화번호·기기 인증. 실제 서명 AAB 및 설치 검증 전 제출 금지.
