@@ -35,6 +35,16 @@ Deno.serve(async req=>{
   if(typeof user_id!=='string'||!uuid.test(user_id))return reply(400,{error:'invalid user'});
   const inventory=async()=>{const {data,error}=await admin.rpc('account_media_inventory',{p_user:user_id,p_origin:url.replace(/\/$/,'')});if(error)throw error;return data};
   if(action==='preview')return reply(200,{inventory:await inventory()});
+  if(action==='account_media_remove_legacy'){
+   if(user_id===user.id)return reply(409,{error:'another administrator must handle your own account'});
+   if(typeof path!=='string'||confirm!==path)return reply(400,{error:'explicit confirmation required'});
+   const before=await inventory();if(!before.legacy.includes(path))return reply(409,{error:'file ownership requires separate review'});
+   const {error:prepareError}=await admin.rpc('prepare_account_deletion',{p_user:user_id});if(prepareError)throw prepareError;
+   const current=await inventory();if(!current.legacy.includes(path))return reply(409,{error:'file ownership changed'});
+   const {error}=await admin.storage.from('media').remove([path]);if(error)throw error;
+   const after=await inventory();if([...after.owned,...after.legacy,...after.shared,...after.foreign].includes(path))return reply(409,{error:'file still present'});
+   return reply(200,{removed:true,inventory:after});
+  }
   if(action!=='execute'||confirm!==user_id)return reply(400,{error:'explicit confirmation required'});
   if(user_id===user.id)return reply(409,{error:'another administrator must handle your own account'});
   const {error:prepareError}=await admin.rpc('prepare_account_deletion',{p_user:user_id});if(prepareError)throw prepareError;
