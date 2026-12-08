@@ -2,8 +2,8 @@ name: Release browser and screenshot checks
 on:
   workflow_dispatch:
   push:
-    branches: ['release/play-readiness','release/final-hardening']
-    paths: ['index.html','delete-account.html','sw.js','tests/release-browser.mjs','.github/workflows/release-browser.yml']
+    branches: ['release/play-readiness','release/final-hardening','release/audit-fixes']
+    paths: ['index.html','delete-account.html','sw.js','offline.html','tests/independent-audit.mjs','tests/release-browser.mjs','.github/workflows/release-browser.yml']
 permissions:
   contents: read
 jobs:
@@ -24,9 +24,12 @@ jobs:
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/ggomo-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node tests/release-browser.mjs
+          node tests/independent-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ggomo-store-screenshot-drafts
-          path: release-artifacts/
+          path: |
+            release-artifacts/
+            audit-artifacts/
           if-no-files-found: warn

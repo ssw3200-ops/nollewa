@@ -1,7 +1,7 @@
 name: Release policy checks
 on:
   push:
-    branches: ['release/play-readiness','release/final-hardening']
+    branches: ['release/play-readiness','release/final-hardening','release/audit-fixes']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -46,4 +46,6 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f supabase/008_deletion_media.sql
           psql -v ON_ERROR_STOP=1 -f supabase/009_beta_upload_guard.sql
           psql -v ON_ERROR_STOP=1 -f supabase/010_report_media_cleanup.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/011_audit_remediation.sql
           psql -v ON_ERROR_STOP=1 -f tests/release-policy.sql
+          psql -v ON_ERROR_STOP=1 -f tests/audit-remediation.sql
