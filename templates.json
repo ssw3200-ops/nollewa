@@ -1,6 +1,6 @@
 {
   "version": "2026-12-04",
-  "featured": ["t009", "t057", "t001", "t012", "t060", "t018", "t002", "t061", "t015", "t024", "t005", "t033"],
+  "featured": ["t081", "t082", "t083", "t009", "t057", "t001", "t012", "t060", "t018", "t002", "t061", "t015", "t024", "t005", "t033"],
   "occasions": [{"id": "formal", "n": "기념일·격식", "i": "💐"}, {"id": "xmas", "n": "연말·크리스마스", "i": "🎄"}, {"id": "birthday", "n": "생일", "i": "🎂"}, {"id": "home", "n": "홈파티·집들이", "i": "🏠"}, {"id": "drink", "n": "술자리·번개", "i": "🍻"}, {"id": "newyear", "n": "신년·카운트다운", "i": "🎆"}, {"id": "cinema", "n": "영화·홈시네마", "i": "🍿"}, {"id": "outdoor", "n": "야외·가든", "i": "🌿"}],
   "styles": [{"id": "new", "n": "신규"}, {"id": "fun", "n": "웃긴"}, {"id": "emo", "n": "감성"}, {"id": "gold", "n": "고급·골드"}, {"id": "photo", "n": "사진"}, {"id": "live", "n": "움직이는"}, {"id": "retro", "n": "레트로"}, {"id": "minimal", "n": "미니멀"}, {"id": "solid", "n": "단색"}],
   "photos": [
@@ -68,6 +68,11 @@
     {"n": "트리 편지지", "f": "xmas_letter", "a": "#3d8a5a"},
     {"n": "노움", "f": "nisse", "a": "#d9363e"},
     {"n": "미니멀 트리", "f": "tree_min", "a": "#4f6f5f"}
+  ],
+  "art": [
+    {"n": "벨벳 생일 초대장", "f": "como_velvet", "a": "#ffcfab"},
+    {"n": "나이트 가든", "f": "como_garden", "a": "#cce7b0"},
+    {"n": "애프터 아워스", "f": "como_afterhours", "a": "#ddd1ff"}
   ],
   "templates": [
     {"id": "t001", "n": "No-Show Zero", "occ": ["drink"], "style": ["fun"], "color": "햇살 선버스트", "font": 0, "tc": 4, "sh": "none", "fr": "none", "fx": "confetti", "stk": [], "added": "2026-12-04"},
@@ -149,6 +154,9 @@
     {"id": "t077", "n": "Merry Watercolor", "occ": ["xmas"], "style": ["photo", "emo"], "bg": "xmas_wc", "font": 2, "tc": 4, "sh": "none", "fr": "none", "fx": "spark", "stk": [], "added": "2026-12-08"},
     {"id": "t078", "n": "Christmas Letter", "occ": ["xmas", "formal"], "style": ["photo", "emo", "retro"], "bg": "xmas_letter", "font": 2, "tc": 4, "sh": "none", "fr": "none", "fx": "snow", "stk": [], "added": "2026-12-08"},
     {"id": "t079", "n": "Nordic Gnome", "occ": ["xmas"], "style": ["photo", "minimal"], "bg": "nisse", "font": 1, "tc": 4, "sh": "none", "fr": "none", "fx": "snow2", "stk": [], "added": "2026-12-08"},
-    {"id": "t080", "n": "Minimal Tree", "occ": ["xmas", "formal"], "style": ["photo", "minimal"], "bg": "tree_min", "font": 2, "tc": 4, "sh": "none", "fr": "none", "fx": "gold", "stk": [], "added": "2026-12-08"}
+    {"id": "t080", "n": "Minimal Tree", "occ": ["xmas", "formal"], "style": ["photo", "minimal"], "bg": "tree_min", "font": 2, "tc": 4, "sh": "none", "fr": "none", "fx": "gold", "stk": [], "added": "2026-12-08"},
+    {"id": "t81", "n": "벨벳 생일 초대장", "occ": ["birthday", "formal"], "style": ["gold", "emo"], "bg": "como_velvet", "font": 0, "tc": 0, "sh": "shadow", "fr": "none", "fx": "foilGlow", "stk": [], "added": "2026-12-08"},
+    {"id": "t82", "n": "나이트 가든", "occ": ["home", "outdoor"], "style": ["emo", "minimal"], "bg": "como_garden", "font": 0, "tc": 0, "sh": "shadow", "fr": "none", "fx": "none", "stk": [], "added": "2026-12-08"},
+    {"id": "t83", "n": "애프터 아워스", "occ": ["drink", "newyear", "cinema"], "style": ["retro", "gold"], "bg": "como_afterhours", "font": 0, "tc": 0, "sh": "shadow", "fr": "none", "fx": "foilGlow", "stk": [], "added": "2026-12-08"}
   ]
 }
