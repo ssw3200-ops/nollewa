@@ -1,0 +1,48 @@
+name: Release policy checks
+on:
+  push:
+    branches: ['release/play-readiness']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: ggomo_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: ggomo_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/check-web.mjs
+      - name: Database integration tests
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/bootstrap.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/schema.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/005_hidden_items.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/006_play_readiness.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/007_moderation.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/008_deletion_media.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/009_beta_upload_guard.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/010_report_media_cleanup.sql
+          psql -v ON_ERROR_STOP=1 -f tests/release-policy.sql
