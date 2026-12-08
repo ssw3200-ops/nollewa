@@ -21,6 +21,25 @@ const legacy=typeof key==='string'&&key.startsWith('eyJ');
 const isAnon=legacy&&JSON.parse(Buffer.from(key.split('.')[1],'base64url').toString()).role==='anon';
 assert.ok(typeof key==='string'&&(key.startsWith('sb_publishable_')||isAnon),'Expected only a public client key');
 const headers={apikey:key,...(isAnon?{Authorization:'Bearer '+key}:{}),'Content-Type':'application/json'};
+const settings=await get(expectedOrigin+'/auth/v1/settings',{headers});
+assert.equal(settings.status,200,'Auth settings HTTP status');
+const authSettings=await settings.json();
+assert.equal(authSettings.external?.kakao,true,'Kakao provider not enabled');
+console.log('Kakao provider enabled.');
+const authorize=new URL(expectedOrigin+'/auth/v1/authorize');
+authorize.search=new URLSearchParams({provider:'kakao',redirect_to:site,scopes:'profile_nickname profile_image'}).toString();
+const oauth=await get(authorize,{headers,redirect:'manual'});
+assert.ok([302,303,307,308].includes(oauth.status),'OAuth redirect not returned: '+oauth.status);
+const dest=new URL(oauth.headers.get('location'));
+assert.equal(dest.protocol,'https:');
+assert.equal(dest.hostname,'kauth.kakao.com','Unexpected OAuth destination');
+assert.equal(dest.searchParams.get('redirect_uri'),expectedOrigin+'/auth/v1/callback','Unexpected provider callback');
+console.log('Kakao OAuth authorization endpoint redirects to expected provider/callback; no login attempted.');
+for(const table of ['parties','rsvps','comments','app_admins','account_deletion_requests','content_reports','party_media_history']){
+ const response=await get(expectedOrigin+'/rest/v1/'+table+'?select=*&limit=0',{headers});
+ assert.ok([401,403,404].includes(response.status),table+' direct table access not denied: '+response.status);
+ console.log('Anonymous direct table read denied: '+table);
+}
 const request=(path,body)=>get(expectedOrigin+path,{method:'POST',headers,body:JSON.stringify(body)});
 const r=await request('/rest/v1/rpc/get_party',{p_id:'ggomo-nonexistent-preflight-fca3a615'});
 assert.equal(r.status,200,'Public invitation lookup unavailable');
