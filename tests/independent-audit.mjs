@@ -39,8 +39,11 @@ try{
   await ctx.addInitScript(()=>localStorage.setItem('nw_onb','1'));
   await ctx.route('**/*',r=>r.request().url()===base+'config.js'?r.fulfill({contentType:'application/javascript',body:'window.NOLLEWA_CFG={};'}):r.request().url().startsWith(base)?r.continue():r.abort());
   const page=await ctx.newPage();await page.goto(base);await page.locator('[data-occ-new="birthday"]').click();
-  const before=await page.evaluate(()=>{S.stk=[{k:'e',v:'🎈',x:.5,y:.5,s:.16,r:0}];S.fr='gold';S.font=2;S.tc=3;P();return JSON.stringify([S.stk,S.fr,S.font,S.tc])});
-  await page.locator('#recbtn').click();const after=await page.evaluate(()=>JSON.stringify([S.stk,S.fr,S.font,S.tc]));assert(before===after,'user design lost');await ctx.close()
+  await page.locator('#tools [data-t="bg"]').click();await page.locator('#opts [data-fr="gold"]').click();
+  await page.locator('#tools [data-t="stk"]').click();await page.locator('#opts [data-add]').first().click();
+  await page.locator('#tools [data-t="tag"]').click();await page.locator('#opts [data-font="2"]').click();await page.locator('#opts [data-tc="3"]').click();
+  const snapshot=()=>page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('nollewa9'));return JSON.stringify([s.stk,s.fr,s.font,s.tc])});
+  const before=await snapshot();await page.locator('#opts .optx').click();await page.locator('#recbtn').click();const after=await snapshot();assert(before===after,'user design lost');await ctx.close()
  });
  await check('UX-03 past D-day and guest invitation',async()=>{const g=await newGuest();try{assert((await g.page.locator('#pst2').innerText()).includes('D+'),'past date not D+');assert(g.errors.length===0,g.errors.join(' '));await g.page.screenshot({path:'audit-artifacts/guest.png'})}finally{await g.ctx.close()}});
  await check('UX-04 first response consent and name',async()=>{const g=await newGuest();try{
