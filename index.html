@@ -784,7 +784,7 @@ function fitRect(bw,bh){const ar=media.w/media.h,mode=fitMode(bw/bh);let w,h;
  w*=S.z;h*=S.z;return{x:(bw-w)/2+S.px*bw*.5,y:(bh-h)/2+S.py*bh*.5,w,h,mode}}
 function mediaHtml(boxAr){if(!media)return'';const r=fitRect(100,100/boxAr),tag=media.t==='img'?'img':'video',att=media.t==='img'?'alt=""':'autoplay muted loop playsinline';
  const st=`left:${r.x}%;top:${r.y*boxAr}%;width:${r.w}%;height:${r.h*boxAr}%`;
- return `<div class="mbox">${r.mode==='contain'||S.z<1?`<${tag} class="blur" src="${media.u}" ${att}></${tag}>`:''}<${tag} class="main" src="${media.u}" ${att} style="${st}"></${tag}></div>`}
+ return `<div class="mbox">${r.mode==='contain'||S.z<1?`<${tag} class="blur" src="${esc(media.u)}" ${att}></${tag}>`:''}<${tag} class="main" src="${esc(media.u)}" ${att} style="${st}"></${tag}></div>`}
 async function setMedia(f){if(!f)return;const isV=f.type.startsWith('video');
  if(media)URL.revokeObjectURL(media.u);
  if(isV){const u=URL.createObjectURL(f);const v=document.createElement('video');v.muted=true;v.preload='metadata';v.src=u;
@@ -1312,8 +1312,8 @@ let MINE=[];
 async function loadMine(){if(AUTH.user){try{MINE=await rpc('my_parties',{})||[]}catch(e){MINE=[]}return}
  const ids=Object.keys(myParties()).slice(-20).reverse();const rs=await Promise.all(ids.map(id=>rpc('get_party',{p_id:id}).catch(()=>null)));MINE=rs.filter(r=>r&&r.id).map(r=>({id:r.id,data:r.data}))}
 function openMine(k){const p=MINE[k];if(!p)return;if(S.pid&&S.pid===p.id){tool=null;renderTools();return show(0)}askKeep(()=>openMine_(p))}
-function openMine_(p){freshS();const d=p.data||{};S=Object.assign(S,d,{stk:d.stk||[],pid:p.id,infoDone:true,touched:true,dc:!!d.dc});
- const bi=d.bgu?URL_.indexOf(d.bgu):-1;S.bg=bi>=0?bi:0;ccSet();if(d.media&&d.media.u)media={t:d.media.t,u:d.media.u,w:d.media.w,h:d.media.h,remote:d.media.u};
+function openMine_(p){freshS();const d=safePartyData(p.data);S=Object.assign(S,d,{pid:p.id,infoDone:true,touched:true});
+ ccSet();const bi=d.bgu?URL_.indexOf(d.bgu):-1;S.bg=bi>=0?bi:0;if(d.media&&d.media.u)media={t:d.media.t,u:d.media.u,w:d.media.w,h:d.media.h,remote:d.media.u};
  me=ls('nw_me_'+p.id)||null;tool=null;save();renderTools();show(0)}
 let publishing=false,guestOk=false;
 async function goInvite(){if(!ONLINE)return show(1);if(publishing)return;if(missing().length)return openInfo(true);if(!await agreeToPublish())return;if(!AUTH.user&&!S.pid&&!guestOk&&KAKAO_ON){await authInit();if(!AUTH.user)return openLogin('publish')}publishing=true;const b=$('#pvgo')||document.createElement('button'),t0=b.innerHTML;b.disabled=true;b.setAttribute('aria-busy','true');b.textContent=S.pid?'반영하는 중…':'링크 만드는 중…';const fresh=!S.pid;
@@ -1364,11 +1364,45 @@ function applySeed(seed){const ok=(arr,v)=>arr.some(o=>o.k===v);
  if(ok(FX,seed.fx))S.fx=seed.fx;if(FONTS[seed.font])S.font=seed.font;if(TCOL[seed.tc]!==undefined)S.tc=seed.tc;if(['shadow','outline','glow','none'].includes(seed.sh))S.sh=seed.sh;if(ok(FR,seed.fr))S.fr=seed.fr;if(ok(DDS,seed.dd))S.dd=seed.dd;
  if(seed.bgm){S.bgm=seed.bgm;S.bgmSet=true}S.dc=!!seed.dc;
  S.stk=[...base,...(seed.stk||[])]}
+// Remote invitations are untrusted even when returned by our own RPC.
+function safeRemoteMediaURL(value){
+ if(typeof value!=='string'||value.length>2048)return null;
+ try{const u=new URL(value),base=new URL(CFG.url);if(u.protocol!=='https:'||u.origin!==base.origin||u.username||u.password||u.search||u.hash)return null;
+ if(!/^\/storage\/v1\/object\/public\/media\/(?:og\/)?[0-9]{4}-(?:0[1-9]|1[0-2])\/[a-f0-9]{32}\.(?:jpg|mp4|mov|webm)$/.test(u.pathname))return null;
+ return u.href}catch(e){return null}
+}
+function safePartyData(value){
+ const d=value&&typeof value==='object'&&!Array.isArray(value)?value:{},o={};
+ const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+ const number=(v,lo,hi,fallback)=>typeof v==='number'&&Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):fallback;
+ const idx=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0;
+ const pick=(v,allowed,fallback)=>allowed.includes(v)?v:fallback;
+ for(const [k,n] of [['title',24],['place',60],['addr',80],['host',10],['msg',120]])o[k]=str(d[k],n);
+ o.date=typeof d.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&!Number.isNaN(Date.parse(d.date))?d.date:'';
+ o.time=typeof d.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(d.time)?d.time:'';
+ o.tbd=d.tbd===true;o.dc=d.dc===true;o.cc=typeof d.cc==='string'&&/^#[0-9a-f]{6}$/i.test(d.cc)?d.cc:'#ff6b9a';
+ o.font=idx(d.font,FONTS.length);o.tc=idx(d.tc,TCOL.length);
+ o.fx=pick(d.fx,FX.map(x=>x.k),'none');o.sh=pick(d.sh,SH.map(x=>x.k),'shadow');o.fr=pick(d.fr,FR.map(x=>x.k),'none');o.dd=pick(d.dd,DDS.map(x=>x.k),'tag');
+ o.mm=pick(d.mm,['full','pola'],'full');o.fit=pick(d.fit,['auto','cover','contain'],'auto');o.bgm=bgmOk(d.bgm)?d.bgm:'none';
+ o.z=number(d.z,.6,2.5,1);o.px=number(d.px,-1,1,0);o.py=number(d.py,-1,1,0);
+ o.stk=(Array.isArray(d.stk)?d.stk:[]).slice(0,100).flatMap(t=>{
+  if(!t||typeof t!=='object'||!['i','a','p','e','t'].includes(t.k)||typeof t.v!=='string')return [];
+  if(t.k==='i'&&!STK_SET.has(t.v)||t.k==='a'&&!Object.hasOwn(ANIM,t.v)||t.k==='p'&&!Object.hasOwn(PREM,t.v))return [];
+  return [{k:t.k,v:str(t.v,120),x:number(t.x,-1,2,.5),y:number(t.y,-1,2,.5),s:number(t.s,.01,2,.15),r:number(t.r,-3600,3600,0),bx:pick(t.bx,BX.map(x=>x.k),'fill'),c:idx(t.c,TC.length),f:idx(t.f,FONTS.length)}]
+ });
+ const custom='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="${o.cc}"/></svg>`);
+ o.bgu=d.bgu===custom?custom:(typeof d.bgu==='string'&&URL_.includes(d.bgu)?d.bgu:null);
+ o.tplId=typeof d.tplId==='string'&&TPL.some(t=>t.id===d.tplId)?d.tplId:null;
+ const m=d.media,u=safeRemoteMediaURL(m&&m.u);
+ o.media=u&&m&&['img','vid'].includes(m.t)?{t:m.t,u,w:number(m.w,1,16384,9),h:number(m.h,1,16384,16)}:null;
+ o.og=safeRemoteMediaURL(d.og);
+ return o
+}
 async function bootGuest(){document.body.classList.add('guest');if(ls('nw_hidden_party_'+QID)==='1'){document.querySelector('main,.wrap,body').insertAdjacentHTML('beforeend','<p class="center">숨긴 초대장이에요. <button type="button" id="unhide-party">다시 보기</button></p>');$('#p1').hidden=true;$('#unhide-party').onclick=()=>{ls('nw_hidden_party_'+QID,null);location.reload()};return}await loadData();let r=null;try{r=await rpc('get_party',{p_id:QID})}catch(e){}
  if(!r){document.querySelector('main,.wrap,body').insertAdjacentHTML('beforeend','<p class="center">초대장을 찾을 수 없어요.<br>링크를 다시 확인해 주세요.</p>');$('#p1').hidden=true;return}
  if(r.host_author&&blockedAuthors().has(r.host_author)){document.querySelector('main,.wrap,body').insertAdjacentHTML('beforeend','<p class="center">차단한 주최자의 초대장이에요. <button type="button" id="unblock-host">차단 해제</button></p>');$('#p1').hidden=true;$('#unblock-host').onclick=()=>{const a=blockedAuthors();a.delete(r.host_author);ls('nw_blocked_authors_v2',JSON.stringify([...a]));ls('nw_hidden_party_'+QID,null);location.reload()};return}
- party=r;const d=r.data||{};S=Object.assign(JSON.parse(JSON.stringify(DEF)),d,{stk:d.stk||[],dc:!!d.dc});ccSet();
- let bi=d.bgu?URL_.indexOf(d.bgu):-1;if(bi<0&&d.bgu){BG.push({n:'saved'});URL_.push(d.bgu);bi=URL_.length-1}S.bg=Math.max(0,bi);
+ party=r;const d=safePartyData(r.data);S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);ccSet();
+ let bi=d.bgu?URL_.indexOf(d.bgu):-1;S.bg=Math.max(0,bi);
  media=d.media&&d.media.u?{t:d.media.t,u:d.media.u,w:d.media.w,h:d.media.h,remote:d.media.u}:null;
  me=ls('nw_me_'+QID)||null;document.title=(S.title||'초대장')+' · 꼬모';show(1);playIntro()}
 function playIntro(){let seen=false;try{seen=sessionStorage.getItem('nw_intro_'+QID)}catch(e){}if(seen)return;bgmStop();
