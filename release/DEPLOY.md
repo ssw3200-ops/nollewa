@@ -15,8 +15,8 @@
 - 예: keytool -genkeypair -v -keystore ggomo-upload.p12 -storetype PKCS12 -keyalg RSA -keysize 2048 -validity 10000 -alias upload
 - 비밀번호는 프롬프트에서 입력하고 안전하게 보관. 키를 공유 채팅이나 공개 GitHub에 올리지 않음.
 - 로컬에서 키 파일을 Base64로 변환한 뒤 GitHub Actions Secrets에 ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS 등록. Bash: base64 -w 0 ggomo-upload.p12 (macOS: base64 -i ggomo-upload.p12). PowerShell: [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path ggomo-upload.p12))).
-- Actions → Android AAB → Run workflow, release/play-readiness 선택 가능 여부 확인. workflow_dispatch는 기본 브랜치에 워크플로가 있어야 함. versionCode는 이전 Play 업로드보다 큰 값. 임시 smoke test 키는 업로드용으로 사용하지 않는다.
-- 실제 서명·AAB 파일 검증 후 Play Console 내부 테스트에 업로드.
+- Actions → Android AAB → Run workflow → main 선택. 서명키 등록 후 실행. 현재 workflow는 서명 Secrets가 없으면 제출용 AAB를 생성하지 않음. versionCode는 이전 Play 업로드보다 큰 값. 임시 smoke test 키는 업로드용으로 사용하지 않는다.
+- 실제 서명·AAB 파일 검증 후 Play Console 내부 테스트에 업로드. 이후 비공개 테스트 트랙을 별도로 설정.
 
 ## 3. Digital Asset Links
 - Play Console → 앱 무결성 → 앱 서명 키 인증서의 SHA-256 복사. 업로드 인증서가 아니라 Google Play 앱 서명 인증서.
@@ -29,3 +29,9 @@
 - 승인된 PR에서 main 최신 변경 사항을 보존하고 운영 반영. config.js 및 Search Console 인증 파일 보존. 운영 DB 변경과 웹 배포 순서 점검.
 - 앱 개인정보처리방침, 이용약관, 삭제 요청 URL, 관리자 접근, 연락처 실제 동작 확인.
 - Play 등록자료는 release/PLAY_CONSOLE.md. 실제 앱과 일치하는 답변만 제출.
+
+## 현재 배포 상태 (2026-12-09)
+- Supabase 006~010 및 account-cleanup v3 실제 배포 완료. 동일 SQL 재실행 불필요. 실제 테스트 계정의 로그인/Storage/Auth 삭제 E2E는 남아 있음.
+- release/setup-upload-key.ps1: 최초 업로드 키를 신뢰할 수 있는 Windows PC에서 준비하고 GitHub Secrets를 등록할 때 사용. 기존 키가 있다면 반드시 재사용. `-Build` 옵션은 main의 Android AAB 실행을 요청한다.
+- release/FINAL_SUBMISSION.md: 데이터 보안 입력 기준과 실기기 점검표. 실제 지원 채널과 카카오 수집 범위는 확인 후 제출.
+- TWA 호스트 루트는 실제 HTTP 404. Play 앱 서명 인증서 SHA-256이 나온 후 별도 사용자 사이트 루트에 등록해야 함.

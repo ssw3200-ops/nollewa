@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, copyFileSync, statSync } from 'node:fs';
 const base='http://127.0.0.1:4173/';
 mkdirSync('release-artifacts',{recursive:true});
 const browser=await chromium.launch({headless:true});
@@ -56,4 +56,105 @@ try{
  await page.screenshot({path:'release-artifacts/05-rsvp.png',animations:'disabled'});
  if(errors.length)throw Error(errors.join('\n'));
  await ctx.close();
+
+ // Simulate the real guest RPC without writing any public database records.
+ const gctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ const api='https://ggomo-test.invalid';
+ const custom='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="#123456"/></svg>');
+ const valid={title:'검증용 정상 초대장',date:'2026-12-24',time:'19:00',place:'우리 집',host:'친구',cc:'#123456',bgu:custom,font:1,tc:2,fr:'gold',sh:'outline',fx:'none',bgm:'none',dd:'circle',stk:[{k:'e',v:'🎈',x:.5,y:.5,s:.15,r:0}],media:{t:'img',u:api+'/storage/v1/object/public/media/2026-12/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.jpg',w:800,h:600}};
+ const attack={title:'검증용 악성 초대장',date:{},time:[],font:999999,tc:-1,sh:'shadow" onmouseover="window.__unsafe=1',fr:'" onmouseover="window.__unsafe=1',dd:'" onclick="window.__unsafe=1',bgu:"x');\" onmouseover=\"window.__unsafe=1",media:{t:'img',u:'x" onerror="window.__unsafe=1',w:0,h:0},stk:[null,{k:'a',v:'constructor'},{k:'p',v:'__proto__'},{k:'t',v:'<img src=x onerror=window.__unsafe=1>',x:'bad',y:1,s:'1" onmouseover="window.__unsafe=1',r:'bad',c:999,f:999}]};
+ await gctx.route('**/*',async route=>{
+  const u=route.request().url();
+  if(u===base+'config.js')return route.fulfill({contentType:'text/javascript',body:'window.NOLLEWA_CFG={url:"'+api+'",key:"test-publishable-key"};'});
+  if(u.startsWith(api+'/rest/v1/')){
+   const fn=u.split('/').pop(),args=route.request().postDataJSON()||{};
+   if(fn==='get_party')return route.fulfill({json:{id:args.p_id,host_author:'test-host',data:args.p_id==='valid'?valid:attack,rsvps:[],comments:[]}});
+   return route.fulfill({json:null});
+  }
+  if(u.startsWith(api+'/storage/'))return route.fulfill({status:404});
+  if(u.startsWith(base))return route.continue();
+  return route.abort();
+ });
+ const gp=await gctx.newPage();const ge=[];gp.on('pageerror',e=>ge.push(String(e)));
+ await gp.goto(base+'?i=valid');await gp.locator('#p1.on').waitFor();
+ if(!(await gp.locator('#pst2 h2').innerText()).includes(valid.title))throw Error('valid invitation did not render');
+ if(await gp.locator('#pst2 .main').getAttribute('src')!==valid.media.u)throw Error('valid media rejected');
+ if(!(await gp.locator('#pst2 .frame').getAttribute('class')).includes('fr-gold'))throw Error('valid frame lost');
+ const bg=await gp.locator('#pst2 .bg').getAttribute('style');
+ if(!bg.includes(encodeURIComponent('#123456')))throw Error('custom color lost');
+ await gp.goto(base+'?i=malformed');await gp.locator('#p1.on').waitFor();
+ if(!(await gp.locator('#pst2 h2').innerText()).includes(attack.title))throw Error('malformed invitation not rendered safely');
+ if(await gp.locator('#pst2 [onerror],#pst2 [onmouseover],#pst2 [onclick]').count())throw Error('unsafe inline handler in invitation');
+ if(await gp.locator('#pst2 .mbox').count())throw Error('untrusted media rendered');
+ if(await gp.evaluate(()=>window.__unsafe===1))throw Error('untrusted script executed');
+ if(ge.length)throw Error(ge.join('\n'));
+ console.log('Valid design retained; malformed remote invitation rendered without script execution.');
+ await gctx.close();
+
+
+ // External deletion page: isolated OAuth SDK stand-in, no real accounts.
+ const dctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ let signedIn=false,failRequest=true,requests=0,claims=0,oauth=0;
+ await dctx.addInitScript(()=>{localStorage.setItem('nw_onb','1');localStorage.setItem('nw_gt','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');localStorage.setItem('nw_my','{"example":"test-guest-edit-token"}')});
+ await dctx.route('**/*',async route=>{
+  const url=route.request().url();
+  if(url===base+'config.js')return route.fulfill({contentType:'text/javascript',body:'window.NOLLEWA_CFG={url:"https://ggomo-test.invalid",key:"test-public-key"};'});
+  if(url.includes('cdn.jsdelivr.net/npm/@supabase/supabase-js@')){
+   const stub=`window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:${signedIn?' {access_token:"test-token",user:{id:"test-user",user_metadata:{nickname:"Test"}}}':'null'}},error:null}),onAuthStateChange:()=>({}),signInWithOAuth:async({provider,options})=>{if(provider!=='kakao'||options.redirectTo!==location.origin+'/')throw Error('unexpected callback');await fetch('/test-oauth');location.href=options.redirectTo;return {error:null}}},rpc:async(name,args)=>{const r=await fetch('/test-delete',{method:'POST',body:JSON.stringify({name,args})});return r.ok?{data:true,error:null}:{data:null,error:new Error('test failure')}}})};`;
+   return route.fulfill({contentType:'text/javascript',body:stub});
+  }
+  if(url===base+'test-oauth'){signedIn=true;oauth++;return route.fulfill({json:{ok:true}})}
+  if(url===base+'test-delete'){
+   const body=JSON.parse(route.request().postData());
+   if(body.name!=='request_account_deletion_v2'||body.args.p_guest!=='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')throw Error('wrong request');
+   requests++;return route.fulfill({status:failRequest?500:200,json:{}});
+  }
+  if(url.startsWith('https://ggomo-test.invalid/')){
+   if(url.endsWith('/claim_party'))claims++;
+   return route.fulfill({json:url.endsWith('/my_parties')?[]:null});
+  }
+  if(url.startsWith(base))return route.continue();
+  return route.abort();
+ });
+ const dp=await dctx.newPage();const de=[];dp.on('pageerror',e=>de.push(String(e)));
+ await dp.goto(base+'delete-account.html');
+ await dp.locator('#delete-login').waitFor({state:'visible'});
+ if(await dp.locator('#request').isVisible())throw Error('anonymous delete form visible');
+ await dp.locator('#delete-login').click();
+ await dp.waitForURL(base+'delete-account.html');
+ await dp.locator('#request').waitFor({state:'visible'});
+ if(oauth!==1||claims!==0)throw Error('delete OAuth flow unexpectedly claimed guest invitations');
+ await dp.locator('#submit').click();if(requests!==0)throw Error('submitted without consent');
+ await dp.locator('#agree').check();
+ await dp.locator('#submit').click();
+ await dp.waitForFunction(()=>document.querySelector('#status').textContent.includes('접수하지 못했습니다'));
+ if(await dp.locator('#submit').isDisabled())throw Error('request failure cannot retry');
+ failRequest=false;await dp.locator('#submit').click();
+ await dp.waitForFunction(()=>document.querySelector('#status').textContent.includes('접수되었습니다'));
+ if(await dp.locator('#request').isVisible()||requests!==2||de.length)throw Error('deletion request recovery failed '+de.join(' '));
+ console.log('Deletion page OAuth return, no guest claim, consent, failure/retry and receipt passed (mock SDK).');
+ await dctx.close();
+
+ // Store listing graphic uses a screenshot of the actual app, not invented functionality.
+ const icon=readFileSync('icon/icon-512.png');
+ if(icon.toString('hex',0,8)!=='89504e470d0a1a0a'||icon.readUInt32BE(16)!==512||icon.readUInt32BE(20)!==512||icon.length>1024*1024)throw Error('Play icon dimensions/size invalid');
+ copyFileSync('icon/icon-512.png','release-artifacts/play-icon-512.png');
+ const screenshot=readFileSync('release-artifacts/04-invitation.png').toString('base64');
+ const graphicPage=await browser.newPage({viewport:{width:1024,height:500},deviceScaleFactor:1});
+ await graphicPage.goto(base);
+ await graphicPage.setContent(`<!doctype html><html lang="ko"><meta charset="utf-8"><style>
+ *{box-sizing:border-box}body{margin:0;width:1024px;height:500px;overflow:hidden;background:#fff5f3;font-family:"Noto Sans CJK KR",sans-serif;color:#2b2024}
+ main{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 83% 20%,#ffb7ce 0,transparent 42%),linear-gradient(120deg,#fff5f3,#ffe4e9)}
+ .copy{position:absolute;left:62px;top:80px;width:565px;z-index:2}
+ .brand{font-size:25px;font-weight:800;color:#d62b61;letter-spacing:-1px;margin:0 0 22px}
+ h1{font-size:49px;letter-spacing:-3px;line-height:1.35;margin:0 0 22px;font-weight:900}
+ p.sub{font-size:22px;letter-spacing:-1px;color:#634753;margin:0;line-height:1.5}
+ .device{position:absolute;right:68px;top:34px;width:259px;height:459px;background:white;border:7px solid #33262c;border-radius:27px;overflow:hidden;box-shadow:0 18px 42px #9c345b55;transform:rotate(5deg)}
+ .device img{width:100%;height:100%;object-fit:cover}
+ .label{position:absolute;left:62px;bottom:38px;color:#8e5366;font-size:15px;letter-spacing:.04em}
+ </style><main><div class="copy"><div class="brand">꼬모 · GGomo</div><h1>초대장은 힙하게,<br>모임은 완벽하게.</h1><p class="sub">꾸미고 공유하고, 참석 응답까지 한 번에.</p></div><div class="device"><img src="data:image/png;base64,${screenshot}" alt="실제 꼬모 초대장 화면"></div><div class="label">친구 모임을 위한 초대장</div></main></html>`);
+ await graphicPage.evaluate(()=>document.fonts.ready);
+ await graphicPage.screenshot({path:'release-artifacts/play-feature-1024x500.jpg',type:'jpeg',quality:94});
+ await graphicPage.close();
+ console.log('Play icon and 1024x500 feature graphic created.');
 }catch(e){console.error(e);process.exitCode=1}finally{await browser.close()}

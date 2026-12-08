@@ -14,7 +14,7 @@
 • 카카오 로그인은 선택: 게스트로도 초대장 만들기
 공유한 링크는 전달될 수 있으니 민감한 정보가 포함되지 않았는지 확인하세요.
 
-## 제출 URL (운영 배포 후 실제 접속 확인)
+## 제출 URL (2026-12-09 실제 HTTP 200 확인)
 사이트 https://ssw3200-ops.github.io/nollewa/
 개인정보처리방침 https://ssw3200-ops.github.io/nollewa/privacy.html
 계정 삭제 https://ssw3200-ops.github.io/nollewa/delete-account.html
@@ -39,9 +39,11 @@ The app is a mobile invitation creator. Sign-in is optional for invitation creat
 - 콘텐츠 등급: 사용자 생성 콘텐츠, 온라인 상호작용, 사용자가 임의로 입력하는 초대장 정보/이미지 존재를 사실대로 답변. 목표 이용자는 성인 2030; 실제 대상 연령 설정은 이용약관과 일치시킬 것.
 
 ## 그래픽
-- 앱 아이콘: 기존 icon/icon-512.png 검토. Play 규격 512x512 PNG 확인.
-- 기능 그래픽: 1024x500, JPEG 또는 알파 없는 24-bit PNG. 실제 브랜드 디자인 확정 후 제작.
-- 휴대전화 스크린샷: 실제 앱의 시작, 꾸미기, 초대장, 참석/댓글, 공유 화면. 1080x1920 권장. 최소 제출 규격 충족 확인. 더미 이름/모임을 사용하고 개인정보·실제 초대 링크·가짜 기능을 노출하지 않음.
+- [그래픽 파일 묶음](https://github.com/ssw3200-ops/nollewa/actions/runs/48093674536): Artifacts → ggomo-store-screenshot-drafts.
+- play-icon-512.png: 기존 브랜드 아이콘 512x512 PNG, 1 MiB 이하 검사 통과.
+- play-feature-1024x500.jpg: 1024x500 JPEG, 실제 앱 초대장 화면 기반.
+- 01~05 PNG: 홈, 편집, 템플릿, 초대장, 참석 응답. 데모 환경 실제 UI 캡처. 가상의 모임 정보를 사용했으며 실제 로그인·공유 흐름 캡처는 별도 확인 필요.
+- 최종 업로드 전에 이미지 시각 검토 및 실제 Android 설치 화면과 일치 여부 확인.
 
 ## 비공개 테스트
 15~20명 모집, 최소 12명 14일 연속 참여 유지. Google 계정 이메일을 비공개로 수집, 테스트 링크 발송, 실제 사용과 피드백 기록.
@@ -53,3 +55,11 @@ https://support.google.com/googleplay/android-developer/answer/10787469
 https://support.google.com/googleplay/android-developer/answer/13327111
 https://support.google.com/googleplay/android-developer/answer/9876937
 https://support.google.com/googleplay/android-developer/answer/9866151
+
+## 2026-12-09 최종 점검 기록
+- 실제 공개 사이트·개인정보처리방침·약관·계정 삭제·신고 관리 URL HTTP 200.
+- 공개 초대장 RPC 정상 응답, 존재하지 않는 초대장 null 반환.
+- 비로그인 신고 관리·계정 삭제 요청·삭제 준비·관리자 Edge Function 접근 거부 확인.
+- TWA 호스트 루트 assetlinks.json HTTP 404. 실제 Play 앱 서명 지문과 루트 호스트 등록 필요.
+- [실제 공개 API 읽기 전용 검사](https://github.com/ssw3200-ops/nollewa/actions/runs/48093880199).
+- 데이터 보안·콘텐츠 등급은 실제 SDK·인증 동작 및 지원 채널 확인 후 최종 확정. 계정 삭제 URL 도달 가능과 실제 사용자 계정·미디어 삭제 E2E는 구분한다.
