@@ -1,6 +1,7 @@
 -- 008: inventory referenced and replaced media, freeze account writes during deletion.
 -- Apply after 007. Storage object bytes must be removed using the Storage API.
 begin;
+grant select on public.account_deletion_requests, public.app_admins to service_role;
 create table if not exists public.party_media_history(
  party_id text not null references public.parties(id) on delete cascade,
  url text not null check(char_length(url)<=2048),
