@@ -1,0 +1,19 @@
+{
+  "id": "/nollewa/",
+  "name": "꼬모 - 친구 모임 초대장",
+  "short_name": "꼬모",
+  "description": "링크 하나로 보내는 우리 모임 초대장. 꼭 모이자, 꼬모!",
+  "lang": "ko",
+  "start_url": "/nollewa/?source=app",
+  "scope": "/nollewa/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff5f3",
+  "theme_color": "#ff3d6e",
+  "categories": ["social", "lifestyle"],
+  "icons": [
+    { "src": "icon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

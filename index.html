@@ -11,6 +11,7 @@
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="1250">
 <link rel="icon" type="image/png" sizes="192x192" href="icon/icon-192.png">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
 <meta name="theme-color" content="#ff3d6e">
 <script src="config.js"></script>
@@ -1395,5 +1396,6 @@ window.addEventListener('popstate',e=>{if(GUEST)return;const p=e.state&&e.state.
 boot();
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
 </body>
 </html>
