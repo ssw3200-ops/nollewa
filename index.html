@@ -60,6 +60,12 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
  body.toolopen #p0.on>#opts{flex:auto;max-height:32dvh;min-height:100px}
 }
 </style>
+<style id="idle-preview-size">
+body:not(.toolopen) #p0.on>.stage{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 0}
+body:not(.toolopen) #p0.on>.stage>.poster{width:min(92%,calc(max(200px,100dvh - 290px) * .8),420px)}
+body:not(.toolopen) #p0.on>.dock{margin-top:auto}
+@media(max-width:360px),(max-height:600px){body:not(.toolopen) #p0.on>.stage>.poster{width:min(88%,calc(max(160px,100dvh - 290px) * .8))}}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -765,7 +771,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const save=()=>{if(GUEST)return;try{S.mediaSaved=media&&media.remote?{t:media.t,u:media.remote,w:media.w,h:media.h}:null;localStorage.setItem('nollewa9',JSON.stringify(S))}catch(e){}};
 const pd=d=>{const [y,m,x]=(d||'2026-12-19').split('-').map(Number);return new Date(y,m-1,x)};
 function fmt(){if(!S.date)return '날짜 미정';const d=pd(S.date),tm=S.time,ds=`${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`;if(!tm)return ds;const [h,mi]=tm.split(':').map(Number);return `${ds} ${h<12?'오전':'오후'} ${h%12||12}:${String(mi).padStart(2,'0')}`}
-function dday(){if(!S.date)return '';const t=new Date();t.setHours(0,0,0,0);const n=Math.round((pd(S.date)-t)/864e5);return n>0?'D-'+n:n===0?'D-DAY':'지난 파티'}
+function dday(){if(!S.date)return '';const t=new Date();t.setHours(0,0,0,0);const n=Math.round((pd(S.date)-t)/864e5);return n>0?'D-'+n:n===0?'D-DAY':'D+'+Math.abs(n)}
 function mask(){if(S.tbd)return '장소 미정';const src=[V('place'),S.addr||''];for(const re of [/([^\s\d]\S*(동|읍|면|리))(?=\s|$)/,/([^\s\d]\S*(구|시|군))(?=\s|$)/]){for(const s of src){const m=String(s).match(re);if(m)return m[1]+' 어딘가'}}return '장소는 초대장에서 확인'}
 const list=()=>me?[...guests,{n:'나',r:me,s:me==='yes'?myStk:null}]:guests;
 const going=()=>gList().filter(g=>g.r==='yes').length;
