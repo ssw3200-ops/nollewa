@@ -12,6 +12,9 @@ on:
         required: true
         default: '1.0.0'
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,14 +35,48 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
+      - name: Restore upload keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_BASE64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" || { echo "::error::Configure Android upload signing secrets"; exit 1; }
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" >/dev/null
+
       - name: Build AAB
         working-directory: android
         env:
+          KEYSTORE_FILE: ${{ runner.temp }}/upload.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           VERSION_CODE: ${{ inputs.version_code }}
           VERSION_NAME: ${{ inputs.version_name }}
         run: gradle --no-daemon bundleRelease
+
+      - name: Verify release signature
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          bundle=android/app/build/outputs/bundle/release/app-release.aab
+          jarsigner -verify "$bundle" | tee "$RUNNER_TEMP/aab-verification.txt"
+          grep -qx 'jar verified\.' "$RUNNER_TEMP/aab-verification.txt"
+          expected=$(keytool -list -v -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" | awk '/SHA256:/{print $2;exit}')
+          actual=$(keytool -printcert -jarfile "$bundle" | awk '/SHA256:/{print $2;exit}')
+          test -n "$expected" && test "$actual" = "$expected"
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.keystore"
 
       - uses: actions/upload-artifact@v4
         with:
           name: kkomo-${{ inputs.version_name }}-${{ inputs.version_code }}
           path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
