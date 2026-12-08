@@ -43,4 +43,6 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f supabase/006_play_readiness.sql
           psql -v ON_ERROR_STOP=1 -f supabase/007_moderation.sql
           psql -v ON_ERROR_STOP=1 -f supabase/008_deletion_media.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/009_beta_upload_guard.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/010_report_media_cleanup.sql
           psql -v ON_ERROR_STOP=1 -f tests/release-policy.sql
