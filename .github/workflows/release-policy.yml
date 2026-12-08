@@ -1,7 +1,7 @@
 name: Release policy checks
 on:
   push:
-    branches: ['release/play-readiness']
+    branches: ['release/play-readiness','release/final-hardening']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -35,6 +35,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/check-web.mjs
+      - run: node tests/account-cleanup.mjs
       - name: Database integration tests
         run: |
           psql -v ON_ERROR_STOP=1 -f tests/bootstrap.sql
