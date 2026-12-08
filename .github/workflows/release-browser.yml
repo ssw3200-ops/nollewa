@@ -2,7 +2,7 @@ name: Release browser and screenshot checks
 on:
   workflow_dispatch:
   push:
-    branches: ['release/play-readiness']
+    branches: ['release/play-readiness','release/final-hardening']
     paths: ['index.html','tests/release-browser.mjs','.github/workflows/release-browser.yml']
 permissions:
   contents: read
