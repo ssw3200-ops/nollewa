@@ -1,0 +1,45 @@
+// One-off real guest API test. Operator removes only its marked synthetic rows after this run.
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {randomBytes} from 'node:crypto';
+const site='https://ssw3200-ops.github.io/nollewa/';
+const origin='https://hgngtiwutjygcpplbmgs.supabase.co';
+const marker='ggomo-release-20261209-b3f9a7c20d14';
+const get=(u,o={})=>fetch(u,{signal:AbortSignal.timeout(15000),redirect:'error',...o});
+const config=await get(site+'config.js');assert.equal(config.status,200);
+const box={window:{}};vm.runInNewContext(await config.text(),box,{timeout:500});
+const cfg=box.window.NOLLEWA_CFG;assert.equal(new URL(cfg.url).origin,origin);
+const key=cfg.key;const legacy=key.startsWith('eyJ')&&JSON.parse(Buffer.from(key.split('.')[1],'base64url')).role==='anon';
+assert.ok(legacy||key.startsWith('sb_publishable_'),'Expected a public key only');
+const headers={apikey:key,...(legacy?{Authorization:'Bearer '+key}:{}),'Content-Type':'application/json'};
+const rpc=async(name,args)=>{const r=await get(origin+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(args)});assert.equal(r.status,200,name+' HTTP status');return r.json()};
+for(const [p,needle] of [['','function safePartyData'],['delete-account.html','id="delete-login"']]){
+ const r=await get(site+p);assert.equal(r.status,200);assert.ok((await r.text()).includes(needle),'Latest web deployment not visible: '+p);
+}
+console.log('Latest security and deletion code deployed.');
+const data={release_probe:marker,title:'출시 점검용 임시 초대장',date:'2026-12-24',time:'19:00',place:'테스트 장소',host:'테스트',stk:[],fx:'none'};
+const p=await rpc('create_party',{p_data:data});assert.ok(p&&/^[a-z2-9]{8}$/.test(p.id)&&typeof p.token==='string');
+console.log('Guest invitation created.');
+const guest=randomBytes(16).toString('hex'),reporter=randomBytes(16).toString('hex');
+const read=()=>rpc('get_party',{p_id:p.id});
+assert.equal((await read()).data.release_probe,marker);
+assert.equal(await rpc('update_party',{p_id:p.id,p_token:randomBytes(18).toString('hex'),p_data:{...data,title:'wrong'}}),false);
+assert.equal(await rpc('update_party',{p_id:p.id,p_token:p.token,p_data:{...data,title:'출시 점검용 수정 초대장'}}),true);
+assert.equal((await read()).data.title,'출시 점검용 수정 초대장');
+console.log('Guest edit authorization verified.');
+const rsvp=status=>rpc('set_rsvp',{p_id:p.id,p_guest:guest,p_name:'테스트',p_status:status});
+assert.equal(await rsvp('yes'),true);
+assert.equal(await rpc('set_rsvp_sticker',{p_id:p.id,p_guest:guest,p_sticker:'photo'}),true);
+assert.equal((await rpc('my_rsvp',{p_id:p.id,p_guest:guest})).sticker,'photo');
+assert.equal(await rsvp('maybe'),true);
+assert.equal((await rpc('my_rsvp',{p_id:p.id,p_guest:guest})).sticker,null);
+assert.equal(await rsvp('yes'),true);
+assert.equal(await rpc('add_comment',{p_id:p.id,p_guest:guest,p_name:'테스트',p_body:'출시 점검 댓글'}),true);
+const view=await read();assert.equal(view.rsvps.length,1);assert.equal(view.comments.length,1);assert.equal(view.comments[0].body,'출시 점검 댓글');
+const publicText=JSON.stringify(view);assert.ok(!publicText.includes(p.token)&&!publicText.includes(guest),'Private tokens must not be exposed');
+assert.ok(typeof view.comments[0].author==='string'&&typeof view.host_author==='string');
+console.log('RSVP changes, sticker, comment and token protection verified.');
+const args={p_id:p.id,p_comment:Number(view.comments[0].id),p_guest:reporter,p_reason:'other'};
+assert.equal(await rpc('report_content',args),true);assert.equal(await rpc('report_content',args),true);
+assert.equal(await rpc('report_content',{...args,p_comment:0}),false);
+console.log('Guest report and invalid report check passed. Verify duplicate count and clean up synthetic rows via operator SQL.');
