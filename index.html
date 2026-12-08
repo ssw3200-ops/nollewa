@@ -370,13 +370,13 @@ h1,h2,h3,.t-title,.h,.ttl,.cont-t{font-family:var(--sys)}
 body.toolopen .stage .poster{width:64%}
 /* Keep the live invitation visible while scrolling design choices. */
 body.toolopen #p0.on{height:calc(100dvh - 56px);min-height:0;overflow:hidden}
-body.toolopen #p0.on>.stage{flex:0 0 auto;display:flex;justify-content:center}
-body.toolopen #p0.on>.stage>.poster{width:min(64%,calc(32dvh * .8));transition:none}
+body.toolopen #p0.on>.stage{flex:0 0 auto;display:flex;justify-content:center;align-items:center;padding:8px 0 12px}
+body.toolopen #p0.on>.stage>.poster{width:min(76%,calc(36dvh * .8));transition:none}
 body.toolopen #p0.on>.recrow,body.toolopen #p0.on>.tools,body.toolopen #p0.on>.dock{flex-shrink:0}
 body.toolopen #p0.on>#opts{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 body.toolopen #p0.on>#opts>.opth{top:0}
-#pst .title-edit{position:relative;z-index:4;display:inline-grid;place-items:center;vertical-align:middle;width:5cqw;height:5cqw;margin-left:1.5cqw;padding:0;border:0;background:none;color:inherit;font:400 4.5cqw/1 system-ui;opacity:.85;cursor:pointer;pointer-events:auto;touch-action:manipulation}#pst .title-edit::after{content:'';position:absolute;inset:-12px}
-body.toolopen #p0.on>.stage{position:sticky;top:56px;z-index:10;background:var(--bg)}
+#pst .title-edit{position:relative;z-index:4;display:inline-grid;place-items:center;vertical-align:middle;width:clamp(18px,8cqw,24px);height:clamp(18px,8cqw,24px);margin-left:2cqw;padding:0;border:1px solid #0003;border-radius:6px;background:#fff;color:#24212a;font:600 14px/1 system-ui;opacity:1;box-shadow:0 1px 4px #0004;cursor:pointer;pointer-events:auto;touch-action:manipulation}#pst .title-edit::after{content:'';position:absolute;inset:-12px}
+body.toolopen #p0.on>.stage{position:relative;top:auto;z-index:1;background:var(--bg)}
 body.toolopen #p0.on>.dock{margin-top:8px}
 /* Compact editing controls to leave more room for the live card and options. */
 body.toolopen #p0.on>.recrow{display:none}
@@ -981,7 +981,7 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#shbg').addEventListener('click',closeSheet);
 $('#shb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.occ!==undefined){fOcc=b.dataset.occ;if(fSty&&!TPL.some(t=>hasSty(t,fSty)&&(!fOcc||(t.occ||[]).includes(fOcc))))fSty=''}else if(b.dataset.sty!==undefined)fSty=b.dataset.sty;else return;shown=12;closeSheet();renderOpts()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-$('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.t;tool=tool===k?null:k;renderTools();if(tool){const o=$('#opts');requestAnimationFrame(()=>{const r=o.getBoundingClientRect();if(r.top>innerHeight-180&&innerHeight<=480)scrollBy({top:r.top-innerHeight+260,behavior:'smooth'});else window.scrollTo(0,0)})}});
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.t;tool=tool===k?null:k;renderTools();if(tool){const o=$('#opts');requestAnimationFrame(()=>{const r=o.getBoundingClientRect();if(innerHeight<=480&&r.top>innerHeight-180)scrollBy({top:r.top-innerHeight+260,behavior:'smooth'});else window.scrollTo(0,0)})}});
 
 /* ---------- 스티커 드래그 ---------- */
 const pst=$('#pst');
