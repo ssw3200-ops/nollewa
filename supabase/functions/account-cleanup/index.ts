@@ -16,7 +16,18 @@ Deno.serve(async req=>{
   if(authError||!user)return reply(401,{error:'authentication required'});
   const {data:operator,error:operatorError}=await admin.from('app_admins').select('uid').eq('uid',user.id).maybeSingle();
   if(operatorError||!operator)return reply(403,{error:'administrator required'});
-  const {action,user_id,confirm}=await req.json();
+  const {action,user_id,confirm,party_id,path}=await req.json();
+  if(action==='report_media_preview'||action==='report_media_remove'){
+   if(typeof party_id!=='string'||!party_id||party_id.length>128)return reply(400,{error:'invalid invitation'});
+   const getInventory=async()=>{const {data,error}=await admin.rpc('report_media_inventory',{p_id:party_id,p_origin:url.replace(/\/$/,'')});if(error)throw error;return data};
+   const inv=await getInventory();
+   if(action==='report_media_preview')return reply(200,{inventory:inv});
+   if(typeof path!=='string'||confirm!==path||![...inv.owned,...inv.legacy].includes(path))return reply(409,{error:'manual review required or explicit confirmation missing'});
+   const {error}=await admin.storage.from('media').remove([path]);if(error)throw error;
+   const after=await getInventory();
+   if([...after.owned,...after.legacy,...after.shared,...after.foreign].includes(path))return reply(409,{error:'file still present'});
+   return reply(200,{removed:true,inventory:after});
+  }
   if(action==='list'){
    const {data,error}=await admin.from('account_deletion_requests').select('user_id,requested_at,processing_at').order('requested_at').limit(100);
    if(error)throw error;return reply(200,{requests:data});
