@@ -2,7 +2,7 @@ name: Independent GGomo audit
 on:
   push:
     branches: ['audit/2026-12-09']
-    paths: ['.github/workflows/independent-audit.yml']
+    paths: ['.github/workflows/independent-audit.yml','tests/independent-audit.mjs']
 permissions:
   contents: read
 jobs:
