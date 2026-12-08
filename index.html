@@ -368,6 +368,16 @@ h1,h2,h3,.t-title,.h,.ttl,.cont-t{font-family:var(--sys)}
 /* 편집기 */
 .stage .poster{margin:0 auto;transition:width .2s ease}
 body.toolopen .stage .poster{width:64%}
+/* Keep the live invitation visible while scrolling design choices. */
+body.toolopen #p0.on{height:calc(100dvh - 56px);min-height:0;overflow:hidden}
+body.toolopen #p0.on>.stage{flex:0 0 auto;display:flex;justify-content:center}
+body.toolopen #p0.on>.stage>.poster{width:min(64%,calc(32dvh * .8));transition:none}
+body.toolopen #p0.on>.recrow,body.toolopen #p0.on>.tools,body.toolopen #p0.on>.dock{flex-shrink:0}
+body.toolopen #p0.on>#opts{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+body.toolopen #p0.on>#opts>.opth{top:0}
+body.toolopen #p0.on>.dock{margin-top:8px}
+@media(max-height:480px){body.toolopen #p0.on{height:auto;min-height:calc(100svh - 56px);overflow:visible}body.toolopen #p0.on>#opts{flex:auto;max-height:45dvh}}
+
 .poster{border-radius:20px;box-shadow:0 10px 28px -16px rgba(40,10,40,.55)}
 .tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:14px 0 0;padding:0;overflow:visible}
 .tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:6px 0;border:0;border-radius:12px;background:none;color:var(--sub);font:600 12px/1.2 var(--sys)}
