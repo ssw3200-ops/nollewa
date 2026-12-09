@@ -1208,7 +1208,7 @@ function show(i){cur=i;try{if(!navPop&&!GUEST){const st=history.state;if(!st||st
  if(i===2)drawCard();if(i===3)renderShare();if(i==='s'){renderStart();if(AUTH.user)loadMine().then(()=>{if(cur==='s')renderStart()})}
  renderTop();window.scrollTo({top:0});
  const h=document.querySelector(`#p${i} h2, #top .ttl`);if(h&&i!==0&&i!=='s'){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(_){}}}
-function renderTop(){const i=cur,el=$('#top'),logo='<h1 class="logo">꼬모<small>고고모임</small></h1>';
+function renderTop(){const i=cur,el=$('#top'),logo='<h1 class="logo">꼬모<small>초대장은 힙하게,<br>모임은 완벽하게</small></h1>';
  const back=(to,lab)=>`<button type="button" class="back" data-nav="${to}">${ic('back',20)}<span>${lab}</span></button>`;
  if(GUEST){el.innerHTML=logo;return}
  const acct=!ONLINE?'':AUTH.user?`<button type="button" class="tlink" data-acct="1">${esc(uname())}님</button>`:`<button type="button" class="tlink klog" data-login="1">카카오 로그인</button>`;
@@ -1511,7 +1511,7 @@ boot();
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
 <style id="gogomo-refresh">
 :root{--bg:light-dark(#fcfaff,#181323);--card:light-dark(#fff,#251e32);--ink:light-dark(#24183e,#f7f0ff);--sub:light-dark(#716580,#c0b3d0);--line:light-dark(#e9e0f5,#443650);--brand:#d91c69;--brand2:light-dark(#ffe5f0,#49263e)}
-.top .logo{color:var(--ink);font-weight:700}.top .logo small{background:#d91c69;color:white;border-radius:20px;padding:4px 7px;margin-left:5px}
+.top .logo{color:var(--ink);font-weight:700}.top .logo small{background:none;color:var(--sub);border-radius:0;padding:0;margin-left:8px}
 #ps .t-title{font:800 23px/1.3 var(--sys);letter-spacing:-1px}
 #stlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 #stlist>.strow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:100px;padding:9px 3px;border:1px solid #00000008;border-radius:17px;color:#493064;background:#eee5ff;text-align:center;font-size:14px;box-shadow:0 3px 10px #542c8609}
