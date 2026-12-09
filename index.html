@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>꼬모 COMO · 초대장은 힙하게, 모임은 완벽하게</title>
+<title>꼬모 GoGoMo · 초대장은 힙하게, 모임은 완벽하게</title>
 <meta property="og:title" content="꼬모 · 초대장이 도착했어요 💌">
 <meta property="og:description" content="링크를 눌러 초대장을 열고 참석 여부를 알려 주세요">
 <meta property="og:type" content="website">
@@ -260,8 +260,8 @@ textarea{min-height:76px;resize:vertical}
 <section class="panel" id="ps" aria-labelledby="ps-h">
   <div id="stcont"></div>
   <div id="stmine"></div>
-  <h2 class="t-title" id="ps-h">어떤 모임을 디자인할까요?</h2>
-  <p class="t-sub">모임의 첫인상은 초대장에서 결정돼요. 고르면 바로 꾸미기를 시작해요.</p>
+  <h2 class="t-title" id="ps-h">새 초대장 만들기</h2>
+  <p class="t-sub">모임을 고르고 나만의 초대장을 만들어 보세요.</p>
   <div class="stlist" id="stlist"></div>
   <p class="t-cap" style="text-align:center;margin:28px 0 8px"><a href="privacy.html" style="color:inherit">개인정보처리방침</a> · <a href="terms.html" style="color:inherit">이용약관</a> · <a href="delete-account.html" style="color:inherit">계정 삭제 요청</a> · 세아이랩</p>
 </section>
@@ -1208,7 +1208,7 @@ function show(i){cur=i;try{if(!navPop&&!GUEST){const st=history.state;if(!st||st
  if(i===2)drawCard();if(i===3)renderShare();if(i==='s'){renderStart();if(AUTH.user)loadMine().then(()=>{if(cur==='s')renderStart()})}
  renderTop();window.scrollTo({top:0});
  const h=document.querySelector(`#p${i} h2, #top .ttl`);if(h&&i!==0&&i!=='s'){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(_){}}}
-function renderTop(){const i=cur,el=$('#top'),logo='<h1 class="logo">꼬모<small>초대장은 힙하게,<br>모임은 완벽하게</small></h1>';
+function renderTop(){const i=cur,el=$('#top'),logo='<h1 class="logo">꼬모<small>고고모임</small></h1>';
  const back=(to,lab)=>`<button type="button" class="back" data-nav="${to}">${ic('back',20)}<span>${lab}</span></button>`;
  if(GUEST){el.innerHTML=logo;return}
  const acct=!ONLINE?'':AUTH.user?`<button type="button" class="tlink" data-acct="1">${esc(uname())}님</button>`:`<button type="button" class="tlink klog" data-login="1">카카오 로그인</button>`;
@@ -1509,5 +1509,26 @@ boot();
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+<style id="gogomo-refresh">
+:root{--bg:light-dark(#fcfaff,#181323);--card:light-dark(#fff,#251e32);--ink:light-dark(#24183e,#f7f0ff);--sub:light-dark(#716580,#c0b3d0);--line:light-dark(#e9e0f5,#443650);--brand:#d91c69;--brand2:light-dark(#ffe5f0,#49263e)}
+.top .logo{color:var(--ink);font-weight:700}.top .logo small{background:#d91c69;color:white;border-radius:20px;padding:4px 7px;margin-left:5px}
+#ps .t-title{font:800 23px/1.3 var(--sys);letter-spacing:-1px}
+#stlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#stlist>.strow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:100px;padding:9px 3px;border:1px solid #00000008;border-radius:17px;color:#493064;background:#eee5ff;text-align:center;font-size:14px;box-shadow:0 3px 10px #542c8609}
+#stlist>.strow .em{font-size:29px;width:auto;line-height:1.2}
+#stlist>.strow .ic{display:none}
+#stlist>.strow[data-occ-new=birthday]{background:#ffe6ed;color:#a32b50}
+#stlist>.strow[data-occ-new=home]{background:#fff0d6;color:#87511e}
+#stlist>.strow[data-occ-new=drink]{background:#ece5ff;color:#5039a1}
+#stlist>.strow[data-occ-new=xmas]{background:#e1f5e9;color:#28674b}
+#stlist>.strow[data-occ-new=newyear]{background:#e3efff;color:#325d92}
+#stlist>.strow[data-occ-new=formal]{background:#ffe9df;color:#99472e}
+#stlist>.strow[data-occ-new=""]{grid-column:1/-1;min-height:62px;flex-direction:row;background:#e5f4fa;color:#315d73}
+#stlist>.stfolds{grid-column:1/-1;margin-top:12px}
+#stlist>.strow small{font-size:11px;color:inherit}
+.cta:not(.ghost):not(.kakao){background:linear-gradient(110deg,#d91c69,#a53cc4);color:white}
+.tools{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:3px}
+.box,.cont{border-radius:22px;box-shadow:0 5px 18px #48216d0a}
+</style>
 </body>
 </html>
