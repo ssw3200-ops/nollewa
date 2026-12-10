@@ -1,3 +1,5 @@
+- 2026-12-11: 홈 아이콘 7종 Microsoft Fluent Emoji Color SVG 로컬 적용(ae9d525), MIT 원문 및 출처 icon/fluent/LICENSE.txt, 하단 링크 추가. 소스 확인 완료, 실제 Pages/기기 렌더링 미검증.
+
 - 2026-12-10: 상단 기존 슬로건 복원(fd73401), 소스 확인 완료. Pages 배포 미확인.
 
 # 2026-12-10 GoGoMo UI 개편
