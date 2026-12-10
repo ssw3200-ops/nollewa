@@ -70,8 +70,19 @@ jobs:
           set -euo pipefail
           test -n "$KEYSTORE_BASE64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" || { echo "::error::Configure Android upload signing secrets"; exit 1; }
           umask 077
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.keystore"
-          keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" >/dev/null
+          if ! printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.keystore"; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 is invalid Base64"; exit 1
+          fi
+          test -s "$RUNNER_TEMP/upload.keystore" || { echo "::error::Decoded keystore is empty"; exit 1; }
+          echo "Base64 decode passed."
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env KEYSTORE_PASSWORD >/dev/null 2>&1; then
+            echo "::error::Keystore cannot be opened: check ANDROID_KEYSTORE_PASSWORD and original keystore file"; exit 1
+          fi
+          echo "Keystore open passed."
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" >/dev/null 2>&1; then
+            echo "::error::ANDROID_KEY_ALIAS does not match an entry in the keystore"; exit 1
+          fi
+          echo "Alias check passed."
 
       - name: Build AAB
         working-directory: android
