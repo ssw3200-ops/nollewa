@@ -263,7 +263,7 @@ textarea{min-height:76px;resize:vertical}
   <h2 class="t-title" id="ps-h">새 초대장 만들기</h2>
   <p class="t-sub">모임을 고르고 나만의 초대장을 만들어 보세요.</p>
   <div class="stlist" id="stlist"></div>
-  <p class="t-cap" style="text-align:center;margin:28px 0 8px"><a href="privacy.html" style="color:inherit">개인정보처리방침</a> · <a href="terms.html" style="color:inherit">이용약관</a> · <a href="delete-account.html" style="color:inherit">계정 삭제 요청</a> · 세아이랩</p>
+  <p class="t-cap" style="text-align:center;margin:28px 0 8px"><a href="privacy.html" style="color:inherit">개인정보처리방침</a> · <a href="terms.html" style="color:inherit">이용약관</a> · <a href="delete-account.html" style="color:inherit">계정 삭제 요청</a> · <a href="icon/fluent/LICENSE.txt" style="color:inherit">오픈소스 라이선스</a> · 세아이랩</p>
 </section>
 <section class="panel" id="p0" aria-label="초대장 꾸미기">
   <div class="seedbar" id="seedbar" hidden></div>
@@ -1449,8 +1449,8 @@ function renderStart(){const occs=['birthday','home','drink','xmas','newyear','f
  if(hasContent(S)){poster($('#pst0'),0);$('#resume').addEventListener('click',()=>{tool=null;renderTools();show(0)})}
  const mine=MINE.length?`<details class="stfold" data-fold="mine"${STF.mine?' open':''}><summary><span>내 초대장 <small>${MINE.length}</small></span>${ic('chev',18)}</summary>${AUTH.user?'':`<p class="t-cap lgcap" style="margin:-2px 0 4px">이 폰에서 만든 초대장이에요. <button type="button" class="lnk" data-login style="min-height:0;padding:0;font-size:inherit">로그인</button>하면 다른 폰에서도 볼 수 있어요.</p>`}`+MINE.map((p,k)=>`<button type="button" class="strow sm" data-mine="${k}"><span>${esc(String((p.data||{}).title||'').trim()||'제목 없는 초대장')} <small>${p.moderated?'숨김 처리됨':'공유 중'}</small></span>${ic('chev',18)}</button>`).join('')+'</details>':'';
  $('#stmine').innerHTML='';
- $('#stlist').innerHTML=occs.map(o=>`<button type="button" class="strow" data-occ-new="${esc(o.id)}"><span class="em" aria-hidden="true">${o.i}</span><span>${esc(o.n)}</span>${ic('chev',18)}</button>`).join('')
-  +`<button type="button" class="strow" data-occ-new=""><span class="em" aria-hidden="true">✏️</span><span>직접 만들기 <small>모든 디자인에서 고르기</small></span>${ic('chev',18)}</button>`
+ $('#stlist').innerHTML=occs.map(o=>`<button type="button" class="strow" data-occ-new="${esc(o.id)}"><span class="em" aria-hidden="true"><img src="icon/fluent/${esc(o.id)}.svg" alt="" width="42" height="42"></span><span>${esc(o.n)}</span>${ic('chev',18)}</button>`).join('')
+  +`<button type="button" class="strow" data-occ-new=""><span class="em" aria-hidden="true"><img src="icon/fluent/custom.svg" alt="" width="42" height="42"></span><span>직접 만들기 <small>모든 디자인에서 고르기</small></span>${ic('chev',18)}</button>`
   +(mine||drafts.length?'<div class="stfolds">':'')+mine+(drafts.length?`<details class="stfold" data-fold="draft"${STF.draft?' open':''}><summary><span>보관한 초안 <small>${drafts.length}</small></span>${ic('chev',18)}</summary>`+drafts.map((d,k)=>`<div class="swipe"><button type="button" class="del" data-del="${k}" aria-label="${nm(d)} 초안 삭제">${ic('trash',20)}<span>삭제</span></button><button type="button" class="strow sm" data-draft="${k}"><span>${nm(d)}${d.pid?' <small>공유 중</small>':''}</span>${ic('chev',18)}</button></div>`).join('')+'</details>':'')+(mine||drafts.length?'</div>':'')}
 const STF={mine:false,draft:false};$('#stlist').addEventListener('toggle',e=>{const d=e.target.closest&&e.target.closest('details[data-fold]');if(d)STF[d.dataset.fold]=d.open},true);
 let swX=null,swEl=null,swMoved=false,undoT=null;
@@ -1530,5 +1530,6 @@ boot();
 .tools{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:3px}
 .box,.cont{border-radius:22px;box-shadow:0 5px 18px #48216d0a}
 </style>
+<style>#stlist>.strow .em img{display:block;width:42px;height:42px;object-fit:contain}#stlist>.strow[data-occ-new=""] .em img{width:36px;height:36px}</style>
 </body>
 </html>
