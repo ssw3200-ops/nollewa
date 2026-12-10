@@ -1,3 +1,5 @@
+- 2026-12-11: 실제 업로드 키 Secrets 재등록 후 Android AAB 빌드 및 서명 검증 성공(run 48633743660, artifact 16449727367, kkomo-1.0.0-1). Play 업로드 및 실기기 검증 남음. 기존 키 안전 백업 필요.
+
 - 2026-12-11: 실제 서명키 복원 실패 반복. Android workflow 진단 분리(8f84677): Base64, 키 저장소 열기, alias 검사. Secrets 미변경, main 소스 재조회 확인. 실제 CI 결과 및 AAB 생성 미확인.
 
 - 2026-12-11: 홈 아이콘 7종 Microsoft Fluent Emoji Color SVG 로컬 적용(ae9d525), MIT 원문 및 출처 icon/fluent/LICENSE.txt, 하단 링크 추가. 소스 확인 완료, 실제 Pages/기기 렌더링 미검증.
