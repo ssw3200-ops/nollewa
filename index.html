@@ -768,7 +768,8 @@ const guests=[{n:'지수',r:'yes'},{n:'현우',r:'yes'},{n:'소연',r:'yes'},{n:
 const comments=[{n:'지수',t:'빨간 니트 꺼내 놨다 ㅋㅋ'},{n:'현우',t:'와인 내가 쏜다 🍷'}];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const save=()=>{if(GUEST)return;try{S.mediaSaved=media&&media.remote?{t:media.t,u:media.remote,w:media.w,h:media.h}:null;localStorage.setItem('nollewa9',JSON.stringify(S))}catch(e){}};
+function migrateBgIndex(s){if(!s||typeof s!=='object')return s;if(s.bgCatalog!==PHOTOS.length){const old=Number.isInteger(s.bgCatalog)?s.bgCatalog:64;if(Number.isInteger(s.bg)&&s.bg>=old)s.bg+=PHOTOS.length-old;s.bgCatalog=PHOTOS.length}return s}
+const save=()=>{if(GUEST)return;try{S.bgCatalog=PHOTOS.length;S.mediaSaved=media&&media.remote?{t:media.t,u:media.remote,w:media.w,h:media.h}:null;localStorage.setItem('nollewa9',JSON.stringify(S))}catch(e){}};
 const pd=d=>{const [y,m,x]=(d||'2026-12-19').split('-').map(Number);return new Date(y,m-1,x)};
 function fmt(){if(!S.date)return '날짜 미정';const d=pd(S.date),tm=S.time,ds=`${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`;if(!tm)return ds;const [h,mi]=tm.split(':').map(Number);return `${ds} ${h<12?'오전':'오후'} ${h%12||12}:${String(mi).padStart(2,'0')}`}
 function dday(){if(!S.date)return '';const t=new Date();t.setHours(0,0,0,0);const n=Math.round((pd(S.date)-t)/864e5);return n>0?'D-'+n:n===0?'D-DAY':'D+'+Math.abs(n)}
@@ -1432,7 +1433,7 @@ function showSeedbar(kept){const b=$('#seedbar');b.hidden=false;
  $('#sbx').addEventListener('click',()=>{b.hidden=true});
  const pb=$('#sbprev');pb&&pb.addEventListener('click',()=>{b.hidden=true;const d=getDrafts()[0];if(d)resumeDraft_(d)})}
 const hasContent=s=>!!(s&&(s.pid||String(s.title||'').trim()||String(s.place||'').trim()||(s.stk&&s.stk.length)||s.infoDone||s.touched));
-const getDrafts=()=>{try{return JSON.parse(ls('nw_drafts')||'[]')}catch(e){return[]}};
+const getDrafts=()=>{try{return JSON.parse(ls('nw_drafts')||'[]').map(migrateBgIndex)}catch(e){return[]}};
 const setDrafts=a=>ls('nw_drafts',JSON.stringify(a.slice(0,20)));
 const snap=o=>{const c=JSON.parse(JSON.stringify(o||{}));delete c.savedAt;return JSON.stringify(c)};
 const isSaved=()=>!hasContent(S)||(!!S.did&&getDrafts().some(d=>d.did===S.did&&snap(d)===snap(S)));
@@ -1449,7 +1450,7 @@ function startNew_(occ){freshS();const pool=TPL.map((x,i)=>[x,i]).filter(([x])=>
  const r=x=>{const k=FEAT.indexOf(x.id);return k<0?999:k},so=x=>(x.style||[]).includes('solid')?1:0;const pr=x=>occ&&(x.occ||[])[0]===occ?0:1,ph=x=>tplBg(x)<PHOTOS.length?0:1;pool.sort((a,b)=>so(a[0])-so(b[0])||ph(a[0])-ph(b[0])||pr(a[0])-pr(b[0])||r(a[0])-r(b[0])||a[1]-b[1]);
  S.fr='none';applyTpl(pool.length?pool[0][1]:0);S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)}
 function resumeDraft(k){const d=getDrafts()[k];if(!d)return;if(S.did&&S.did===d.did){tool=null;renderTools();return show(0)}askKeep(()=>resumeDraft_(d))}
-function resumeDraft_(d){freshS();S=Object.assign(S,JSON.parse(JSON.stringify(d)));if(!S.did)S.did=Date.now().toString(36);delete S.savedAt;if(!BG[S.bg])S.bg=0;ccSet();if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;tool=null;save();renderTools();show(0)}
+function resumeDraft_(d){freshS();S=Object.assign(S,migrateBgIndex(JSON.parse(JSON.stringify(d))));if(!S.did)S.did=Date.now().toString(36);delete S.savedAt;if(!BG[S.bg])S.bg=0;ccSet();if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;tool=null;save();renderTools();show(0)}
 let homeTab='home',homeCat='all',homeOnlyFav=false,homeLimit=24,homeFav=new Set();
 try{const f=JSON.parse(ls('nw_home_fav')||'[]');if(Array.isArray(f))homeFav=new Set(f.filter(x=>typeof x==='string'))}catch(_){}
 const HOME_NAV=[['home','홈','home'],['templates','템플릿','cards'],['mine','내 초대장','plusbox'],['my','마이','user']];
@@ -1532,8 +1533,8 @@ async function boot(){if(ONLINE){document.body.classList.add('online');document.
  let seed=null;try{seed=JSON.parse(sessionStorage.getItem('nw_seed')||'null');sessionStorage.removeItem('nw_seed')}catch(e){}
  if(seed){let kept=false;try{const pv=JSON.parse(localStorage.getItem('nollewa9')||'null');if(hasContent(pv)){const a=getDrafts();a.unshift(Object.assign(pv,{savedAt:Date.now()}));setDrafts(a);kept=true}}catch(e){}
   applySeed(seed);S.touched=true;save();showSeedbar(kept)}
- else{try{const sv=JSON.parse(localStorage.getItem('nollewa9')||'null');if(sv&&sv.stk){S=Object.assign(S,sv);S.dc=!!sv.dc}}catch(e){}}
- if(!BG[S.bg])S.bg=0;if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;ccSet();if(!bgmOk(S.bgm))S.bgm='jingle';
+ else{try{const sv=JSON.parse(localStorage.getItem('nollewa9')||'null');if(sv&&sv.stk){S=Object.assign(S,migrateBgIndex(sv));S.dc=!!sv.dc}}catch(e){}}
+ S.bgCatalog=PHOTOS.length;if(!BG[S.bg])S.bg=0;if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;ccSet();if(!bgmOk(S.bgm))S.bgm='jingle';
  if(!media&&S.mediaSaved&&S.mediaSaved.u)media=Object.assign({},S.mediaSaved,{remote:S.mediaSaved.u});
  renderTools();const back=ls('nw_after'),last=ls('nw_last');show(seed?0:back==='publish'?0:(last==='0'&&hasContent(S))?0:'s');
  if(ONLINE){await authInit();await loadMine();if(cur==='s')renderStart();if(AUTH.user)await afterLogin()}}
