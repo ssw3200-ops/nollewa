@@ -260,9 +260,9 @@ textarea{min-height:76px;resize:vertical}
 <section class="panel" id="ps" aria-labelledby="ps-h">
   <div id="stcont"></div>
   <div id="stmine"></div>
-  <h2 class="t-title" id="ps-h">새 초대장 만들기</h2>
-  <p class="t-sub">모임을 고르고 나만의 초대장을 만들어 보세요.</p>
+  <div id="homehero"></div>
   <div class="stlist" id="stlist"></div>
+  <nav class="home-nav" id="homeNav" aria-label="주 메뉴"></nav>
   <p class="t-cap" style="text-align:center;margin:28px 0 8px"><a href="privacy.html" style="color:inherit">개인정보처리방침</a> · <a href="terms.html" style="color:inherit">이용약관</a> · <a href="delete-account.html" style="color:inherit">계정 삭제 요청</a> · <a href="icon/fluent/LICENSE.txt" style="color:inherit">오픈소스 라이선스</a> · 세아이랩</p>
 </section>
 <section class="panel" id="p0" aria-label="초대장 꾸미기">
@@ -551,7 +551,7 @@ let HIDE=new Set(),HIDE_SRV=new Set();try{HIDE=new Set(JSON.parse(localStorage.g
 if(ADM)document.documentElement.classList.add('admin');const hid=k=>HIDE.has(k)||HIDE_SRV.has(k);const saveHide=()=>{try{localStorage.setItem('nw_hide',JSON.stringify([...HIDE]))}catch(e){}};
 const HC=window.NOLLEWA_CFG||{},HURL=HC.url?HC.url.replace(/\/$/,'')+'/rest/v1/hidden_items':'';
 const hHdr=()=>{const t=window.NW_AUTH&&NW_AUTH.token;return t?{apikey:HC.key,Authorization:'Bearer '+t}:/^eyJ/.test(HC.key||'')?{apikey:HC.key,Authorization:'Bearer '+HC.key}:{apikey:HC.key}};
-const hReRender=()=>{if(typeof renderOpts==='function'&&typeof tool!=='undefined'&&tool)renderOpts()};
+const hReRender=()=>{if(typeof renderOpts==='function'&&typeof tool!=='undefined'&&tool)renderOpts();if(typeof cur!=='undefined'&&cur==='s')renderStart()};
 fetch('hidden.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)){a.forEach(k=>HIDE_SRV.add(k));hReRender()}}).catch(()=>{});
 function loadHideSrv(){if(!HURL)return;fetch(HURL+'?select=k',{headers:hHdr(),cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)){a.forEach(o=>HIDE_SRV.add(o.k));hReRender()}}).catch(()=>{})}
 loadHideSrv();
@@ -882,7 +882,7 @@ const chips=(arr,key,cur,lab=x=>x.n)=>`<div class="chips">${arr.map((x,i)=>{cons
 const sw=(i,cls)=>`<button class="sw${cls}" data-bg="${i}" aria-pressed="${S.bg===i}"><b style="background-image:url('${URL_[i]}')"></b><span>${BG[i].n}</span></button>`;
 function sl(id,lab,min,max,step,val,out){return `<div class="sl"><span>${lab}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${lab}"><output id="${id}o">${out}</output></div>`}
 function selTag(){return sel!==null&&S.stk[sel]&&S.stk[sel].k==='t'?S.stk[sel]:null}
-const FOLD={},FOLD_DEF=['bg|포토 배경','bg|컬러','bg|프레임'];
+const FOLD={},FOLD_DEF=['bg|포토 배경 (관리자)','bg|컬러','bg|프레임'];
 function foldify(o){[...o.children].filter(e=>e.tagName==='H4').forEach(h=>{const key=tool+'|'+h.textContent.replace(/\s*·\s*지금.*$/,'').trim();
  const w=document.createElement('div');w.className='fsec';let n=h.nextSibling;while(n&&n.tagName!=='H4'){const x=n.nextSibling;w.appendChild(n);n=x}h.after(w);
  if(!(key in FOLD))FOLD[key]=FOLD_DEF.includes(key)||(tool==='stk'&&!['stk|움직이는 스티커','stk|연말 인사','stk|이모지 스티커 테두리'].includes(key));
@@ -903,7 +903,8 @@ function _renderOpts(){const o=$('#opts');let h='';document.body.classList.toggl
    <div class="chips" style="margin-top:8px"><button data-reset="1">맞춤 초기화</button><button data-rm="1">사진·영상 빼기</button></div>`}}
  else if(tool==='bg'){
   h=TPLH;
-  h+=`<h4>포토 배경</h4><div class="row">${PHOTOS.map((_,i)=>sw(i,'')).join('')}</div><h4>컬러</h4><div class="row"><label class="sw c cc" aria-pressed="${S.bg===CI}"><b id="ccb" style="background:${S.bg===CI?S.cc:'conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)'}">🎨</b><span>기본 컬러</span><input type="color" id="cc" value="${S.cc}" aria-label="기본 컬러 직접 고르기"></label>${COLORS.map((_,i)=>sw(PHOTOS.length+i,' c')).join('')}</div><h4>프레임</h4><div class="row">${FR.map(f=>`<button class="sw frp" data-fr="${f.k}" aria-pressed="${S.fr===f.k}"><b style="background-image:url('${URL_[S.bg]||URL_[0]}')"><span class="frame${f.k==='none'?'':' fr-'+f.k}"></span></b><span>${f.n}</span></button>`).join('')}</div><div class="optf"><button type="button" class="lnk" data-q="rand">${ic('shuffle',18)}랜덤 디자인</button><button type="button" class="lnk" data-q="clear">디자인 처음으로</button></div>`}
+  if(ADM)h+=`<h4>포토 배경 (관리자)</h4><div class="row">${PHOTOS.map((_,i)=>sw(i,'')).join('')}</div>`;
+  h+=`<h4>컬러</h4><div class="row"><label class="sw c cc" aria-pressed="${S.bg===CI}"><b id="ccb" style="background:${S.bg===CI?S.cc:'conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)'}">🎨</b><span>기본 컬러</span><input type="color" id="cc" value="${S.cc}" aria-label="기본 컬러 직접 고르기"></label>${COLORS.map((_,i)=>sw(PHOTOS.length+i,' c')).join('')}</div><h4>프레임</h4><div class="row">${FR.map(f=>`<button class="sw frp" data-fr="${f.k}" aria-pressed="${S.fr===f.k}"><b style="background-image:url('${URL_[S.bg]||URL_[0]}')"><span class="frame${f.k==='none'?'':' fr-'+f.k}"></span></b><span>${f.n}</span></button>`).join('')}</div><div class="optf"><button type="button" class="lnk" data-q="rand">${ic('shuffle',18)}랜덤 디자인</button><button type="button" class="lnk" data-q="clear">디자인 처음으로</button></div>`}
   else if(tool==='bgm'){const R=b=>`<div class="bgr${S.bgm===b.id?' on':''}"><button class="bgs" data-bgm="${b.id}"><b>${esc(b.n)}</b></button>${b.id==='none'?'':`<button class="bgp" data-bplay="${b.id}" aria-label="${esc(b.n)} 미리듣기">${bgmOn===b.id?'■':'▶'}</button>`}</div>`;h=`<div class="bgl">${R(BGMS[0])}</div>`+BGM_CAT.map(([c,n])=>`<h4 class="bgh">${n}</h4><div class="bgl">${BGMS.filter(b=>b.c===c).map(R).join('')}</div>`).join('')}
  else if(tool==='fx'){const pbg=URL_[S.bg]?`background-image:url('${URL_[S.bg]}')`:'background:linear-gradient(160deg,#2b3f9e,#ff3d6e)';const fb=f=>`<button class="sw fxs" data-fx="${f.k}" aria-pressed="${S.fx===f.k}" aria-label="${f.n}"><b style="${pbg}">${f.k==='none'?'<i class="fxn">✕</i>':`<span class="poster fxm" aria-hidden="true"><span class="fx">${fxHtml(f.k)}</span></span>`}</b><span>${f.n}</span></button>`;h=`<h4>기본 효과</h4><div class="row">${FX.filter(f=>!f.p).map(fb).join('')}</div><h4>프리미엄 효과</h4><div class="row">${FX.filter(f=>f.p&&!f.g).map(fb).join('')}</div><h4>특수효과</h4><div class="row">${FX.filter(f=>f.g==='kit').map(fb).join('')}</div><h4>D-day 표시</h4>${chips(DDS,'dd',S.dd||'tag')}`;}
  else if(tool==='stk')h=`<h4>움직이는 스티커</h4><div class="grid ag">${Object.entries(ANIM).map(([k,n])=>`<button data-adda="${k}" aria-label="${n} 붙이기"><img src="fx/still/${k}.png" alt="" loading="lazy"></button>`).join('')}</div>`+Object.entries({'파티·초대':['파티 낙서','파티 친구들','초대 친구들'],'크리스마스·연말':['연말 인사','크리스마스 소녀','연말 콜라주','겨울 친구들'],'캐릭터·리액션':['젤리','말랑 미니','리액션','토끼곰']}).map(([pk,keys])=>[pk,keys.flatMap(k=>STK_PACKS[k]||[])]).map(([pk,ids])=>`<h4>${pk}</h4><div class="grid ig">${ids.map(id=>`<button data-addi="${id}" aria-label="${pk} 스티커 붙이기"><img src="stk/${id}.webp" alt="" loading="lazy"></button>`).join('')}</div>`).join('')+`<h4>프리미엄</h4><div class="grid pg">${Object.entries(PREM).map(([k,[n]])=>`<button data-addp="${k}" aria-label="${n} 붙이기"><img src="${premUrl(k)}" alt=""></button>`).join('')}</div><h4>이모지 스티커 테두리</h4>${chips([{k:'0',n:'없음'},{k:'1',n:'흰 테두리 (다이컷)'}],'dc',S.dc?'1':'0')}`+Object.entries(PACK).map(([k,a])=>`<h4>${k}</h4><div class="grid">${a.map(e=>`<button data-add="${e}" aria-label="${e} 붙이기">${e}</button>`).join('')}</div>`).join('')+`<div class="optf"><button type="button" class="lnk" data-q="unstk">붙인 스티커 모두 떼기</button></div>`;
@@ -921,10 +922,10 @@ function _renderOpts(){const o=$('#opts');let h='';document.body.classList.toggl
  if(tool==='tag')$('#addtxt').addEventListener('click',()=>{addStk({k:'t',v:'',bx:tp.bx,c:tp.c,f:tp.f,s:.14,x:.5,y:.45,r:0});editStk(S.stk.length-1)});
 }
 function tcard(t,i){return `<button class="tp" data-tpl="${i}" aria-pressed="${S.tpl===i}" aria-label="${esc(t.n)}"><b style="background-image:url('${URL_[tplBg(t)]}')">${(t.stk||[]).map(k=>k.k==='e'?`<span class="ms" style="left:${k.x*100}%;top:${k.y*100}%;font-size:${k.s*100}cqw;rotate:${k.r}deg">${esc(k.v)}</span>`:`<span class="ms mt" style="left:${k.x*100}%;top:${k.y*100}%;font-size:${k.s*33}cqw;rotate:${k.r}deg;${tagCss(k)}">${esc(k.v)}</span>`).join('')}</b></button>`}
-function renderTplGrid(){let list=TPL.map((t,i)=>[t,i]).filter(([t])=>match(t)&&!hid('tpl:'+t.id));
+function renderTplGrid(){let list=TPL.map((t,i)=>[t,i]).filter(([t])=>match(t)&&(ADM||homeVisible(t)));
  if(!fOcc&&!fSty&&!q){const r=t=>{const k=FEAT.indexOf(t.id);return k<0?999:k};list.sort((a,b)=>r(a[0])-r(b[0])||a[1]-b[1])}
  if(fSty!=='solid'){const so=t=>(t.style||[]).includes('solid')?1:0;list.sort((a,b)=>so(a[0])-so(b[0]))}
- const lab=[fOcc&&occN(fOcc),fSty&&styN(fSty),q&&`"${q}"`].filter(Boolean).join(' · ')||'추천';
+ const lab=[fOcc&&occN(fOcc),fSty&&styN(fSty),q&&`"${q}"`].filter(Boolean).join(' · ')||'전체 템플릿';
  $('#tcount').textContent=`${lab} ${list.length}개`;
  $('#tgrid').innerHTML=list.slice(0,shown).map(([t,i])=>tcard(t,i)).join('')||'<p class="mini">조건에 맞는 템플릿이 없어요. 필터를 바꿔 보세요.</p>';
  if(list.length>shown)$('#tgrid').insertAdjacentHTML('beforeend',`<button class="more" data-more="1">더 보기<br>${list.length-shown}개</button>`);$('#tmore').innerHTML='';hideScan($('#tgrid'))}
@@ -959,7 +960,7 @@ let recLast=-1;
 const OCC_P={xmas:['sparkle','gift','bow'],birthday:['cake','balloons','hat','gift'],newyear:['cheers','sparkle','crown'],formal:['seal','flowers','bow','cheers'],home:['gift','camera','flowers'],drink:['cheers','disco','sparkle'],cinema:['camera','sparkle'],outdoor:['balloons','camera','sparkle']};
 function renderRec(){const b=$('#recbtn');if(!b)return;const o=OCCS.find(x=>x.id===(S.occ||fOcc));b.innerHTML=`${ic('shuffle',18)}<span>랜덤 디자인</span>`;b.setAttribute('aria-label',(o?o.n+' ':'')+'랜덤 디자인 적용하기')}
 function recommend(){const occ=S.occ||fOcc,r=Math.random;
- const pool=TPL.map((x,i)=>[x,i]).filter(([x,i])=>i!==S.tpl&&i!==recLast&&!(x.style||[]).includes('solid')&&(!occ||(x.occ||[]).includes(occ)));
+ const pool=TPL.map((x,i)=>[x,i]).filter(([x,i])=>i!==S.tpl&&i!==recLast&&homeVisible(x)&&!(x.style||[]).includes('solid')&&(!occ||(x.occ||[]).includes(occ)));
  const ph=pool.filter(([x])=>tplBg(x)<PHOTOS.length),use=ph.length?ph:pool;if(!use.length)return;
  const [tp,ti]=use[Math.floor(r()*use.length)];recLast=S.tpl;
  applyTpl(ti);if(occ&&OCC_FX[occ]&&r()<.5)S.fx=OCC_FX[occ];/* 스티커는 자동으로 붙이지 않음 — 사용자가 붙인 것만 유지 */
@@ -1212,11 +1213,11 @@ function renderTop(){const i=cur,el=$('#top'),logo='<h1 class="logo">꼬모<smal
  const back=(to,lab)=>`<button type="button" class="back" data-nav="${to}">${ic('back',20)}<span>${lab}</span></button>`;
  if(GUEST){el.innerHTML=logo;return}
  const acct=!ONLINE?'':AUTH.user?`<button type="button" class="tlink" data-acct="1">${esc(uname())}님</button>`:`<button type="button" class="tlink klog" data-login="1">카카오 로그인</button>`;
- el.innerHTML=i==='s'?logo+`<span class="tacts">${acct}<button type="button" class="tlink" data-block-settings="1">차단 관리</button></span>`:i===0?logo+`<span class="tacts"><button type="button" class="tlink tsave${isSaved()&&S.did?' done':''}" data-save="1">${isSaved()&&S.did?'저장됨':'저장'}</button><button type="button" class="tlink" data-nav="s">처음 화면</button></span>`
+ el.innerHTML=i==='s'?`<h1 class="home-logo"><span class="home-mark">${homeIcon('mail')}</span>GoGoMo</h1><span class="tacts"><button type="button" class="home-icon" data-home-alert aria-label="알림">${homeIcon('bell')}</button><button type="button" class="home-icon" data-home-page="my" aria-label="마이">${homeIcon('user')}</button></span>`:i===0?logo+`<span class="tacts"><button type="button" class="tlink tsave${isSaved()&&S.did?' done':''}" data-save="1">${isSaved()&&S.did?'저장됨':'저장'}</button><button type="button" class="tlink" data-nav="s">처음 화면</button></span>`
   :i===1?back(0,'다시 꾸미기')+`<span class="ttl">${S.pid?'내 초대장':'미리보기'}</span>`
   :i===3?back(1,'초대장')+`<span class="ttl">공유하기</span>`
   :i===2?(S.pid?back(3,'공유하기'):back(1,'초대장'))+`<span class="ttl">스토리 이미지</span>`:logo}
-$('#top').addEventListener('click',e=>{if(e.target.closest('[data-block-settings]'))return confirmClearBlocks();if(e.target.closest('[data-save]'))return saveDraft();if(e.target.closest('[data-login]'))return openLogin('');if(e.target.closest('[data-acct]'))return openAcct();const b=e.target.closest('[data-nav]');if(!b)return;const v=b.dataset.nav;show(v==='s'?'s':+v)});
+$('#top').addEventListener('click',e=>{if(e.target.closest('[data-home-alert]'))return homeAlerts();if(e.target.closest('[data-home-page]'))return homePage('my');if(e.target.closest('[data-block-settings]'))return confirmClearBlocks();if(e.target.closest('[data-save]'))return saveDraft();if(e.target.closest('[data-login]'))return openLogin('');if(e.target.closest('[data-acct]'))return openAcct();const b=e.target.closest('[data-nav]');if(!b)return;const v=b.dataset.nav;show(v==='s'?'s':+v)});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go==='s'?'s':+b.dataset.go)});
 $('#infobar').addEventListener('click',()=>openInfo(false));
@@ -1438,20 +1439,42 @@ function askKeep(next){if(isSaved())return next();$('#shb').innerHTML=`<h4>작�
 function stashCurrent(){if(!hasContent(S))return false;const a=getDrafts();a.unshift(Object.assign(JSON.parse(JSON.stringify(S)),{savedAt:Date.now()}));setDrafts(a);return true}
 function freshS(){S=JSON.parse(JSON.stringify(DEF));if(media){try{URL.revokeObjectURL(media.u)}catch(_){}}media=null;sel=null;me=null;party=null;myStk=null;stkWant=undefined}
 function startNew(occ){askKeep(()=>startNew_(occ))}
-function startNew_(occ){freshS();const pool=TPL.map((x,i)=>[x,i]).filter(([x])=>!occ||(x.occ||[]).includes(occ));
+function startNew_(occ){freshS();const pool=TPL.map((x,i)=>[x,i]).filter(([x])=>homeVisible(x)&&(!occ||(x.occ||[]).includes(occ)));
  const r=x=>{const k=FEAT.indexOf(x.id);return k<0?999:k},so=x=>(x.style||[]).includes('solid')?1:0;const pr=x=>occ&&(x.occ||[])[0]===occ?0:1,ph=x=>tplBg(x)<PHOTOS.length?0:1;pool.sort((a,b)=>so(a[0])-so(b[0])||ph(a[0])-ph(b[0])||pr(a[0])-pr(b[0])||r(a[0])-r(b[0])||a[1]-b[1]);
  S.fr='none';applyTpl(pool.length?pool[0][1]:0);S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)}
 function resumeDraft(k){const d=getDrafts()[k];if(!d)return;if(S.did&&S.did===d.did){tool=null;renderTools();return show(0)}askKeep(()=>resumeDraft_(d))}
 function resumeDraft_(d){freshS();S=Object.assign(S,JSON.parse(JSON.stringify(d)));if(!S.did)S.did=Date.now().toString(36);delete S.savedAt;if(!BG[S.bg])S.bg=0;ccSet();if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;tool=null;save();renderTools();show(0)}
-function renderStart(){const occs=['birthday','home','drink','xmas','newyear','formal'].map(id=>OCCS.find(o=>o.id===id)).filter(Boolean);
- const nm=s=>esc(String(s.title||'').trim()||'제목 없는 초대장');const drafts=getDrafts();
- $('#stcont').innerHTML=hasContent(S)?`<div class="cont"><div class="cont-pv"><div class="poster" id="pst0"></div></div><div class="cont-tx"><p class="t-cap">작성 중인 초대장${isSaved()?' · 저장됨':' · 저장 안 됨'}</p><p class="cont-t">${nm(S)}</p><button class="cta" type="button" id="resume">이어서 꾸미기</button></div></div>`:'';
- if(hasContent(S)){poster($('#pst0'),0);$('#resume').addEventListener('click',()=>{tool=null;renderTools();show(0)})}
- const mine=MINE.length?`<details class="stfold" data-fold="mine"${STF.mine?' open':''}><summary><span>내 초대장 <small>${MINE.length}</small></span>${ic('chev',18)}</summary>${AUTH.user?'':`<p class="t-cap lgcap" style="margin:-2px 0 4px">이 폰에서 만든 초대장이에요. <button type="button" class="lnk" data-login style="min-height:0;padding:0;font-size:inherit">로그인</button>하면 다른 폰에서도 볼 수 있어요.</p>`}`+MINE.map((p,k)=>`<button type="button" class="strow sm" data-mine="${k}"><span>${esc(String((p.data||{}).title||'').trim()||'제목 없는 초대장')} <small>${p.moderated?'숨김 처리됨':'공유 중'}</small></span>${ic('chev',18)}</button>`).join('')+'</details>':'';
- $('#stmine').innerHTML='';
- $('#stlist').innerHTML=occs.map(o=>`<button type="button" class="strow" data-occ-new="${esc(o.id)}"><span class="em" aria-hidden="true"><img src="icon/fluent/${esc(o.id)}.svg" alt="" width="42" height="42"></span><span>${esc(o.n)}</span>${ic('chev',18)}</button>`).join('')
-  +`<button type="button" class="strow" data-occ-new=""><span class="em" aria-hidden="true"><img src="icon/fluent/custom.svg" alt="" width="42" height="42"></span><span>직접 만들기 <small>모든 디자인에서 고르기</small></span>${ic('chev',18)}</button>`
-  +(mine||drafts.length?'<div class="stfolds">':'')+mine+(drafts.length?`<details class="stfold" data-fold="draft"${STF.draft?' open':''}><summary><span>보관한 초안 <small>${drafts.length}</small></span>${ic('chev',18)}</summary>`+drafts.map((d,k)=>`<div class="swipe"><button type="button" class="del" data-del="${k}" aria-label="${nm(d)} 초안 삭제">${ic('trash',20)}<span>삭제</span></button><button type="button" class="strow sm" data-draft="${k}"><span>${nm(d)}${d.pid?' <small>공유 중</small>':''}</span>${ic('chev',18)}</button></div>`).join('')+'</details>':'')+(mine||drafts.length?'</div>':'')}
+let homeTab='home',homeCat='all',homeOnlyFav=false,homeLimit=24,homeFav=new Set();
+try{const f=JSON.parse(ls('nw_home_fav')||'[]');if(Array.isArray(f))homeFav=new Set(f.filter(x=>typeof x==='string'))}catch(_){}
+const HOME_NAV=[['home','홈','home'],['templates','템플릿','cards'],['mine','내 초대장','plusbox'],['my','마이','user']];
+const HOME_CATS=[['all','전체','grid'],['birthday','생일','cake'],['wedding','웨딩','rings'],['baby','돌잔치','baby'],['meet','모임','people'],['other','기타','star']];
+const HOME_IC={mail:'<rect x="3" y="6" width="18" height="14" rx="4"/><path d="m3 8 9 6 9-6M12 2l1.5 2.5L16 5l-2.5 1.5L12 9l-1.5-2.5L8 5l2.5-.5Z"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',cake:'<path d="M3 21h18v-8H3zM3 15c3 3 5-2 9 0s6 2 9 0M8 13V9m8 4V9M12 13V5m0-3v1"/>',rings:'<circle cx="8" cy="14" r="6"/><circle cx="16" cy="14" r="6"/><path d="m13 4 3-2 3 2-3 4z"/>',baby:'<circle cx="12" cy="13" r="8"/><path d="M12 5c2 0 3-4 0-3M8 12h.1m8 0h.1M9 16q3 3 6 0"/>',people:'<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 4q4 1 4 7"/>',star:'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>',home:'<path d="m3 10 9-8 9 8v10H3Z"/><path d="M9 20v-6h6v6"/>',cards:'<rect x="7" y="3" width="14" height="16" rx="2"/><path d="M4 7H3v15h14v-1M10 8h8m-8 4h6"/>',plusbox:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M7 12h10"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>'};
+function homeIcon(k){return '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+HOME_IC[k]+'</svg>'}
+function homeVisible(t){const b=BG[tplBg(t)];return !hid('tpl:'+t.id)&&!(b&&hid('bg:'+(b.f||b.n)))}
+const HOME_FEATURE=['t064','t030','t071','t009','t021','t012'];
+const HOME_LABEL={t064:'우리의 결혼식에 초대합니다',t030:'Birthday Party',t071:'첫 생일에 초대합니다',t009:'연말 모임',t021:'친구들과 함께',t012:'Christmas Party'};
+const BABY_TPL=new Set(['t061','t067','t069','t071','t072','t036','t037','t038']);
+function homeMatches(t){const c=t.occ||[];switch(homeCat){case 'birthday':return c.includes('birthday');case 'wedding':return c.includes('formal')&&!c.includes('xmas')&&!c.includes('newyear');case 'baby':return BABY_TPL.has(t.id);case 'meet':return c.some(x=>['home','drink','outdoor','cinema'].includes(x));case 'other':return c.some(x=>['xmas','newyear'].includes(x));default:return true}}
+function homePage(tab){if(!HOME_NAV.some(x=>x[0]===tab))return;homeTab=tab;homeLimit=24;if(tab==='home'){homeCat='all';homeOnlyFav=false}if(tab==='templates')homeOnlyFav=false;renderStart();window.scrollTo(0,0);if(tab==='mine'&&AUTH.user)loadMine().then(()=>{if(cur==='s'&&homeTab==='mine')renderStart()})}
+function homeAlerts(){$('#shb').innerHTML='<h4>알림</h4><p class="mini">초대장별 참석 응답과 댓글은 내 초대장에서 확인할 수 있어요. 푸시 알림은 아직 지원하지 않아요.</p><button type="button" class="cta" id="homeAlertMine">내 초대장 보기</button>';$('#sheet').hidden=false;$('#homeAlertMine').onclick=()=>{closeSheet();homePage('mine')}}
+function homeProfile(){return '<div class="home-profile"><h2 class="home-heading" id="ps-h">마이</h2><p class="mini">'+(AUTH.user?esc(uname())+'님, 반가워요!':'로그인하면 다른 기기에서도 초대장을 관리할 수 있어요.')+'</p>'+(ONLINE?'<button class="cta" type="button" data-home-account>'+(AUTH.user?'계정 관리':'카카오 로그인')+'</button>':'')+'<button class="cta ghost" type="button" data-home-block>차단 관리</button><a class="cta ghost" href="delete-account.html">계정 삭제 요청</a></div>'}
+function homeGallery(){const full=homeTab==='templates',rank=t=>{const n=HOME_FEATURE.indexOf(t.id);return n<0?999:n};
+ const list=TPL.map((t,i)=>[t,i]).filter(([t])=>homeVisible(t)&&homeMatches(t)&&(!homeOnlyFav||homeFav.has(t.id))).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]);
+ const cards=list.slice(0,full?homeLimit:6).map(([t,i])=>{const label=HOME_LABEL[t.id]||t.n,fav=homeFav.has(t.id);return `<article class="home-card"><button type="button" class="home-preview" data-home-tpl="${i}" aria-label="${esc(label)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,#170c365e,transparent 47%),url('${URL_[tplBg(t)]}')"><span>${esc(label)}</span></button><button type="button" class="home-fav" data-fav="${esc(t.id)}" aria-label="${esc(label)} 찜하기" aria-pressed="${fav}">${homeIcon('heart')}</button></article>`}).join('');
+ return `<div class="home-cats" aria-label="모임 종류">${HOME_CATS.map(([id,n,k])=>`<button type="button" data-home-cat="${id}" aria-pressed="${homeCat===id}">${homeIcon(k)}<span>${n}</span></button>`).join('')}</div><div class="home-section"><h2 class="home-heading" ${full?'id="ps-h"':''}>${full?'템플릿':'추천 템플릿 ✨'}</h2>${full?`<button type="button" data-favs-only aria-pressed="${homeOnlyFav}">${homeIcon('heart')} 찜한 디자인</button>`:'<button type="button" data-home-page="templates">전체보기 ›</button>'}</div><div class="home-grid">${cards||'<p class="mini">조건에 맞는 템플릿이 없어요.</p>'}</div>${full&&list.length>homeLimit?'<button type="button" class="home-more" data-home-more>더 보기</button>':''}<button type="button" class="home-blank" data-blank><span>＋</span> 빈 초대장으로 시작하기</button>`;
+}
+function startHomeTemplate(i){if(i>=0&&(!TPL[i]||!homeVisible(TPL[i])))return;askKeep(()=>{freshS();S.stk=[];S.fr='none';S.fx='none';S.bgm='none';S.bgmSet=true;S.occ='';if(i>=0){const t=TPL[i];S.bgmSet=false;applyTpl(i);S.occ=(t.occ||[])[0]||'';if(homeCat==='wedding'||t.id==='t064')S.occ='formal';if(homeCat==='baby'||t.id==='t071')S.occ='birthday'}else{S.bg=CI;S.cc='#ffffff';S.tc=4;S.font=1;S.sh='none';S.tpl=-1;S.touched=true}fOcc=S.occ;fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)})}
+function renderStart(){
+ const nm=s=>esc(String(s.title||'').trim()||'제목 없는 초대장'),drafts=getDrafts(),showCurrent=hasContent(S)&&(homeTab==='home'||homeTab==='mine');
+ $('#homehero').innerHTML=homeTab==='home'?'<div class="home-hero"><div><p class="home-kicker">초대장은 힙하게, 모임은 완벽하게</p><h2 id="ps-h">어떤 모임의<br><span>초대장을 만들까요?</span> 👀</h2></div><div class="home-envelope" aria-hidden="true"><i>♥</i><b></b><em>✦</em></div></div>':homeTab==='mine'?'<h2 class="home-heading" id="ps-h">내 초대장</h2>':'';
+ $('#stcont').innerHTML=showCurrent?`<div class="cont"><div class="cont-pv"><div class="poster" id="pst0"></div></div><div class="cont-tx"><p class="t-cap">작성 중인 초대장${isSaved()?' · 저장됨':' · 저장 안 됨'}</p><p class="cont-t">${nm(S)}</p><button class="cta" type="button" id="resume">이어서 꾸미기</button></div></div>`:'';
+ if(showCurrent){poster($('#pst0'),0);$('#resume').onclick=()=>{tool=null;renderTools();show(0)}}
+ $('#stmine').innerHTML=homeTab==='mine'&&!MINE.length&&!drafts.length&&!showCurrent?'<p class="mini">아직 만든 초대장이 없어요. 홈에서 시작해 보세요.</p>':'';
+ const mine=MINE.length?`<details class="stfold" data-fold="mine"${' open'}><summary><span>공유한 초대장 <small>${MINE.length}</small></span>${ic('chev',18)}</summary>${AUTH.user?'':`<p class="t-cap lgcap" style="margin:-2px 0 4px">이 폰에서 만든 초대장이에요. <button type="button" class="lnk" data-login style="min-height:0;padding:0;font-size:inherit">로그인</button>하면 다른 폰에서도 볼 수 있어요.</p>`}`+MINE.map((p,k)=>`<button type="button" class="strow sm" data-mine="${k}"><span>${esc(String((p.data||{}).title||'').trim()||'제목 없는 초대장')} <small>${p.moderated?'숨김 처리됨':'공유 중'}</small></span>${ic('chev',18)}</button>`).join('')+'</details>':'';
+
+ $('#stlist').innerHTML=homeTab==='mine'?((mine||drafts.length?'<div class="stfolds">':'')+mine+(drafts.length?`<details class="stfold" data-fold="draft"${' open'}><summary><span>보관한 초안 <small>${drafts.length}</small></span>${ic('chev',18)}</summary>`+drafts.map((d,k)=>`<div class="swipe"><button type="button" class="del" data-del="${k}" aria-label="${nm(d)} 초안 삭제">${ic('trash',20)}<span>삭제</span></button><button type="button" class="strow sm" data-draft="${k}"><span>${nm(d)}${d.pid?' <small>공유 중</small>':''}</span>${ic('chev',18)}</button></div>`).join('')+'</details>':'')+(mine||drafts.length?'</div>':'')):homeTab==='my'?homeProfile():homeGallery();
+ $('#homeNav').innerHTML=HOME_NAV.map(([id,n,icn])=>`<button type="button" data-home-page="${id}" aria-current="${homeTab===id?'page':'false'}">${homeIcon(icn)}<span>${n}</span></button>`).join('');
+}
 const STF={mine:false,draft:false};$('#stlist').addEventListener('toggle',e=>{const d=e.target.closest&&e.target.closest('details[data-fold]');if(d)STF[d.dataset.fold]=d.open},true);
 let swX=null,swEl=null,swMoved=false,undoT=null;
 const swClose=ex=>document.querySelectorAll('.swipe.open').forEach(s=>{if(s!==ex){s.classList.remove('open');s.querySelector('.strow').style.transform=''}});
@@ -1465,9 +1488,13 @@ $('#stlist').addEventListener('focusin',e=>{const d=e.target.closest('.del');if(
 function delDraft(k){const a=getDrafts(),gone=a.splice(k,1)[0];if(!gone)return;setDrafts(a);renderStart();
  const tt=$('#toast');tt.innerHTML=`<span>‘${esc(String(gone.title||'').trim()||'제목 없는 초대장')}’ 초안을 삭제했어요</span><button type="button" id="undo">되돌리기</button>`;tt.hidden=false;clearTimeout(undoT);
  $('#undo').addEventListener('click',()=>{const b=getDrafts();b.splice(k,0,gone);setDrafts(b);tt.hidden=true;renderStart()});undoT=setTimeout(()=>{tt.hidden=true},6000)}
-$('#stlist').addEventListener('click',e=>{if(e.target.closest('summary'))return;if(e.target.closest('[data-login]'))return openLogin('');const mb=e.target.closest('[data-mine]');if(mb)return openMine(+mb.dataset.mine);const b=e.target.closest('button');if(!b)return;if(swMoved){swMoved=false;e.preventDefault();return}if(b.dataset.del!==undefined)return delDraft(+b.dataset.del);
+$('#stlist').addEventListener('click',e=>{if(e.target.closest('summary'))return;
+ const home=e.target.closest('[data-home-cat],[data-home-tpl],[data-fav],[data-home-page],[data-blank],[data-favs-only],[data-home-more],[data-home-account],[data-home-block]');
+ if(home){if(home.hasAttribute('data-home-cat')){homeCat=home.dataset.homeCat;homeLimit=24;renderStart()}else if(home.hasAttribute('data-home-tpl'))startHomeTemplate(+home.dataset.homeTpl);else if(home.hasAttribute('data-fav')){const id=home.dataset.fav;homeFav.has(id)?homeFav.delete(id):homeFav.add(id);ls('nw_home_fav',JSON.stringify([...homeFav]));renderStart();const next=[...document.querySelectorAll('[data-fav]')].find(x=>x.dataset.fav===id);if(next)next.focus({preventScroll:true})}else if(home.hasAttribute('data-home-page'))homePage(home.dataset.homePage);else if(home.hasAttribute('data-blank'))startHomeTemplate(-1);else if(home.hasAttribute('data-favs-only')){homeOnlyFav=!homeOnlyFav;homeLimit=24;renderStart()}else if(home.hasAttribute('data-home-more')){homeLimit+=24;renderStart()}else if(home.hasAttribute('data-home-account'))AUTH.user?openAcct():openLogin('');else if(home.hasAttribute('data-home-block'))confirmClearBlocks();return}
+if(e.target.closest('[data-login]'))return openLogin('');const mb=e.target.closest('[data-mine]');if(mb)return openMine(+mb.dataset.mine);const b=e.target.closest('button');if(!b)return;if(swMoved){swMoved=false;e.preventDefault();return}if(b.dataset.del!==undefined)return delDraft(+b.dataset.del);
  const sw=b.closest('.swipe');if(sw&&sw.classList.contains('open')){sw.classList.remove('open');b.style.transform='';return}
  if(b.dataset.draft!==undefined)return resumeDraft(+b.dataset.draft);if(b.dataset.occNew!==undefined)startNew(b.dataset.occNew)});
+$('#homeNav').addEventListener('click',e=>{const b=e.target.closest('[data-home-page]');if(b)homePage(b.dataset.homePage)});
 /* 첫 방문 온보딩: 기존 완료 키 유지, 초대받은 손님은 기존 boot 분기에서 제외 */
 /* COMO first-visit motion demo. No network or user data required. */
 (function(){
@@ -1531,5 +1558,56 @@ boot();
 .box,.cont{border-radius:22px;box-shadow:0 5px 18px #48216d0a}
 </style>
 <style>#stlist>.strow .em img{display:block;width:42px;height:42px;object-fit:contain}#stlist>.strow[data-occ-new=""] .em img{width:36px;height:36px}</style>
+<style id="home-gallery-v2">
+body[data-screen=s]{--bg:light-dark(#fcf7ff,#181323);--brand:#7445ce;--brand2:light-dark(#e9ddff,#493465)}
+body[data-screen=s] .app{padding:0 12px calc(85px + env(safe-area-inset-bottom))}
+body[data-screen=s] .top{min-height:52px}
+.home-logo{display:flex;align-items:center;gap:6px;color:light-dark(#44258f,#c8afff);font:850 25px/1 system-ui,sans-serif;letter-spacing:-1.4px}
+.home-mark{display:grid;place-items:center;color:#8b55d9;background:#f3dcff;border-radius:10px;width:29px;height:29px;transform:rotate(-9deg)}
+.home-icon{display:grid;place-items:center;width:42px;height:44px;border:0;background:none;color:var(--ink)}
+#ps #stlist{display:block}
+#ps .home-hero{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 4px 16px;min-height:112px}
+.home-kicker{font:600 10px/1.25 var(--sys);color:var(--sub);margin:0 0 7px;letter-spacing:-.25px}
+.home-hero h2{font:850 clamp(20px,5.6vw,28px)/1.27 var(--sys);letter-spacing:-1.2px;word-break:keep-all}
+.home-hero h2 span{background:linear-gradient(transparent 69%,#e7c8ff 69%,#e7c8ff 94%,transparent 94%)}
+.home-envelope{width:74px;height:74px;flex:none;position:relative;isolation:isolate;margin-right:6px;transform:rotate(-9deg)}
+.home-envelope b{position:absolute;inset:23px 0 0;background:linear-gradient(125deg,#c3b2fb,#9d7ee9);border-radius:8px;box-shadow:0 7px 13px #8060c337;clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%)}
+.home-envelope i{position:absolute;left:10px;right:10px;top:3px;height:50px;display:grid;place-items:center;background:#fff;border-radius:8px;color:#f19ab9;font:normal 30px/1 system-ui;box-shadow:0 1px 5px #ca9bee}
+.home-envelope em{position:absolute;right:-5px;top:0;color:#eab34b;font:normal 18px system-ui}
+.home-cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 0 17px}
+.home-cats button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:59px;border:1px solid var(--line);background:var(--card);border-radius:13px;font:650 12px/1.2 var(--sys);color:var(--ink);padding:5px 0;box-shadow:0 3px 10px #51307c08}
+.home-cats button[aria-pressed=true]{background:var(--brand2);border-color:transparent;color:var(--brand)}
+.home-cats svg{width:21px;height:21px}
+.home-section{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0 0 9px}
+.home-heading{font:800 18px/1.35 var(--sys);letter-spacing:-.5px;margin:8px 0}
+.home-section .home-heading{margin:0}
+.home-section button{background:none;border:0;color:var(--sub);display:flex;align-items:center;gap:4px;font:600 12px/1 var(--sys);min-height:36px;padding:0 4px}
+.home-section button[aria-pressed=true]{color:var(--brand);font-weight:800}
+.home-section button svg{width:14px;height:14px}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.home-card{position:relative;min-width:0;aspect-ratio:4/5}
+.home-preview{width:100%;height:100%;border:0;border-radius:13px;display:flex;align-items:flex-end;justify-content:center;padding:8px 5px;background-color:#a98cba;background-position:center;background-size:cover;box-shadow:0 4px 10px #51307c12;overflow:hidden;color:white}
+.home-preview span{font:700 clamp(11px,3.3vw,15px)/1.24 var(--sys);text-align:center;word-break:keep-all;text-shadow:0 1px 4px #261338,0 1px 8px #261338;max-height:3.8em;overflow:hidden}
+.home-fav{position:absolute;right:3px;top:3px;width:34px;height:34px;border:0;background:#ffffffdd;display:grid;place-items:center;border-radius:50%;color:#372548}
+.home-fav svg{width:17px;height:17px}
+.home-fav[aria-pressed=true]{color:#d91c69}
+.home-fav[aria-pressed=true] svg{fill:#d91c69}
+.home-blank,.home-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:49px;margin:15px 0 0;border:0;border-radius:15px;font:750 15px/1.2 var(--sys)}
+.home-blank{background:linear-gradient(105deg,#995fda,#5b3acb);color:white;box-shadow:0 5px 14px #6d45c836}
+.home-blank span{font-size:23px;font-weight:400}.home-more{background:var(--card);border:1px solid var(--line);color:var(--brand)}
+.home-nav{position:fixed;z-index:29;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -5px 18px #38205208}
+.home-nav button{background:none;border:0;color:var(--sub);min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:650 11px/1.15 var(--sys)}
+.home-nav button[aria-current=page]{color:var(--brand);font-weight:800}
+.home-nav button[aria-current=page] svg{fill:var(--brand2)}
+.home-profile{padding:12px 0}
+#ps #stlist>.stfolds{margin-top:12px}
+#opts .row:has(.sw.c){align-items:stretch}
+#opts .sw.c{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:0 0 78px;min-height:100px}
+#opts .sw.c b{flex:0 0 60px;height:60px;width:100%;margin-bottom:4px}
+#opts .sw.c span{display:flex;align-items:flex-start;justify-content:center;min-height:32px;height:32px;font-size:12px;line-height:16px;text-align:center;overflow-wrap:anywhere;overflow:hidden}
+#opts label.sw.c.cc input[type=color]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+@media(max-width:350px){.home-envelope{width:62px;height:65px;margin-right:0}.home-cats{gap:4px}.home-cats button{font-size:11px}.home-fav{width:29px;height:29px}}
+
+</style>
 </body>
 </html>
