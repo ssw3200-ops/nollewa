@@ -20,10 +20,19 @@ try{
  for(const [width,height] of [[320,568],[390,844],[430,932],[1024,768]]){
   const {ctx,page,errors}=await newPage(width,height,1);
   const buttons=page.locator('.home-create-grid button');
+  if(await page.locator('#ps').getAttribute('data-home-layout')!=='spacious')throw Error('Empty home should use spacious layout');
+  await page.locator('#homeNav [data-home-page="my"]').click();
+  if(await page.locator('#ps-h').textContent()!=='마이페이지')throw Error('My Page title missing');
+  const rows=await page.locator('.profile-menu > button,.profile-menu > a').evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
+  if(rows.length!==5||rows.some((r,i)=>r.h<60||Math.abs(r.w-rows[0].w)>1||(i>0&&r.y-rows[i-1].y-rows[i-1].h<9)))throw Error('My Page rows crowded '+JSON.stringify(rows));
+  await page.locator('#top [data-logo-home]').click();
+  await page.locator('.home-create-grid').waitFor();
+  if(await page.locator('#homeNav [data-home-page="home"]').getAttribute('aria-current')!=='page')throw Error('Logo failed to return home');
+  if(width===390){await page.locator('#homeNav [data-home-page="my"]').click();await page.screenshot({path:'release-artifacts/my-page.png',animations:'disabled'});await page.locator('#top [data-logo-home]').click()}
   const labels=await buttons.allTextContents();
   if(JSON.stringify(labels)!==JSON.stringify(['생일','파티','여행','모임','연말','기념일']))throw Error('Unexpected home category order '+JSON.stringify(labels));
   const boxes=await buttons.evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
-  if(boxes.length!==6||boxes.some((b,i)=>b.h<80||Math.abs(b.w-boxes[0].w)>1||Math.abs(b.h-boxes[0].h)>1||Math.abs(b.y-boxes[i<3?0:3].y)>1||Math.abs(b.x-boxes[i%3].x)>1)||boxes[3].y<=boxes[0].y)throw Error(width+'px invalid 3x2 layout '+JSON.stringify(boxes));
+  if(boxes.length!==6||boxes.some((b,i)=>b.h<100||Math.abs(b.w-boxes[0].w)>1||Math.abs(b.h-boxes[0].h)>1||Math.abs(b.y-boxes[i<3?0:3].y)>1||Math.abs(b.x-boxes[i%3].x)>1)||boxes[3].y<=boxes[0].y)throw Error(width+'px invalid 3x2 layout '+JSON.stringify(boxes));
   const blank=await page.locator('[data-blank]').boundingBox();
   if(!blank||Math.abs(blank.w-(boxes[2].x+boxes[2].w-boxes[0].x))>1||blank.y<boxes[3].y+boxes[3].h)throw Error('Blank button layout invalid');
   if(await page.locator('.home-preview').count())throw Error('Home should not contain recommendations');
@@ -66,8 +75,10 @@ try{
  if(await hp.locator('.home-preview').count()!==1)throw Error('Favorite filter failed');
  await hp.locator('#homeNav [data-home-page="home"]').click();await hp.locator('[data-blank]').click();await hp.locator('#p0.on').waitFor();
  if(!await hp.locator('#pst .bg').evaluate(el=>el.style.backgroundImage.includes('%23ffffff')))throw Error('Blank background not white');
- await hp.locator('[data-save]').click();await hp.locator('[data-nav="s"]').click();await hp.locator('#homeNav [data-home-page="mine"]').click();await hp.locator('[data-draft]').first().waitFor();
- await hp.locator('#homeNav [data-home-page="my"]').click();await hp.locator('[data-home-block]').waitFor();await hp.locator('[data-home-alert]').click();await hp.locator('#homeAlertMine').click();await hp.locator('[data-draft]').first().waitFor();
+ await hp.locator('[data-save]').click();await hp.locator('#top [data-logo-home]').click();await hp.locator('#ps.on #resume').waitFor();
+ if(await hp.locator('#ps').getAttribute('data-home-layout')!=='resume')throw Error('Resume home should remain compact');
+ await hp.locator('#resume').click();await hp.locator('#p0.on').waitFor();await hp.locator('[data-nav="s"]').click();await hp.locator('#homeNav [data-home-page="mine"]').click();await hp.locator('[data-draft]').first().waitFor();
+ await hp.locator('#homeNav [data-home-page="my"]').click();await hp.locator('[data-home-block]').waitFor();await hp.locator('.profile-menu [data-home-page="mine"]').click();await hp.locator('[data-draft]').first().waitFor();await hp.locator('#homeNav [data-home-page="my"]').click();await hp.locator('[data-home-alert]').click();await hp.locator('#homeAlertMine').click();await hp.locator('[data-draft]').first().waitFor();
  if(home.errors.length)throw Error(home.errors.join('\n'));
  console.log('Home favorite/filter/blank/draft/profile/navigation passed');await home.ctx.close();
  // Real Christmas catalog: only today's photo and video backgrounds, no inset media.
