@@ -14,12 +14,20 @@ try{
    return route.abort();
   });
   const page=await ctx.newPage();const errors=[];page.on('pageerror',err=>errors.push(String(err)));
-  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('[data-home-cat="birthday"]').waitFor();
+  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('[data-occ-new="birthday"]').waitFor();
   return {ctx,page,errors};
  };
  for(const [width,height] of [[320,568],[390,844],[430,932],[1024,768]]){
   const {ctx,page,errors}=await newPage(width,height,1);
-  await page.locator('[data-home-cat="other"]').click();await page.locator('.home-preview').first().click();
+  const buttons=page.locator('.home-create-grid button');
+  const labels=await buttons.allTextContents();
+  if(JSON.stringify(labels)!==JSON.stringify(['생일','파티','여행','모임','연말','기념일']))throw Error('Unexpected home category order '+JSON.stringify(labels));
+  const boxes=await buttons.evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
+  if(boxes.length!==6||boxes.some((b,i)=>b.h<80||Math.abs(b.w-boxes[0].w)>1||Math.abs(b.h-boxes[0].h)>1||Math.abs(b.y-boxes[i<3?0:3].y)>1||Math.abs(b.x-boxes[i%3].x)>1)||boxes[3].y<=boxes[0].y)throw Error(width+'px invalid 3x2 layout '+JSON.stringify(boxes));
+  const blank=await page.locator('[data-blank]').boundingBox();
+  if(!blank||Math.abs(blank.w-(boxes[2].x+boxes[2].w-boxes[0].x))>1||blank.y<boxes[3].y+boxes[3].h)throw Error('Blank button layout invalid');
+  if(await page.locator('.home-preview').count())throw Error('Home should not contain recommendations');
+  await page.locator('[data-occ-new="xmas"]').click();
   await page.locator('#p0.on').waitFor();
   const tool=page.locator('#tools [data-t="bg"]');
   await tool.scrollIntoViewIfNeeded();
@@ -37,10 +45,22 @@ try{
   console.log(width+'px editor tool hit test passed');
   await ctx.close();
  }
+ for(const [id,label] of [['birthday','생일'],['home','홈파티·집들이'],['travel','여행'],['drink','술자리·번개'],['formal','기념일·격식']]){
+  const p=await newPage(390,844,1);
+  await p.page.locator('[data-occ-new="'+id+'"]').click();
+  await p.page.locator('#p0.on').waitFor();
+  await p.page.locator('#tools [data-t="bg"]').click();
+  const filter=await p.page.locator('[data-sheet=occ]').textContent();
+  if(!filter.includes(label))throw Error('Wrong category filter '+id+': '+filter);
+  if(p.errors.length)throw Error(p.errors.join('\n'));
+  await p.ctx.close();
+ }
  const home=await newPage(390,844,1);
  const hp=home.page;
- if(await hp.locator('.home-preview').count()!==6)throw Error('Six home cards expected');
- await hp.locator('[data-fav]').first().click();await hp.reload();await hp.locator('[data-fav]').first().waitFor();
+ if(await hp.locator('.home-preview').count()!==0||await hp.getByText('추천 템플릿',{exact:false}).count())throw Error('Home recommendations still visible');
+ await hp.locator('#homeNav [data-home-page="templates"]').click();
+ if(!await hp.locator('.home-preview').count())throw Error('Template gallery missing');
+ await hp.locator('[data-fav]').first().click();await hp.reload();await hp.locator('#homeNav [data-home-page="templates"]').click();await hp.locator('[data-fav]').first().waitFor();
  if(await hp.locator('[data-fav]').first().getAttribute('aria-pressed')!=='true')throw Error('Favorite not persisted');
  await hp.locator('#homeNav [data-home-page="templates"]').click();await hp.locator('[data-favs-only]').click();
  if(await hp.locator('.home-preview').count()!==1)throw Error('Favorite filter failed');
@@ -58,7 +78,7 @@ try{
  if(catalog.photos.filter(p=>p.legacy).length!==38||new Set(xmas.map(t=>t.bg)).size!==38)throw Error('Christmas photo replacement mapping invalid');
  const clips=catalog.videos.filter(t=>t.occ.includes('xmas'));
  if(clips.length!==7||clips.some(t=>!/^video\/xmas_full_live_\d{2}\.mp4$/.test(t.file)))throw Error('Old Christmas live backgrounds still selectable');
- await cp.getByRole('button',{name:'Christmas Party 템플릿으로 시작'}).click();
+ await cp.locator('[data-occ-new="xmas"]').click();
  await cp.locator('#tools [data-t="bg"]').click();
  if(!(await cp.locator('#tcount').textContent()).includes('38개'))throw Error('Christmas editor photo count mismatch');
  if(await cp.locator('[data-video-bg]').count()!==7)throw Error('Christmas editor video count mismatch');
@@ -80,7 +100,7 @@ try{
  const sampleVideo=Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAIvEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEjTbuMU6uEHFO7a1OsggIZ7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDNXQYxMYXZmNjEuNy4xMDNEiYhAgsAAAAAAABZUrmvIrgEAAAAAAAA/14EBc8WI9SSqDa2c+wScgQAitZyDdW5kiIEAhoVWX1ZQOIOBASPjg4QL68IA4JCwgSC6gSiagQJVsIRVuYEBElTDZ/tzc59jwIBnyJlFo4dFTkNPREVSRIeMTGF2ZjYxLjcuMTAzc3PWY8CLY8WI9SSqDa2c+wRnyKFFo4dFTkNPREVSRIeUTGF2YzYxLjE5LjEwMSBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAwLjYwMDAwMDAwMAAfQ7Z18eeBAKO+gQAAgDADAJ0BKiAAKAAARwiFhYiFhIgCAgJ1qgP4A/oCB8bwKnBA/v7A6//xID6sdf/Ehf/pb3WTof/0pACjlYEAyACxAQAFEKwAGAAYWC/0AAiIAKOVgQGQALEBAAUQrAAYABhYL/QACIgAHFO7a5G7j7OBALeK94EB8YIBo/CBAw==','base64');
  await vp.route(base+'templates.json',route=>{const j=JSON.parse(readFileSync('templates.json','utf8'));j.videos=[{id:'qa-video',n:'QA video',file:'video/qa.webm'}];return route.fulfill({json:j})});
  await vp.route(base+'video/qa.webm',route=>route.fulfill({contentType:'video/webm',body:sampleVideo}));
- await vp.reload();await vp.locator('[data-home-cat="other"]').click();await vp.locator('.home-preview').first().click();
+ await vp.reload();await vp.locator('[data-occ-new="xmas"]').click();
  await vp.locator('#tools [data-t="bg"]').click();
  await vp.locator('#tgrid [data-tpl]').first().waitFor();
  const before=await vp.locator('#tcount').textContent();
@@ -104,7 +124,7 @@ try{
  const cta=await page.locator('[data-blank]').boundingBox(),nav=await page.locator('#homeNav').boundingBox();
  if(!cta||!nav||cta.y+cta.height>nav.y+1)throw Error('Compact home CTA below bottom navigation');
  await page.screenshot({path:'release-artifacts/01-home.png',animations:'disabled'});
- await page.locator('[data-home-cat="other"]').click();await page.locator('.home-preview').first().click();
+ await page.locator('[data-occ-new="xmas"]').click();
  await page.locator('#p0.on').waitFor();
  await page.locator('#infobar').click();
  await page.locator('#i_title').fill('우리의 연말 파티');
