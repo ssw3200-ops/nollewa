@@ -12,7 +12,8 @@
       "style": [
         "live",
         "emo"
-      ]
+      ],
+      "webm": "video/xmas_full_live_01.webm"
     },
     {
       "id": "xmas_live_02",
@@ -25,7 +26,8 @@
       "style": [
         "live",
         "emo"
-      ]
+      ],
+      "webm": "video/xmas_full_live_02.webm"
     },
     {
       "id": "xmas_live_03",
@@ -38,7 +40,8 @@
       "style": [
         "live",
         "gold"
-      ]
+      ],
+      "webm": "video/xmas_full_live_03.webm"
     },
     {
       "id": "xmas_live_04",
@@ -51,7 +54,8 @@
       "style": [
         "live",
         "fun"
-      ]
+      ],
+      "webm": "video/xmas_full_live_04.webm"
     },
     {
       "id": "xmas_live_05",
@@ -64,7 +68,8 @@
       "style": [
         "live",
         "emo"
-      ]
+      ],
+      "webm": "video/xmas_full_live_05.webm"
     },
     {
       "id": "xmas_live_06",
@@ -78,7 +83,8 @@
         "live",
         "gold",
         "minimal"
-      ]
+      ],
+      "webm": "video/xmas_full_live_06.webm"
     },
     {
       "id": "xmas_live_07",
@@ -91,7 +97,8 @@
       "style": [
         "live",
         "emo"
-      ]
+      ],
+      "webm": "video/xmas_full_live_07.webm"
     }
   ],
   "featured": [

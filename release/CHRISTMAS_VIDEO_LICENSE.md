@@ -13,3 +13,5 @@
 | video/xmas_full_live_05.mp4 | 1000022591.mp4 | 미확인 |
 | video/xmas_full_live_06.mp4 | 1000022592.mp4 | 미확인 |
 | video/xmas_full_live_07.mp4 | 1000022593.mp4 | 미확인 |
+
+MP4 미지원 Chromium 등을 위한 같은 구도의 VP9 WebM 대체 파일 7종도 제공. 원본은 등록하지 않음.
