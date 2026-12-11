@@ -38,7 +38,7 @@ try{
   const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
   await ctx.addInitScript(()=>localStorage.setItem('nw_onb','1'));
   await ctx.route('**/*',r=>r.request().url()===base+'config.js'?r.fulfill({contentType:'application/javascript',body:'window.NOLLEWA_CFG={};'}):r.request().url().startsWith(base)?r.continue():r.abort());
-  const page=await ctx.newPage();await page.goto(base);await page.locator('[data-home-cat="birthday"]').click();await page.locator('.home-preview').first().click();
+  const page=await ctx.newPage();await page.goto(base);await page.locator('[data-home-cat="other"]').click();await page.locator('.home-preview').first().click();
   await page.locator('#tools [data-t="bg"]').click();await page.locator('#opts h4').filter({hasText:'프레임'}).click();await page.locator('#opts [data-fr="gold"]').click();
   await page.locator('#tools [data-t="stk"]').click();await page.locator('#opts [data-adda]').first().click();
   await page.locator('#tools [data-t="tag"]').click();await page.locator('#opts [data-font="2"]').click();await page.locator('#opts [data-tc="3"]').click();

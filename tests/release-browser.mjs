@@ -19,7 +19,7 @@ try{
  };
  for(const [width,height] of [[320,568],[390,844],[430,932],[1024,768]]){
   const {ctx,page,errors}=await newPage(width,height,1);
-  await page.locator('[data-home-cat="birthday"]').click();await page.locator('.home-preview').first().click();
+  await page.locator('[data-home-cat="other"]').click();await page.locator('.home-preview').first().click();
   await page.locator('#p0.on').waitFor();
   const tool=page.locator('#tools [data-t="bg"]');
   await tool.scrollIntoViewIfNeeded();
@@ -54,7 +54,7 @@ try{
  const christmas=await newPage(390,844,1),cp=christmas.page;
  const catalog=JSON.parse(readFileSync('templates.json','utf8'));
  const xmas=catalog.templates.filter(t=>t.occ.includes('xmas'));
- if(xmas.length!==38||xmas.some(t=>!/^xmas_full_\d{2}$/.test(t.bg)||t.color))throw Error('Old Christmas templates still selectable');
+ if(catalog.photos.length!==38||catalog.templates.length!==38||xmas.length!==38||xmas.some(t=>!/^xmas_full_\d{2}$/.test(t.bg)||t.color))throw Error('Old Christmas templates still selectable');
  if(catalog.photos.filter(p=>p.legacy).length!==38||new Set(xmas.map(t=>t.bg)).size!==38)throw Error('Christmas photo replacement mapping invalid');
  const clips=catalog.videos.filter(t=>t.occ.includes('xmas'));
  if(clips.length!==7||clips.some(t=>!/^video\/xmas_full_live_\d{2}\.mp4$/.test(t.file)))throw Error('Old Christmas live backgrounds still selectable');
@@ -80,7 +80,7 @@ try{
  const sampleVideo=Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAIvEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEjTbuMU6uEHFO7a1OsggIZ7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDNXQYxMYXZmNjEuNy4xMDNEiYhAgsAAAAAAABZUrmvIrgEAAAAAAAA/14EBc8WI9SSqDa2c+wScgQAitZyDdW5kiIEAhoVWX1ZQOIOBASPjg4QL68IA4JCwgSC6gSiagQJVsIRVuYEBElTDZ/tzc59jwIBnyJlFo4dFTkNPREVSRIeMTGF2ZjYxLjcuMTAzc3PWY8CLY8WI9SSqDa2c+wRnyKFFo4dFTkNPREVSRIeUTGF2YzYxLjE5LjEwMSBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAwLjYwMDAwMDAwMAAfQ7Z18eeBAKO+gQAAgDADAJ0BKiAAKAAARwiFhYiFhIgCAgJ1qgP4A/oCB8bwKnBA/v7A6//xID6sdf/Ehf/pb3WTof/0pACjlYEAyACxAQAFEKwAGAAYWC/0AAiIAKOVgQGQALEBAAUQrAAYABhYL/QACIgAHFO7a5G7j7OBALeK94EB8YIBo/CBAw==','base64');
  await vp.route(base+'templates.json',route=>{const j=JSON.parse(readFileSync('templates.json','utf8'));j.videos=[{id:'qa-video',n:'QA video',file:'video/qa.webm'}];return route.fulfill({json:j})});
  await vp.route(base+'video/qa.webm',route=>route.fulfill({contentType:'video/webm',body:sampleVideo}));
- await vp.reload();await vp.locator('[data-home-cat="birthday"]').click();await vp.locator('.home-preview').first().click();
+ await vp.reload();await vp.locator('[data-home-cat="other"]').click();await vp.locator('.home-preview').first().click();
  await vp.locator('#tools [data-t="bg"]').click();
  await vp.locator('#tgrid [data-tpl]').first().waitFor();
  const before=await vp.locator('#tcount').textContent();
@@ -92,7 +92,8 @@ try{
  if(ids.some(i=>!library.templates[i].bg||library.templates[i].color))throw Error('Color templates in photo section');
  await vp.locator('[data-video-bg=qa-video]').click();
  await vp.locator('#pst video.main').waitFor();await vp.waitForFunction(()=>document.querySelector('#pst video.main')?.videoWidth===32);
- if(await vp.locator('#opts [data-mm=full]').getAttribute('aria-pressed')!=='true')throw Error('Video did not apply as full background');
+ if(await vp.locator('#pst video.main').evaluate(el=>el.style.objectFit)!=='cover')throw Error('Catalog video not fixed cover');
+ await vp.locator('#opts .optx').click();await vp.locator('#tools [data-t="ph"]').click();if(await vp.locator('#opts [data-mm],#opts [data-fit],#opts #rz').count())throw Error('Catalog video edit controls exposed');
  await vp.locator('#opts .optx').click();await vp.locator('#tools [data-t="bg"]').click();
  await vp.locator('#bgVideoFile').setInputFiles({name:'user-bg.webm',mimeType:'video/webm',buffer:sampleVideo});
  await vp.locator('#opts [data-mm=full]').waitFor();
@@ -103,7 +104,7 @@ try{
  const cta=await page.locator('[data-blank]').boundingBox(),nav=await page.locator('#homeNav').boundingBox();
  if(!cta||!nav||cta.y+cta.height>nav.y+1)throw Error('Compact home CTA below bottom navigation');
  await page.screenshot({path:'release-artifacts/01-home.png',animations:'disabled'});
- await page.locator('[data-home-cat="birthday"]').click();await page.locator('.home-preview').first().click();
+ await page.locator('[data-home-cat="other"]').click();await page.locator('.home-preview').first().click();
  await page.locator('#p0.on').waitFor();
  await page.locator('#infobar').click();
  await page.locator('#i_title').fill('우리의 연말 파티');
