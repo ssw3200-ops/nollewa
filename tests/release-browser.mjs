@@ -17,7 +17,7 @@ try{
   await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('[data-home-cat="birthday"]').waitFor();
   return {ctx,page,errors};
  };
- for(const [width,height] of [[320,568],[390,844],[430,932]]){
+ for(const [width,height] of [[320,568],[390,844],[430,932],[1024,768]]){
   const {ctx,page,errors}=await newPage(width,height,1);
   await page.locator('[data-home-cat="birthday"]').click();await page.locator('.home-preview').first().click();
   await page.locator('#p0.on').waitFor();
@@ -49,6 +49,8 @@ try{
  console.log('Home favorite/filter/blank/draft/profile/navigation passed');await home.ctx.close();
  const {ctx,page,errors}=await newPage(360,640,3);
  await page.evaluate(()=>document.fonts.ready);
+ const cta=await page.locator('[data-blank]').boundingBox(),nav=await page.locator('#homeNav').boundingBox();
+ if(!cta||!nav||cta.y+cta.height>nav.y+1)throw Error('Compact home CTA below bottom navigation');
  await page.screenshot({path:'release-artifacts/01-home.png',animations:'disabled'});
  await page.locator('[data-home-cat="birthday"]').click();await page.locator('.home-preview').first().click();
  await page.locator('#p0.on').waitFor();
