@@ -64,8 +64,8 @@ try{
  if(await cp.locator('[data-video-bg]').count()!==7)throw Error('Christmas editor video count mismatch');
  const assets=await cp.evaluate(async paths=>Promise.all(paths.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth===800&&im.naturalHeight===1000);im.onerror=()=>resolve(false);im.src=src}))),xmas.map(t=>'ph/'+t.bg+'.jpg'));
  if(assets.some(x=>!x))throw Error('Christmas full bleed photo file missing or incorrect dimensions');
- const bg=await cp.locator('#pst .bg').evaluate(el=>({size:getComputedStyle(el).backgroundSize,w:el.offsetWidth,h:el.offsetHeight,url:el.style.backgroundImage}));
- if(bg.size!=='cover'||Math.abs(bg.w/bg.h-.8)>.01||!bg.url.includes('xmas_full_'))throw Error('Christmas cover layout invalid '+JSON.stringify(bg));
+ const xmasBg=await cp.locator('#pst .bg').evaluate(el=>({size:getComputedStyle(el).backgroundSize,w:el.offsetWidth,h:el.offsetHeight,url:el.style.backgroundImage}));
+ if(xmasBg.size!=='cover'||Math.abs(xmasBg.w/xmasBg.h-.8)>.01||!xmasBg.url.includes('xmas_full_'))throw Error('Christmas cover layout invalid '+JSON.stringify(xmasBg));
  await cp.screenshot({path:'release-artifacts/christmas-full-photo.png',animations:'disabled'});
  await cp.locator('[data-video-bg]').first().click();
  await cp.locator('#pst video.main').waitFor();
