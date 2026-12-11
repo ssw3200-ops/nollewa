@@ -26,8 +26,11 @@ try{
   const unobstructed=await tool.evaluate(el=>{const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!hit&&el.contains(hit)});
   if(!unobstructed)throw Error(width+'px template tool obstructed');
   await tool.click();await page.locator('#opts:not([hidden])').waitFor();
-  if(await page.locator('#opts h4').filter({hasText:'포토 배경'}).count())throw Error('Duplicate photo backgrounds still shown');
-  await page.locator('#opts h4').filter({hasText:'컬러'}).click();
+  if(await page.locator('#opts [data-bg-type],#opts input[type=search]').count())throw Error('Removed search or tabs still present');
+  const headings=await page.locator('#opts > h4').allTextContents();
+  if(JSON.stringify(headings.slice(0,4))!==JSON.stringify(['포토 배경','라이브 배경','기본 배경(색상)','프레임']))throw Error('Wrong background section order '+JSON.stringify(headings));
+  for(const title of headings.slice(0,3)){if(await page.locator('#opts > h4').filter({hasText:title}).getAttribute('aria-expanded')!=='true')throw Error('Section not initially open: '+title)}
+  await page.locator('#opts h4').filter({hasText:'기본 배경(색상)'}).scrollIntoViewIfNeeded();
   const sizes=await page.locator('#opts .sw.c').evaluateAll(els=>els.map(el=>({h:el.getBoundingClientRect().height,top:el.querySelector('b').getBoundingClientRect().top,label:el.querySelector('span').getBoundingClientRect().height})));
   if(sizes.length<2||sizes.some(x=>Math.abs(x.h-sizes[0].h)>0.5||Math.abs(x.top-sizes[0].top)>0.5||x.label!==32))throw Error('Color option heights differ '+JSON.stringify(sizes));
   if(errors.length)throw Error(errors.join('\n'));
@@ -53,13 +56,20 @@ try{
  await vp.route(base+'video/qa.webm',route=>route.fulfill({contentType:'video/webm',body:sampleVideo}));
  await vp.reload();await vp.locator('[data-home-cat="birthday"]').click();await vp.locator('.home-preview').first().click();
  await vp.locator('#tools [data-t="bg"]').click();
- await vp.locator('[data-bg-type=photo]').click();await vp.locator('#tgrid [data-tpl]').first().waitFor();
- if(await vp.locator('[data-bg-type=photo]').getAttribute('aria-pressed')!=='true')throw Error('Photo filter failed');
- await vp.locator('[data-bg-type=video]').click();await vp.locator('[data-video-bg=qa-video]').click();
+ await vp.locator('#tgrid [data-tpl]').first().waitFor();
+ const before=await vp.locator('#tcount').textContent();
+ await vp.locator('[data-sheet=occ]').click();await vp.locator('#shb [data-occ=""]').click();
+ const after=await vp.locator('#tcount').textContent();
+ if(before===after||!after.includes('전체'))throw Error('Photo category filter failed');
+ const ids=await vp.locator('#tgrid [data-tpl]').evaluateAll(els=>els.map(e=>+e.dataset.tpl));
+ const library=JSON.parse(readFileSync('templates.json','utf8'));
+ if(ids.some(i=>!library.templates[i].bg||library.templates[i].color))throw Error('Color templates in photo section');
+ await vp.locator('[data-video-bg=qa-video]').click();
  await vp.locator('#pst video.main').waitFor();await vp.waitForFunction(()=>document.querySelector('#pst video.main')?.videoWidth===32);
  if(await vp.locator('#opts [data-mm=full]').getAttribute('aria-pressed')!=='true')throw Error('Video did not apply as full background');
  await vp.locator('#opts .optx').click();await vp.locator('#tools [data-t="bg"]').click();
  await vp.locator('#bgVideoFile').setInputFiles({name:'user-bg.webm',mimeType:'video/webm',buffer:sampleVideo});
+ await vp.locator('#opts [data-mm=full]').waitFor();
  await vp.locator('#pst video.main').waitFor();await vp.waitForFunction(()=>document.querySelector('#pst video.main')?.videoWidth===32);
  if(vid.errors.length)throw Error(vid.errors.join('\n'));console.log('Photo filter, catalog video and uploaded video background passed');await vid.ctx.close();
  const {ctx,page,errors}=await newPage(360,640,3);
