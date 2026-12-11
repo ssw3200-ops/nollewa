@@ -1,76 +1,81 @@
 {
-  "version": "2026-12-12-live",
+  "version": "2026-12-12-xmas-full",
   "videos": [
     {
       "id": "xmas_live_01",
       "n": "벽난로와 트리",
-      "file": "video/xmas_live_01.mp4",
-      "poster": "video/xmas_live_01.jpg",
+      "file": "video/xmas_full_live_01.mp4",
+      "poster": "video/xmas_full_live_01.jpg",
       "occ": [
         "xmas"
       ],
       "style": [
         "live",
         "emo"
-      ]
+      ],
+      "webm": "video/xmas_full_live_01.webm"
     },
     {
       "id": "xmas_live_02",
       "n": "눈 내리는 마을",
-      "file": "video/xmas_live_02.mp4",
-      "poster": "video/xmas_live_02.jpg",
+      "file": "video/xmas_full_live_02.mp4",
+      "poster": "video/xmas_full_live_02.jpg",
       "occ": [
         "xmas"
       ],
       "style": [
         "live",
         "emo"
-      ]
+      ],
+      "webm": "video/xmas_full_live_02.webm"
     },
     {
       "id": "xmas_live_03",
       "n": "레드 크리스마스 트리",
-      "file": "video/xmas_live_03.mp4",
-      "poster": "video/xmas_live_03.jpg",
+      "file": "video/xmas_full_live_03.mp4",
+      "poster": "video/xmas_full_live_03.jpg",
       "occ": [
         "xmas"
       ],
       "style": [
         "live",
         "gold"
-      ]
+      ],
+      "webm": "video/xmas_full_live_03.webm"
     },
     {
       "id": "xmas_live_04",
       "n": "산타의 겨울 여행",
-      "file": "video/xmas_live_04.mp4",
-      "poster": "video/xmas_live_04.jpg",
+      "file": "video/xmas_full_live_04.mp4",
+      "poster": "video/xmas_full_live_04.jpg",
       "occ": [
         "xmas"
       ],
       "style": [
         "live",
         "fun"
-      ]
+      ],
+      "webm": "video/xmas_full_live_04.webm"
     },
     {
       "id": "xmas_live_05",
       "n": "메리 크리스마스 카드",
-      "file": "video/xmas_live_05.mp4",
-      "poster": "video/xmas_live_05.jpg",
+      "file": "video/xmas_full_live_05.mp4",
+      "poster": "video/xmas_full_live_05.jpg",
       "occ": [
         "xmas"
       ],
       "style": [
         "live",
         "emo"
-      ]
+      ],
+      "webm": "video/xmas_full_live_05.webm"
     },
     {
       "id": "xmas_live_06",
       "n": "골드 홀리데이",
-      "file": "video/xmas_live_06.mp4",
-      "poster": "video/xmas_live_06.jpg",
+      "file": "video/xmas_full_live_06.mp4",
+      "poster": "video/xmas_full_live_06.jpg",
       "occ": [
         "xmas"
       ],
@@ -78,20 +83,22 @@
         "live",
         "gold",
         "minimal"
-      ]
+      ],
+      "webm": "video/xmas_full_live_06.webm"
     },
     {
       "id": "xmas_live_07",
       "n": "달빛 겨울 마을",
-      "file": "video/xmas_live_07.mp4",
-      "poster": "video/xmas_live_07.jpg",
+      "file": "video/xmas_full_live_07.mp4",
+      "poster": "video/xmas_full_live_07.jpg",
       "occ": [
         "xmas"
       ],
       "style": [
         "live",
         "emo"
-      ]
+      ],
+      "webm": "video/xmas_full_live_07.webm"
     }
   ],
   "featured": [
@@ -206,18 +213,21 @@
     },
     {
       "n": "따뜻한 거실",
-      "f": "fireplace",
-      "a": "#e6c67e"
+      "f": "xmas_full_01",
+      "a": "#e6c67e",
+      "legacy": "fireplace"
     },
     {
       "n": "눈사람 산책",
-      "f": "fireplace2",
-      "a": "#ca5451"
+      "f": "xmas_full_02",
+      "a": "#ca5451",
+      "legacy": "fireplace2"
     },
     {
       "n": "햇살 리스",
-      "f": "fireplace3",
-      "a": "#e5b15c"
+      "f": "xmas_full_03",
+      "a": "#e5b15c",
+      "legacy": "fireplace3"
     },
     {
       "n": "뉴욕 루프탑",
@@ -281,18 +291,21 @@
     },
     {
       "n": "골드 크리스마스",
-      "f": "snow",
-      "a": "#e6c67e"
+      "f": "xmas_full_04",
+      "a": "#e6c67e",
+      "legacy": "snow"
     },
     {
       "n": "작은 산타",
-      "f": "snow2",
-      "a": "#e5a4af"
+      "f": "xmas_full_05",
+      "a": "#e5a4af",
+      "legacy": "snow2"
     },
     {
       "n": "스노우볼 산타",
-      "f": "snow3",
-      "a": "#c3a96c"
+      "f": "xmas_full_06",
+      "a": "#c3a96c",
+      "legacy": "snow3"
     },
     {
       "n": "생일 케이크",
@@ -436,8 +449,9 @@
     },
     {
       "n": "컬러풀 스노우볼",
-      "f": "xmas_pattern",
-      "a": "#cc8b6c"
+      "f": "xmas_full_07",
+      "a": "#cc8b6c",
+      "legacy": "xmas_pattern"
     },
     {
       "n": "토끼 패턴",
@@ -456,8 +470,9 @@
     },
     {
       "n": "겨울 광장",
-      "f": "xmas_wreath",
-      "a": "#ca5451"
+      "f": "xmas_full_08",
+      "a": "#ca5451",
+      "legacy": "xmas_wreath"
     },
     {
       "n": "토끼 생일 카드",
@@ -471,153 +486,183 @@
     },
     {
       "n": "종이 트리",
-      "f": "xmas_kitten",
-      "a": "#e5b15c"
+      "f": "xmas_full_09",
+      "a": "#e5b15c",
+      "legacy": "xmas_kitten"
     },
     {
       "n": "레드 선물",
-      "f": "snowman",
-      "a": "#e6c67e"
+      "f": "xmas_full_10",
+      "a": "#e6c67e",
+      "legacy": "snowman"
     },
     {
       "n": "오로라 트리",
-      "f": "santa_wc",
-      "a": "#e5a4af"
+      "f": "xmas_full_11",
+      "a": "#e5a4af",
+      "legacy": "santa_wc"
     },
     {
       "n": "겨울 불꽃놀이",
-      "f": "polarbear",
-      "a": "#c3a96c"
+      "f": "xmas_full_12",
+      "a": "#c3a96c",
+      "legacy": "polarbear"
     },
     {
       "n": "숲속 크리스마스",
-      "f": "xmas_wc",
-      "a": "#cc8b6c"
+      "f": "xmas_full_13",
+      "a": "#cc8b6c",
+      "legacy": "xmas_wc"
     },
     {
       "n": "웃는 루돌프",
-      "f": "xmas_letter",
-      "a": "#ca5451"
+      "f": "xmas_full_14",
+      "a": "#ca5451",
+      "legacy": "xmas_letter"
     },
     {
       "n": "별빛 트리",
-      "f": "nisse",
-      "a": "#e5b15c"
+      "f": "xmas_full_15",
+      "a": "#e5b15c",
+      "legacy": "nisse"
     },
     {
       "n": "눈 내리는 거리",
-      "f": "tree_min",
-      "a": "#e6c67e"
+      "f": "xmas_full_16",
+      "a": "#e6c67e",
+      "legacy": "tree_min"
     },
     {
       "n": "골든 라인 트리",
-      "f": "xmas26_16",
-      "a": "#e5a4af"
+      "f": "xmas_full_17",
+      "a": "#e5a4af",
+      "legacy": "xmas26_16"
     },
     {
       "n": "민트 트리",
-      "f": "xmas26_17",
-      "a": "#c3a96c"
+      "f": "xmas_full_18",
+      "a": "#c3a96c",
+      "legacy": "xmas26_17"
     },
     {
       "n": "캔디 케인",
-      "f": "xmas26_18",
-      "a": "#cc8b6c"
+      "f": "xmas_full_19",
+      "a": "#cc8b6c",
+      "legacy": "xmas26_18"
     },
     {
       "n": "별밤 오두막",
-      "f": "xmas26_19",
-      "a": "#ca5451"
+      "f": "xmas_full_20",
+      "a": "#ca5451",
+      "legacy": "xmas26_19"
     },
     {
       "n": "달빛 썰매",
-      "f": "xmas26_20",
-      "a": "#e5b15c"
+      "f": "xmas_full_21",
+      "a": "#e5b15c",
+      "legacy": "xmas26_20"
     },
     {
       "n": "눈 덮인 마을",
-      "f": "xmas26_21",
-      "a": "#e6c67e"
+      "f": "xmas_full_22",
+      "a": "#e6c67e",
+      "legacy": "xmas26_21"
     },
     {
       "n": "초록 목도리",
-      "f": "xmas26_22",
-      "a": "#e5a4af"
+      "f": "xmas_full_23",
+      "a": "#e5a4af",
+      "legacy": "xmas26_22"
     },
     {
       "n": "눈꽃 소녀",
-      "f": "xmas26_23",
-      "a": "#c3a96c"
+      "f": "xmas_full_24",
+      "a": "#c3a96c",
+      "legacy": "xmas26_23"
     },
     {
       "n": "핑크 선물 트리",
-      "f": "xmas26_24",
-      "a": "#cc8b6c"
+      "f": "xmas_full_25",
+      "a": "#cc8b6c",
+      "legacy": "xmas26_24"
     },
     {
       "n": "베이지 오너먼트",
-      "f": "xmas26_25",
-      "a": "#ca5451"
+      "f": "xmas_full_26",
+      "a": "#ca5451",
+      "legacy": "xmas26_25"
     },
     {
       "n": "파스텔 트리",
-      "f": "xmas26_26",
-      "a": "#e5b15c"
+      "f": "xmas_full_27",
+      "a": "#e5b15c",
+      "legacy": "xmas26_26"
     },
     {
       "n": "유리 속 겨울마을",
-      "f": "xmas26_28",
-      "a": "#e5a4af"
+      "f": "xmas_full_28",
+      "a": "#e5a4af",
+      "legacy": "xmas26_28"
     },
     {
       "n": "선물 자동차",
-      "f": "xmas26_29",
-      "a": "#c3a96c"
+      "f": "xmas_full_29",
+      "a": "#c3a96c",
+      "legacy": "xmas26_29"
     },
     {
       "n": "한밤의 산타",
-      "f": "xmas26_30",
-      "a": "#cc8b6c"
+      "f": "xmas_full_30",
+      "a": "#cc8b6c",
+      "legacy": "xmas26_30"
     },
     {
       "n": "빨간 목도리",
-      "f": "xmas26_31",
-      "a": "#ca5451"
+      "f": "xmas_full_31",
+      "a": "#ca5451",
+      "legacy": "xmas26_31"
     },
     {
       "n": "하늘빛 눈사람",
-      "f": "xmas26_32",
-      "a": "#e5b15c"
+      "f": "xmas_full_32",
+      "a": "#e5b15c",
+      "legacy": "xmas26_32"
     },
     {
       "n": "눈꽃 트리",
-      "f": "xmas26_33",
-      "a": "#e6c67e"
+      "f": "xmas_full_33",
+      "a": "#e6c67e",
+      "legacy": "xmas26_33"
     },
     {
       "n": "설원 속 빨간 집",
-      "f": "xmas26_34",
-      "a": "#e5a4af"
+      "f": "xmas_full_34",
+      "a": "#e5a4af",
+      "legacy": "xmas26_34"
     },
     {
       "n": "숲속 친구들",
-      "f": "xmas26_35",
-      "a": "#c3a96c"
+      "f": "xmas_full_35",
+      "a": "#c3a96c",
+      "legacy": "xmas26_35"
     },
     {
       "n": "화이트 크리스마스",
-      "f": "xmas26_36",
-      "a": "#cc8b6c"
+      "f": "xmas_full_36",
+      "a": "#cc8b6c",
+      "legacy": "xmas26_36"
     },
     {
       "n": "무지개 유니콘",
-      "f": "xmas26_37",
-      "a": "#ca5451"
+      "f": "xmas_full_37",
+      "a": "#ca5451",
+      "legacy": "xmas26_37"
     },
     {
       "n": "산타와 루돌프",
-      "f": "xmas26_38",
-      "a": "#e5b15c"
+      "f": "xmas_full_38",
+      "a": "#e5b15c",
+      "legacy": "xmas26_38"
     }
   ],
   "templates": [
@@ -723,7 +768,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_16",
+      "bg": "xmas_full_17",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -840,7 +885,7 @@
         "photo",
         "emo"
       ],
-      "bg": "fireplace",
+      "bg": "xmas_full_01",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -859,7 +904,7 @@
         "photo",
         "emo"
       ],
-      "bg": "fireplace2",
+      "bg": "xmas_full_02",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -878,7 +923,7 @@
         "photo",
         "emo"
       ],
-      "bg": "fireplace3",
+      "bg": "xmas_full_03",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -1121,7 +1166,7 @@
         "photo",
         "emo"
       ],
-      "bg": "snow",
+      "bg": "xmas_full_04",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -1140,7 +1185,7 @@
         "photo",
         "emo"
       ],
-      "bg": "snow2",
+      "bg": "xmas_full_05",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -1159,7 +1204,7 @@
         "photo",
         "emo"
       ],
-      "bg": "snow3",
+      "bg": "xmas_full_06",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -1539,7 +1584,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_17",
+      "bg": "xmas_full_18",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -1880,7 +1925,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas_pattern",
+      "bg": "xmas_full_07",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -1957,7 +2002,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas_wreath",
+      "bg": "xmas_full_08",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2015,7 +2060,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas_kitten",
+      "bg": "xmas_full_09",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2034,7 +2079,7 @@
         "photo",
         "emo"
       ],
-      "bg": "snowman",
+      "bg": "xmas_full_10",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2053,7 +2098,7 @@
         "photo",
         "emo"
       ],
-      "bg": "santa_wc",
+      "bg": "xmas_full_11",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2072,7 +2117,7 @@
         "photo",
         "emo"
       ],
-      "bg": "polarbear",
+      "bg": "xmas_full_12",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2091,7 +2136,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas_wc",
+      "bg": "xmas_full_13",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2110,7 +2155,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas_letter",
+      "bg": "xmas_full_14",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2129,7 +2174,7 @@
         "photo",
         "emo"
       ],
-      "bg": "nisse",
+      "bg": "xmas_full_15",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2148,7 +2193,7 @@
         "photo",
         "emo"
       ],
-      "bg": "tree_min",
+      "bg": "xmas_full_16",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2167,7 +2212,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_18",
+      "bg": "xmas_full_19",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2186,7 +2231,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_19",
+      "bg": "xmas_full_20",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2205,7 +2250,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_20",
+      "bg": "xmas_full_21",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2224,7 +2269,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_21",
+      "bg": "xmas_full_22",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2243,7 +2288,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_22",
+      "bg": "xmas_full_23",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2262,7 +2307,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_23",
+      "bg": "xmas_full_24",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2281,7 +2326,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_24",
+      "bg": "xmas_full_25",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2300,7 +2345,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_25",
+      "bg": "xmas_full_26",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2319,7 +2364,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_26",
+      "bg": "xmas_full_27",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2338,7 +2383,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_28",
+      "bg": "xmas_full_28",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2357,7 +2402,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_29",
+      "bg": "xmas_full_29",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2376,7 +2421,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_30",
+      "bg": "xmas_full_30",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2395,7 +2440,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_31",
+      "bg": "xmas_full_31",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2414,7 +2459,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_32",
+      "bg": "xmas_full_32",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2433,7 +2478,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_33",
+      "bg": "xmas_full_33",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2452,7 +2497,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_34",
+      "bg": "xmas_full_34",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2471,7 +2516,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_35",
+      "bg": "xmas_full_35",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2490,7 +2535,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_36",
+      "bg": "xmas_full_36",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2509,7 +2554,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_37",
+      "bg": "xmas_full_37",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
@@ -2528,7 +2573,7 @@
         "photo",
         "emo"
       ],
-      "bg": "xmas26_38",
+      "bg": "xmas_full_38",
       "font": 0,
       "tc": 0,
       "sh": "shadow",
