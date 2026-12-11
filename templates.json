@@ -1,6 +1,99 @@
 {
-  "version": "2026-12-12",
-  "videos": [],
+  "version": "2026-12-12-live",
+  "videos": [
+    {
+      "id": "xmas_live_01",
+      "n": "벽난로와 트리",
+      "file": "video/xmas_live_01.mp4",
+      "poster": "video/xmas_live_01.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "xmas_live_02",
+      "n": "눈 내리는 마을",
+      "file": "video/xmas_live_02.mp4",
+      "poster": "video/xmas_live_02.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "xmas_live_03",
+      "n": "레드 크리스마스 트리",
+      "file": "video/xmas_live_03.mp4",
+      "poster": "video/xmas_live_03.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "gold"
+      ]
+    },
+    {
+      "id": "xmas_live_04",
+      "n": "산타의 겨울 여행",
+      "file": "video/xmas_live_04.mp4",
+      "poster": "video/xmas_live_04.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "fun"
+      ]
+    },
+    {
+      "id": "xmas_live_05",
+      "n": "메리 크리스마스 카드",
+      "file": "video/xmas_live_05.mp4",
+      "poster": "video/xmas_live_05.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "xmas_live_06",
+      "n": "골드 홀리데이",
+      "file": "video/xmas_live_06.mp4",
+      "poster": "video/xmas_live_06.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "gold",
+        "minimal"
+      ]
+    },
+    {
+      "id": "xmas_live_07",
+      "n": "달빛 겨울 마을",
+      "file": "video/xmas_live_07.mp4",
+      "poster": "video/xmas_live_07.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    }
+  ],
   "featured": [
     "t009",
     "t057",
