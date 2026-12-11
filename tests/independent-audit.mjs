@@ -31,14 +31,14 @@ try{
   await ctx.route('**/*',r=>r.request().url()===base+'config.js'?r.fulfill({contentType:'application/javascript',body:'window.NOLLEWA_CFG={};'}):r.request().url().startsWith(base)?r.continue():r.abort());
   const page=await ctx.newPage();await page.goto(base);await page.locator('.como-intro').waitFor();
   await page.locator('.ci-next').click();await page.locator('.ci-next').click();await page.locator('.ci-next').click();
-  await page.locator('.como-intro').waitFor({state:'detached'});await page.locator('[data-home-cat="birthday"]').waitFor();await page.reload();await page.locator('[data-home-cat="birthday"]').waitFor();
+  await page.locator('.como-intro').waitFor({state:'detached'});await page.locator('[data-occ-new="birthday"]').waitFor();await page.reload();await page.locator('[data-occ-new="birthday"]').waitFor();
   assert(await page.locator('.como-intro').count()===0,'onboarding repeated');await ctx.close()
  });
  await check('UX-02 random design preserves chosen stickers/frame/text',async()=>{
   const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
   await ctx.addInitScript(()=>localStorage.setItem('nw_onb','1'));
   await ctx.route('**/*',r=>r.request().url()===base+'config.js'?r.fulfill({contentType:'application/javascript',body:'window.NOLLEWA_CFG={};'}):r.request().url().startsWith(base)?r.continue():r.abort());
-  const page=await ctx.newPage();await page.goto(base);await page.locator('[data-home-cat="other"]').click();await page.locator('.home-preview').first().click();
+  const page=await ctx.newPage();await page.goto(base);await page.locator('[data-occ-new="xmas"]').click();
   await page.locator('#tools [data-t="bg"]').click();await page.locator('#opts h4').filter({hasText:'프레임'}).click();await page.locator('#opts [data-fr="gold"]').click();
   await page.locator('#tools [data-t="stk"]').click();await page.locator('#opts [data-adda]').first().click();
   await page.locator('#tools [data-t="tag"]').click();await page.locator('#opts [data-font="2"]').click();await page.locator('#opts [data-tc="3"]').click();
