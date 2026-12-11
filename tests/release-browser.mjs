@@ -50,6 +50,32 @@ try{
  await hp.locator('#homeNav [data-home-page="my"]').click();await hp.locator('[data-home-block]').waitFor();await hp.locator('[data-home-alert]').click();await hp.locator('#homeAlertMine').click();await hp.locator('[data-draft]').first().waitFor();
  if(home.errors.length)throw Error(home.errors.join('\n'));
  console.log('Home favorite/filter/blank/draft/profile/navigation passed');await home.ctx.close();
+ // Real Christmas catalog: only today's photo and video backgrounds, no inset media.
+ const christmas=await newPage(390,844,1),cp=christmas.page;
+ const catalog=JSON.parse(readFileSync('templates.json','utf8'));
+ const xmas=catalog.templates.filter(t=>t.occ.includes('xmas'));
+ if(xmas.length!==38||xmas.some(t=>!/^xmas_full_\d{2}$/.test(t.bg)||t.color))throw Error('Old Christmas templates still selectable');
+ if(catalog.photos.filter(p=>p.legacy).length!==38||new Set(xmas.map(t=>t.bg)).size!==38)throw Error('Christmas photo replacement mapping invalid');
+ const clips=catalog.videos.filter(t=>t.occ.includes('xmas'));
+ if(clips.length!==7||clips.some(t=>!/^video\/xmas_full_live_\d{2}\.mp4$/.test(t.file)))throw Error('Old Christmas live backgrounds still selectable');
+ await cp.getByRole('button',{name:'Christmas Party 템플릿으로 시작'}).click();
+ await cp.locator('#tools [data-t="bg"]').click();
+ if(!(await cp.locator('#tcount').textContent()).includes('38개'))throw Error('Christmas editor photo count mismatch');
+ if(await cp.locator('[data-video-bg]').count()!==7)throw Error('Christmas editor video count mismatch');
+ const assets=await cp.evaluate(async paths=>Promise.all(paths.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth===800&&im.naturalHeight===1000);im.onerror=()=>resolve(false);im.src=src}))),xmas.map(t=>'ph/'+t.bg+'.jpg'));
+ if(assets.some(x=>!x))throw Error('Christmas full bleed photo file missing or incorrect dimensions');
+ const bg=await cp.locator('#pst .bg').evaluate(el=>({size:getComputedStyle(el).backgroundSize,w:el.offsetWidth,h:el.offsetHeight,url:el.style.backgroundImage}));
+ if(bg.size!=='cover'||Math.abs(bg.w/bg.h-.8)>.01||!bg.url.includes('xmas_full_'))throw Error('Christmas cover layout invalid '+JSON.stringify(bg));
+ await cp.screenshot({path:'release-artifacts/christmas-full-photo.png',animations:'disabled'});
+ await cp.locator('[data-video-bg]').first().click();
+ await cp.locator('#pst video.main').waitFor();
+ await cp.waitForFunction(()=>document.querySelector('#pst video.main')?.videoWidth===480);
+ const videoFit=await cp.locator('#pst video.main').evaluate(el=>({w:el.style.width,h:el.style.height,left:el.style.left,top:el.style.top,blur:!!el.parentElement.querySelector('.blur')}));
+ if(videoFit.w!=='100%'||videoFit.h!=='100%'||videoFit.left!=='0%'||videoFit.top!=='0%'||videoFit.blur)throw Error('Live background not full width/height '+JSON.stringify(videoFit));
+ await cp.screenshot({path:'release-artifacts/christmas-full-live.png',animations:'disabled'});
+ if(christmas.errors.length)throw Error(christmas.errors.join('\n'));
+ await christmas.ctx.close();
+ console.log('Christmas 38 photos and 7 live catalog, all photos dimensions, actual MP4 full bleed verified');
  const vid=await newPage(390,844,1), vp=vid.page;
  const sampleVideo=Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAIvEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEjTbuMU6uEHFO7a1OsggIZ7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDNXQYxMYXZmNjEuNy4xMDNEiYhAgsAAAAAAABZUrmvIrgEAAAAAAAA/14EBc8WI9SSqDa2c+wScgQAitZyDdW5kiIEAhoVWX1ZQOIOBASPjg4QL68IA4JCwgSC6gSiagQJVsIRVuYEBElTDZ/tzc59jwIBnyJlFo4dFTkNPREVSRIeMTGF2ZjYxLjcuMTAzc3PWY8CLY8WI9SSqDa2c+wRnyKFFo4dFTkNPREVSRIeUTGF2YzYxLjE5LjEwMSBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAwLjYwMDAwMDAwMAAfQ7Z18eeBAKO+gQAAgDADAJ0BKiAAKAAARwiFhYiFhIgCAgJ1qgP4A/oCB8bwKnBA/v7A6//xID6sdf/Ehf/pb3WTof/0pACjlYEAyACxAQAFEKwAGAAYWC/0AAiIAKOVgQGQALEBAAUQrAAYABhYL/QACIgAHFO7a5G7j7OBALeK94EB8YIBo/CBAw==','base64');
  await vp.route(base+'templates.json',route=>{const j=JSON.parse(readFileSync('templates.json','utf8'));j.videos=[{id:'qa-video',n:'QA video',file:'video/qa.webm'}];return route.fulfill({json:j})});
@@ -112,7 +138,7 @@ try{
   if(u===base+'config.js')return route.fulfill({contentType:'text/javascript',body:'window.NOLLEWA_CFG={url:"'+api+'",key:"test-publishable-key"};'});
   if(u.startsWith(api+'/rest/v1/')){
    const fn=u.split('/').pop(),args=route.request().postDataJSON()||{};
-   if(fn==='get_party')return route.fulfill({json:{id:args.p_id,host_author:'test-host',data:args.p_id==='valid'?valid:attack,rsvps:[],comments:[]}});
+   if(fn==='get_party')return route.fulfill({json:{id:args.p_id,host_author:'test-host',data:args.p_id==='valid'?valid:args.p_id==='legacy'?{...valid,bgu:'ph/fireplace.jpg',media:null}:attack,rsvps:[],comments:[]}});
    return route.fulfill({json:null});
   }
   if(u.startsWith(api+'/storage/'))return route.fulfill({status:404});
@@ -126,6 +152,8 @@ try{
  if(!(await gp.locator('#pst2 .frame').getAttribute('class')).includes('fr-gold'))throw Error('valid frame lost');
  const bg=await gp.locator('#pst2 .bg').getAttribute('style');
  if(!bg.includes(encodeURIComponent('#123456')))throw Error('custom color lost');
+ await gp.goto(base+'?i=legacy');await gp.locator('#p1.on').waitFor();
+ if(!(await gp.locator('#pst2 .bg').getAttribute('style')).includes('ph/xmas_full_01.jpg'))throw Error('Existing Christmas invitation background mapping failed');
  await gp.goto(base+'?i=malformed');await gp.locator('#p1.on').waitFor();
  if(!(await gp.locator('#pst2 h2').innerText()).includes(attack.title))throw Error('malformed invitation not rendered safely');
  if(await gp.locator('#pst2 [onerror],#pst2 [onmouseover],#pst2 [onclick]').count())throw Error('unsafe inline handler in invitation');

@@ -569,6 +569,7 @@ const tplBg=t=>t.color?PHOTOS.length+Math.max(0,COLORS.findIndex(c=>c.n===t.colo
 async function loadData(){let j=null;try{const r=await fetch('templates.json',{cache:'no-store'});j=await r.json()}catch(e){}
  if(!j||!Array.isArray(j.templates)||!j.templates.length)j={categories:[],photos:[],templates:[{id:'t0',n:'기본',color:'생일 핑크',font:1,tc:0,sh:'shadow',fr:'none',fx:'confetti',stk:[]}]};
  FEAT=j.featured||[];PHOTOS=j.photos||[];VIDEOS=(Array.isArray(j.videos)?j.videos:[]).filter(v=>v&&typeof v.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(v.id)&&typeof v.n==='string'&&typeof v.file==='string'&&/^video\/[a-zA-Z0-9_-]+\.(mp4|webm)$/i.test(v.file));TPL=j.templates;OCCS=j.occasions||[];STYS=(j.styles||[]).filter(s=>s.id!=='new');BG=[...PHOTOS,...COLORS,{n:'기본 컬러',custom:1}];CI=BG.length-1;URL_=BG.map(b=>b.custom?'':b.f?`ph/${b.f}.jpg`:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(b.sv()));ccSet()}
+function canonicalBgURL(u){if(typeof u!=='string')return null;if(URL_.includes(u))return u;const i=PHOTOS.findIndex(p=>typeof p.legacy==='string'&&u===`ph/${p.legacy}.jpg`);return i>=0?URL_[i]:null}
 let CI=-1;function ccSet(){const c=/^#[0-9a-f]{6}$/i.test(S.cc||'')?S.cc:'#ff6b9a';S.cc=c;if(CI>=0)URL_[CI]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="${c}"/></svg>`)}
 function applyTpl(i){const t=TPL[i];if(!S.bgmSet||!bgmOk(S.bgm))S.bgm=OCC_BGM[(t.occ||[])[0]]||'lofi';Object.assign(S,{bg:tplBg(t),fx:t.fx,font:S.font??t.font,tc:S.tc??t.tc,sh:S.sh??t.sh,fr:S.fr||'none',stk:S.stk||[],tpl:i})}
 
@@ -1369,7 +1370,7 @@ function applySeed(seed){const ok=(arr,v)=>arr.some(o=>o.k===v);
  let ti=seed.tplId?TPL.findIndex(x=>x.id===seed.tplId):-1;if(ti<0)ti=Math.max(0,TPL.findIndex(x=>x.id===FEAT[0]));applyTpl(ti);
  const base=TPL[ti]&&seed.tplId===TPL[ti].id?JSON.parse(JSON.stringify(TPL[ti].stk||[])):[];
  if(seed.cc)S.cc=seed.cc;ccSet();
- const bi=seed.bgu?URL_.indexOf(seed.bgu):-1;if(bi>=0)S.bg=bi;
+ const bi=seed.bgu?URL_.indexOf(canonicalBgURL(seed.bgu)):-1;if(bi>=0)S.bg=bi;
  if(ok(FX,seed.fx))S.fx=seed.fx;if(FONTS[seed.font])S.font=seed.font;if(TCOL[seed.tc]!==undefined)S.tc=seed.tc;if(['shadow','outline','glow','none'].includes(seed.sh))S.sh=seed.sh;if(ok(FR,seed.fr))S.fr=seed.fr;if(ok(DDS,seed.dd))S.dd=seed.dd;
  if(seed.bgm){S.bgm=seed.bgm;S.bgmSet=true}S.dc=!!seed.dc;
  S.stk=[...base,...(seed.stk||[])]}
@@ -1400,7 +1401,7 @@ function safePartyData(value){
   return [{k:t.k,v:str(t.v,120),x:number(t.x,-1,2,.5),y:number(t.y,-1,2,.5),s:number(t.s,.01,2,.15),r:number(t.r,-3600,3600,0),bx:pick(t.bx,BX.map(x=>x.k),'fill'),c:idx(t.c,TC.length),f:idx(t.f,FONTS.length)}]
  });
  const custom='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="${o.cc}"/></svg>`);
- o.bgu=d.bgu===custom?custom:(typeof d.bgu==='string'&&URL_.includes(d.bgu)?d.bgu:null);
+ o.bgu=d.bgu===custom?custom:canonicalBgURL(d.bgu);
  o.tplId=typeof d.tplId==='string'&&TPL.some(t=>t.id===d.tplId)?d.tplId:null;
  const m=d.media,u=safeRemoteMediaURL(m&&m.u);
  o.media=u&&m&&['img','vid'].includes(m.t)?{t:m.t,u,w:number(m.w,1,16384,9),h:number(m.h,1,16384,16)}:null;
