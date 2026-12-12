@@ -2,7 +2,7 @@ name: Release browser and screenshot checks
 on:
   workflow_dispatch:
   push:
-    branches: ['release/play-readiness','release/final-hardening','release/audit-fixes','release/home-gallery','release/template-sections-v2','release/christmas-full-bleed','feature/home-invite-picker','feature/home-profile-polish']
+    branches: ['release/play-readiness','release/final-hardening','release/audit-fixes','release/home-gallery','release/template-sections-v2','release/christmas-full-bleed','feature/home-invite-picker','feature/home-profile-polish','feature/unify-kkomo-logo']
     paths: ['templates.json','index.html','delete-account.html','sw.js','offline.html','tests/independent-audit.mjs','tests/release-browser.mjs','.github/workflows/release-browser.yml']
 permissions:
   contents: read
