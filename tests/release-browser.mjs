@@ -20,6 +20,9 @@ try{
  for(const [width,height] of [[320,568],[390,844],[430,932],[1024,768]]){
   const {ctx,page,errors}=await newPage(width,height,1);
   const buttons=page.locator('.home-create-grid button');
+  const wordmark=async()=>page.locator('#top .logo [data-logo-home]').evaluate(e=>({text:e.firstChild.textContent,tagline:e.querySelector('small').innerText,font:getComputedStyle(e).fontFamily,weight:getComputedStyle(e).fontWeight}));
+  const homeBrand=await wordmark();
+  if(homeBrand.text!=='꼬모'||homeBrand.tagline.replace(/\s/g,'')!=='초대장은힙하게,모임은완벽하게'||!homeBrand.font.includes('Black Han Sans'))throw Error('Home brand differs from Korean editor wordmark '+JSON.stringify(homeBrand));
   if(await page.locator('#ps').getAttribute('data-home-layout')!=='spacious')throw Error('Empty home should use spacious layout');
   await page.locator('#homeNav [data-home-page="my"]').click();
   if(await page.locator('#ps-h').textContent()!=='마이페이지')throw Error('My Page title missing');
@@ -38,6 +41,9 @@ try{
   if(await page.locator('.home-preview').count())throw Error('Home should not contain recommendations');
   await page.locator('[data-occ-new="xmas"]').click();
   await page.locator('#p0.on').waitFor();
+  if(JSON.stringify(await wordmark())!==JSON.stringify(homeBrand))throw Error('Editor and home wordmark differ');
+  const headerFits=await page.locator('#top').evaluate(el=>el.scrollWidth<=el.clientWidth+1);
+  if(!headerFits)throw Error(width+'px header overflow');
   const tool=page.locator('#tools [data-t="bg"]');
   await tool.scrollIntoViewIfNeeded();
   const unobstructed=await tool.evaluate(el=>{const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!hit&&el.contains(hit)});
