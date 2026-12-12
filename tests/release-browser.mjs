@@ -75,6 +75,7 @@ try{
  if(await hp.locator('.home-preview').count()!==0||await hp.getByText('추천 템플릿',{exact:false}).count())throw Error('Home recommendations still visible');
  await hp.locator('#homeNav [data-home-page="templates"]').click();
  if(!await hp.locator('.home-preview').count())throw Error('Template gallery missing');
+ if(await hp.locator('#top .logo [data-logo-home]').count()!==1)throw Error('Template library must preserve the shared home logo');
  const cats=await hp.locator('.library-cats [data-home-cat]').allTextContents();
  if(JSON.stringify(cats)!==JSON.stringify(['생일','파티','여행','모임','연말','기념일']))throw Error('Home and template category labels differ');
  for(const id of ['birthday','home','travel','drink','formal']){await hp.locator('[data-home-cat="'+id+'"]').click();if(await hp.locator('.home-preview').count()||!await hp.locator('.library-empty').count())throw Error('Empty category should not show unrelated templates '+id)}
