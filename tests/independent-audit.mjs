@@ -29,7 +29,7 @@ try{
  await check('UX-01 first-visit onboarding',async()=>{
   const ctx=await browser.newContext({viewport:{width:320,height:568},serviceWorkers:'block',reducedMotion:'reduce'});
   await ctx.route('**/*',r=>r.request().url()===base+'config.js'?r.fulfill({contentType:'application/javascript',body:'window.NOLLEWA_CFG={};'}):r.request().url().startsWith(base)?r.continue():r.abort());
-  const page=await ctx.newPage();await page.goto(base);await page.locator('.como-intro').waitFor();
+  const page=await ctx.newPage();await page.goto(base);await page.locator('.como-intro').waitFor();assert((await page.locator('.ci-brand').textContent()).startsWith('꼬모'),'onboarding wordmark missing');assert((await page.locator('.ci-brand small').innerText()).replace(/\s/g,'')==='초대장은힙하게,모임은완벽하게','onboarding slogan differs');
   await page.locator('.ci-next').click();await page.locator('.ci-next').click();await page.locator('.ci-next').click();
   await page.locator('.como-intro').waitFor({state:'detached'});await page.locator('[data-occ-new="birthday"]').waitFor();await page.reload();await page.locator('[data-occ-new="birthday"]').waitFor();
   assert(await page.locator('.como-intro').count()===0,'onboarding repeated');await ctx.close()
@@ -45,7 +45,7 @@ try{
   const snapshot=()=>page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('nollewa9'));return JSON.stringify([s.stk,s.fr,s.font,s.tc])});
   const before=await snapshot();await page.locator('#opts .optx').click();await page.locator('#recbtn').click();const after=await snapshot();assert(before===after,'user design lost');await ctx.close()
  });
- await check('UX-03 past D-day and guest invitation',async()=>{const g=await newGuest();try{assert((await g.page.locator('#pst2').innerText()).includes('D+'),'past date not D+');assert(g.errors.length===0,g.errors.join(' '));await g.page.screenshot({path:'audit-artifacts/guest.png'})}finally{await g.ctx.close()}});
+ await check('UX-03 past D-day and guest invitation',async()=>{const g=await newGuest();try{assert((await g.page.locator('#pst2').innerText()).includes('D+'),'past date not D+');assert((await g.page.locator('#top .logo').textContent()).startsWith('꼬모'),'guest logo missing');assert(await g.page.locator('#top [data-logo-home]').count()===0,'guest logo must not navigate away');assert(g.errors.length===0,g.errors.join(' '));await g.page.screenshot({path:'audit-artifacts/guest.png'})}finally{await g.ctx.close()}});
  await check('UX-04 first response consent and name',async()=>{const g=await newGuest();try{
   await g.page.locator('#gb-rsvp').click();await g.page.locator('#rsvp [data-r="yes"]').click();
   await g.page.locator('dialog button[value="cancel"]').click();assert(g.writes()===0,'write on decline');
