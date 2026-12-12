@@ -75,6 +75,12 @@ try{
  if(await hp.locator('.home-preview').count()!==0||await hp.getByText('추천 템플릿',{exact:false}).count())throw Error('Home recommendations still visible');
  await hp.locator('#homeNav [data-home-page="templates"]').click();
  if(!await hp.locator('.home-preview').count())throw Error('Template gallery missing');
+ const cats=await hp.locator('.library-cats [data-home-cat]').allTextContents();
+ if(JSON.stringify(cats)!==JSON.stringify(['생일','파티','여행','모임','연말','기념일']))throw Error('Home and template category labels differ');
+ for(const id of ['birthday','home','travel','drink','formal']){await hp.locator('[data-home-cat="'+id+'"]').click();if(await hp.locator('.home-preview').count()||!await hp.locator('.library-empty').count())throw Error('Empty category should not show unrelated templates '+id)}
+ await hp.locator('[data-home-cat="xmas"]').click();if(!await hp.locator('.home-preview').count())throw Error('Year-end templates missing');
+ await hp.screenshot({path:'release-artifacts/template-library.png',animations:'disabled'});
+ await hp.locator('[data-home-cat="all"]').click();
  await hp.locator('[data-fav]').first().click();await hp.reload();await hp.locator('#homeNav [data-home-page="templates"]').click();await hp.locator('[data-fav]').first().waitFor();
  if(await hp.locator('[data-fav]').first().getAttribute('aria-pressed')!=='true')throw Error('Favorite not persisted');
  await hp.locator('#homeNav [data-home-page="templates"]').click();await hp.locator('[data-favs-only]').click();
@@ -85,6 +91,11 @@ try{
  if(await hp.locator('#ps').getAttribute('data-home-layout')!=='resume')throw Error('Resume home should remain compact');
  await hp.locator('#resume').click();await hp.locator('#p0.on').waitFor();await hp.locator('[data-nav="s"]').click();await hp.locator('#homeNav [data-home-page="mine"]').click();await hp.locator('[data-draft]').first().waitFor();
  await hp.locator('#homeNav [data-home-page="my"]').click();await hp.locator('[data-home-block]').waitFor();await hp.locator('.profile-menu [data-home-page="mine"]').click();await hp.locator('[data-draft]').first().waitFor();await hp.locator('#homeNav [data-home-page="my"]').click();await hp.locator('[data-home-alert]').click();await hp.locator('#homeAlertMine').click();await hp.locator('[data-draft]').first().waitFor();
+ const draft=hp.locator('[data-draft]').first();
+ if(await draft.locator('.mine-thumb').count()!==1||!(await draft.innerText()).includes('보관한 초안')||!(await draft.innerText()).includes('이어서 꾸미기'))throw Error('Draft card missing preview or status');
+ await hp.screenshot({path:'release-artifacts/invitation-library.png',animations:'disabled'});
+ await draft.click();await hp.locator('#p0.on').waitFor();await hp.locator('#top [data-logo-home]').click();await hp.locator('#homeNav [data-home-page="mine"]').click();await hp.locator('[data-draft]').first().waitFor();
+ const del=hp.locator('[data-del]').first();await del.focus();await del.click();await hp.locator('#undo').click();await hp.locator('[data-draft]').first().waitFor();
  if(home.errors.length)throw Error(home.errors.join('\n'));
  console.log('Home favorite/filter/blank/draft/profile/navigation passed');await home.ctx.close();
  // Real Christmas catalog: only today's photo and video backgrounds, no inset media.
@@ -199,6 +210,11 @@ try{
  if(await gp.evaluate(()=>window.__unsafe===1))throw Error('untrusted script executed');
  if(ge.length)throw Error(ge.join('\n'));
  console.log('Valid design retained; malformed remote invitation rendered without script execution.');
+ await gctx.addInitScript(()=>{localStorage.setItem('nw_onb','1');localStorage.setItem('nw_my',JSON.stringify({valid:'mock-token'}))});
+ await gp.goto(base);await gp.locator('[data-occ-new="birthday"]').waitFor();await gp.locator('#homeNav [data-home-page="mine"]').click();
+ const published=gp.locator('.mine-card[data-mine]').first();await published.waitFor();
+ if(!(await published.innerText()).includes('공유 중')||!(await published.innerText()).includes(valid.title)||!(await published.innerText()).includes('2026.12.24')||await published.locator('.mine-thumb img').getAttribute('src')!==valid.media.u)throw Error('Shared invitation card missing preview, status or date');
+ if(ge.length)throw Error(ge.join('\n'));
  await gctx.close();
 
 
