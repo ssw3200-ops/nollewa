@@ -1483,20 +1483,20 @@ function homeGallery(){const priority=HOME_FEATURE,rank=t=>{const n=priority.ind
  return `<section class="library-templates"><div class="home-section"><h2 class="home-heading" id="ps-h">템플릿</h2><button type="button" data-favs-only aria-pressed="${homeOnlyFav}">${homeIcon('heart')} 찜한 디자인</button></div><div class="home-cats library-cats" aria-label="모임 종류">${HOME_CATS.map(([id,n,k])=>`<button type="button" data-home-cat="${id}" aria-pressed="${homeCat===id}">${homeIcon(k)}<span>${n}</span></button>`).join('')}</div><div class="library-filter"><button type="button" data-home-cat="all" aria-pressed="${homeCat==='all'}">전체 보기</button><span>${selected?selected[1]:'전체'} · ${list.length}개</span></div><div class="home-grid">${cards}</div>${!list.length?`<div class="library-empty"><span aria-hidden="true">${homeIcon(homeOnlyFav?'heart':'cards')}</span><strong>${homeOnlyFav?'찜한 디자인이 없어요':'아직 등록된 템플릿이 없어요'}</strong><p>${homeOnlyFav?'마음에 드는 디자인에 하트를 눌러 보세요.':'빈 초대장에 원하는 사진과 문구를 넣어 보세요.'}</p></div>`:''}${list.length>homeLimit?'<button type="button" class="home-more" data-home-more>더 보기</button>':''}<button type="button" class="home-blank" data-blank><span>＋</span> 빈 초대장으로 시작하기</button></section>`;
 }
 function startHomeTemplate(i){if(i>=0&&(!TPL[i]||!homeVisible(TPL[i])))return;askKeep(()=>{freshS();S.stk=[];S.fr='none';S.fx='none';S.bgm='none';S.bgmSet=true;S.occ='';if(i>=0){const t=TPL[i];S.bgmSet=false;applyTpl(i);S.occ=(t.occ||[])[0]||'';if(homeCat!=='all'&&(t.occ||[]).includes(homeCat))S.occ=homeCat}else{S.bg=CI;S.cc='#ffffff';S.tc=4;S.font=1;S.sh='none';S.tpl=-1;S.touched=true}fOcc=S.occ;fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)})}
-function mineTitle(d){return String(d.title||'').trim()||OCC_T[d.occ]||'제목 없는 초대장'}
+function mineTitle(d){return String(d.title||'').trim()||(Object.hasOwn(OCC_T,d.occ)?OCC_T[d.occ]:'제목 없는 초대장')}
 function mineThumb(d,remote=false){
  const live=liveById(d.liveBg),poster=live&&typeof live.poster==='string'&&/^video\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(live.poster)?live.poster:'';
  const mediaInfo=remote?d.media:d.mediaSaved,photo=mediaInfo?.t==='img'?safeRemoteMediaURL(mediaInfo.u):null;
  const custom=remote?!d.bgu||d.bgu.startsWith('data:')&&!URL_.slice(0,CI).includes(d.bgu):d.bg===CI;
  const url=poster||photo||(remote?(!custom?canonicalBgURL(d.bgu):''):(!custom?URL_[d.bg]:''));
  const color=typeof d.cc==='string'&&/^#[0-9a-f]{6}$/i.test(d.cc)?d.cc:'#ffffff';
- const tc=TCOL[d.tc]||'#1d1824';
+ const tc=Number.isInteger(d.tc)&&TCOL[d.tc]||'#1d1824';
  return `<span class="mine-thumb" aria-hidden="true" style="background-color:${color};color:${tc}">${url?`<img src="${esc(url)}" alt="" loading="lazy" decoding="async">`:''}<span class="mine-thumb-title">${esc(mineTitle(d))}</span>${live?'<span class="mine-thumb-live">▶</span>':''}</span>`
 }
 function mineDate(d){return typeof d.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)?d.date.replaceAll('-','.')+(d.time&&/^\d{2}:\d{2}$/.test(d.time)?' · '+d.time:''):'날짜 미정'}
 function mineCard(d,k,remote=false,hidden=false){
  const title=mineTitle(d),status=remote?(hidden?'숨김 처리됨':'공유 중'):(d.pid?'공유본 편집 초안':'보관한 초안'),saved=!remote&&Number.isFinite(d.savedAt)?new Date(d.savedAt):null;
- const savedText=saved&&!Number.isNaN(saved.valueOf())?'저장 '+saved.toLocaleDateString('ko-KR'):'';
+ const savedText=saved&&!Number.isNaN(saved.valueOf())?'저장 '+saved.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
  return `<button type="button" class="strow sm mine-card" ${remote?'data-mine':'data-draft'}="${k}">${mineThumb(d,remote)}<span class="mine-card-info"><span class="mine-status ${remote&&!hidden?'published':''}">${status}</span><strong>${esc(title)}</strong><small>${esc(mineDate(d))}</small>${d.place?`<small>${esc(d.place)}</small>`:''}${savedText?`<small class="mine-saved">${esc(savedText)}</small>`:''}<span class="mine-card-action">${remote?'초대장 관리':'이어서 꾸미기'}</span></span>${ic('chev',18)}</button>`
 }
 function renderStart(){
