@@ -78,7 +78,9 @@ try{
  if(await hp.locator('#top .logo [data-logo-home]').count()!==1)throw Error('Template library must preserve the shared home logo');
  const cats=await hp.locator('.library-cats [data-home-cat]').allTextContents();
  if(JSON.stringify(cats)!==JSON.stringify(['생일','파티','여행','모임','연말','기념일']))throw Error('Home and template category labels differ');
- for(const id of ['birthday','home','travel','drink','formal']){await hp.locator('[data-home-cat="'+id+'"]').click();if(await hp.locator('.home-preview').count()||!await hp.locator('.library-empty').count())throw Error('Empty category should not show unrelated templates '+id)}
+ const homeCatalog=JSON.parse(readFileSync('templates.json','utf8'));
+ const groups={birthday:['birthday'],home:['home'],travel:['travel'],drink:['drink','outdoor','cinema'],xmas:['xmas','newyear'],formal:['formal']};
+ for(const [id,group] of Object.entries(groups)){await hp.locator('[data-home-cat="'+id+'"]').click();const expected=homeCatalog.templates.filter(t=>t.occ.some(o=>group.includes(o))),actual=await hp.locator('.home-preview').evaluateAll(els=>els.map(e=>+e.dataset.homeTpl));if(actual.length!==Math.min(expected.length,24)||actual.some(i=>!homeCatalog.templates[i]?.occ.some(o=>group.includes(o)))||Boolean(await hp.locator('.library-empty').count())!==!expected.length)throw Error('Wrong category results '+id)}
  await hp.locator('[data-home-cat="xmas"]').click();if(!await hp.locator('.home-preview').count())throw Error('Year-end templates missing');
  await hp.screenshot({path:'release-artifacts/template-library.png',animations:'disabled'});
  await hp.locator('[data-home-cat="all"]').click();
@@ -102,17 +104,17 @@ try{
  // Real Christmas catalog: only today's photo and video backgrounds, no inset media.
  const christmas=await newPage(390,844,1),cp=christmas.page;
  const catalog=JSON.parse(readFileSync('templates.json','utf8'));
- const xmas=catalog.templates.filter(t=>t.occ.includes('xmas'));
- if(catalog.photos.length!==38||catalog.templates.length!==38||xmas.length!==38||xmas.some(t=>!/^xmas_full_\d{2}$/.test(t.bg)||t.color))throw Error('Old Christmas templates still selectable');
+ const xmasAll=catalog.templates.filter(t=>t.occ.includes('xmas')),xmas=xmasAll.filter(t=>/^xmas_full_\d{2}$/.test(t.bg));
+ if(xmas.length!==38||xmas.some(t=>t.color)||xmasAll.some(t=>!/^xmas_full_\d{2}$|^cc0_(?:christmas|newyear)_\d{2}$/.test(t.bg)||t.color))throw Error('Christmas catalog contains invalid background');
  if(catalog.photos.filter(p=>p.legacy).length!==38||new Set(xmas.map(t=>t.bg)).size!==38)throw Error('Christmas photo replacement mapping invalid');
- const clips=catalog.videos.filter(t=>t.occ.includes('xmas'));
- if(clips.length!==7||clips.some(t=>!/^video\/xmas_full_live_\d{2}\.mp4$/.test(t.file)))throw Error('Old Christmas live backgrounds still selectable');
+ const clipsAll=catalog.videos.filter(t=>t.occ.includes('xmas')),clips=clipsAll.filter(t=>/^video\/xmas_full_live_\d{2}\.mp4$/.test(t.file));
+ if(clips.length!==7||clipsAll.some(t=>!/^video\/(?:xmas_full_live|cc0_(?:christmas|newyear)_live)_\d{2}\.mp4$/.test(t.file)))throw Error('Christmas live background catalog invalid');
  await cp.locator('[data-occ-new="xmas"]').click();
  await cp.locator('#tools [data-t="bg"]').click();
- if(!(await cp.locator('#tcount').textContent()).includes('38개'))throw Error('Christmas editor photo count mismatch');
- if(await cp.locator('[data-video-bg]').count()!==7)throw Error('Christmas editor video count mismatch');
- const assets=await cp.evaluate(async paths=>Promise.all(paths.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth===800&&im.naturalHeight===1000);im.onerror=()=>resolve(false);im.src=src}))),xmas.map(t=>'ph/'+t.bg+'.jpg'));
- if(assets.some(x=>!x))throw Error('Christmas full bleed photo file missing or incorrect dimensions');
+ if(!(await cp.locator('#tcount').textContent()).includes(xmasAll.length+'개'))throw Error('Christmas editor photo count mismatch');
+ if(await cp.locator('[data-video-bg]').count()!==clipsAll.length)throw Error('Christmas editor video count mismatch');
+ const assets=await cp.evaluate(async paths=>Promise.all(paths.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(src.includes('xmas_full_')?im.naturalWidth===800&&im.naturalHeight===1000:im.naturalWidth===1080&&im.naturalHeight===1920);im.onerror=()=>resolve(false);im.src=src}))),xmasAll.map(t=>'ph/'+t.bg+'.jpg'));
+ if(assets.some(x=>!x))throw Error('Christmas photo missing or incorrect dimensions: '+xmasAll.filter((_,i)=>!assets[i]).map(t=>t.bg).join(', '));
  const xmasBg=await cp.locator('#pst .bg').evaluate(el=>({size:getComputedStyle(el).backgroundSize,w:el.offsetWidth,h:el.offsetHeight,url:el.style.backgroundImage}));
  if(xmasBg.size!=='cover'||Math.abs(xmasBg.w/xmasBg.h-.8)>.01||!xmasBg.url.includes('xmas_full_'))throw Error('Christmas cover layout invalid '+JSON.stringify(xmasBg));
  await cp.screenshot({path:'release-artifacts/christmas-full-photo.png',animations:'disabled'});
@@ -124,7 +126,7 @@ try{
  await cp.screenshot({path:'release-artifacts/christmas-full-live.png',animations:'disabled'});
  if(christmas.errors.length)throw Error(christmas.errors.join('\n'));
  await christmas.ctx.close();
- console.log('Christmas 38 photos and 7 live catalog, all photos dimensions, actual MP4/WebM full bleed verified');
+ console.log('Christmas expanded catalog, original 38 photos and 7 live backgrounds, image dimensions and actual video full bleed verified');
  const vid=await newPage(390,844,1), vp=vid.page;
  const sampleVideo=Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAIvEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEjTbuMU6uEHFO7a1OsggIZ7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDNXQYxMYXZmNjEuNy4xMDNEiYhAgsAAAAAAABZUrmvIrgEAAAAAAAA/14EBc8WI9SSqDa2c+wScgQAitZyDdW5kiIEAhoVWX1ZQOIOBASPjg4QL68IA4JCwgSC6gSiagQJVsIRVuYEBElTDZ/tzc59jwIBnyJlFo4dFTkNPREVSRIeMTGF2ZjYxLjcuMTAzc3PWY8CLY8WI9SSqDa2c+wRnyKFFo4dFTkNPREVSRIeUTGF2YzYxLjE5LjEwMSBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAwLjYwMDAwMDAwMAAfQ7Z18eeBAKO+gQAAgDADAJ0BKiAAKAAARwiFhYiFhIgCAgJ1qgP4A/oCB8bwKnBA/v7A6//xID6sdf/Ehf/pb3WTof/0pACjlYEAyACxAQAFEKwAGAAYWC/0AAiIAKOVgQGQALEBAAUQrAAYABhYL/QACIgAHFO7a5G7j7OBALeK94EB8YIBo/CBAw==','base64');
  await vp.route(base+'templates.json',route=>{const j=JSON.parse(readFileSync('templates.json','utf8'));j.videos=[{id:'qa-video',n:'QA video',file:'video/qa.webm'}];return route.fulfill({json:j})});
@@ -176,6 +178,41 @@ try{
  await page.screenshot({path:'release-artifacts/05-rsvp.png',animations:'disabled'});
  if(errors.length)throw Error(errors.join('\n'));
  await ctx.close();
+
+ // Optional invitation details: offline preview and mocked online publishing.
+ const opt=await newPage(390,844,1),op=opt.page;
+ await op.locator('[data-occ-new="xmas"]').click();
+ await op.locator('#p0 [data-go="1"]').click();await op.locator('#p1.on').waitFor();
+ if(await op.locator('#pst2 h2,#pst2 .meta,#info > div').count())throw Error('Empty info should not render');
+ await op.locator('#pvdock [data-go="0"]').click();
+ await op.locator('#infobar').click();await op.locator('#i_addr').fill('서울 마포구 동교로 123');await op.locator('#infook').click();
+ await op.locator('#p0 [data-go="1"]').click();await op.locator('#p1.on').waitFor();
+ if(!(await op.locator('#info').innerText()).includes('서울 마포구 동교로 123')||await op.locator('#info a').count()!==1||await op.locator('#pst2 .meta').count())throw Error('Address-only invitation failed');
+ if(opt.errors.length)throw Error(opt.errors.join('\n'));await opt.ctx.close();
+ const pub=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ let payload=null;const testApi='https://ggomo-test.invalid';
+ await pub.addInitScript(()=>{localStorage.setItem('nw_onb','1');localStorage.setItem('nw_terms_v1','yes')});
+ await pub.route('**/*',async route=>{
+  const u=route.request().url();
+  if(u===base+'config.js')return route.fulfill({contentType:'text/javascript',body:'window.NOLLEWA_CFG={url:"'+testApi+'",key:"test-key"};'});
+  if(u===testApi+'/auth/v1/settings')return route.fulfill({json:{external:{kakao:false}}});
+  if(u.startsWith(testApi+'/rest/v1/')){
+   const fn=u.split('/').pop();
+   if(fn==='create_party'){payload=route.request().postDataJSON().p_data;return route.fulfill({json:{id:'optional-test',token:'mock-token'}})}
+   if(fn==='get_party')return route.fulfill({json:{id:'optional-test',data:payload||{},rsvps:[],comments:[]}});
+   return route.fulfill({json:null});
+  }
+  if(u.startsWith(testApi+'/storage/'))return route.fulfill({status:403});
+  if(u.startsWith(base))return route.continue();
+  return route.abort();
+ });
+ const pp=await pub.newPage();const pe=[];pp.on('pageerror',e=>pe.push(String(e)));
+ await pp.goto(base);await pp.waitForFunction(()=>document.documentElement.classList.contains('nokakao'));await pp.locator('[data-occ-new="xmas"]').click();await pp.locator('#p0 [data-go="1"]').click();await pp.locator('#pvgo').click();await pp.locator('#p3.on').waitFor({timeout:20000});
+ if(!payload||['title','date','time','place','addr','host','msg'].some(k=>payload[k]))throw Error('Empty information publish failed');
+ await pp.goto(base+'?i=optional-test');await pp.locator('#p1.on').waitFor();
+ if(await pp.locator('#pst2 h2,#pst2 .meta,#info > div').count()||await pp.locator('#report-party').count()!==1)throw Error('Empty guest invitation or reporting broken');
+ if(pe.length)throw Error(pe.join('\n'));await pub.close();
+ console.log('Optional info: blank preview, address-only map, empty publish and guest rendering passed (mock API).');
 
  // Simulate the real guest RPC without writing any public database records.
  const gctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
