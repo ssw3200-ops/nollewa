@@ -846,7 +846,7 @@ function poster(el,edit){
  el.className='poster sh-'+S.sh+' f-'+S.fr;
  el.style.cssText=`--tf:${FONTS[S.font].f};--tc:${TCOL[S.tc]};--acc:${acc()};--tsz:${S.font===2||S.font===7?'14cqw':S.font===4||S.font===5?'9.5cqw':'11cqw'}`;
  const live=liveById(S.liveBg),full=media&&S.mm==='full';unmountCv(el);
- el.innerHTML=`<div class="bg" style="background-image:url('${URL_[S.bg]}')">${live?fixedVideoHtml(live):full?mediaHtml(4/5):''}</div>${S.ovl===false?'':'<div class="readability" aria-hidden="true"></div>'}${media&&!full&&!live?`<div class="pp">${mediaHtml(1)}</div>`:''}<div class="fx" aria-hidden="true">${fxHtml()}</div>${(S.dd||'tag')==='none'||!dday()?'':`<div class="dd dd-${S.dd||'tag'}">${dday()}</div>`}<div class="txt">${V('host')?`<span class="pill"${edit?' data-info="host" role="button" tabindex="0" aria-label="주최자 수정"':''}>💌 ${esc(V('host'))}님의 초대</span>`:''}${V('title')?`<h2${edit?' data-info="title" role="button" tabindex="0" aria-label="모임 이름 수정"':''}>${esc(V('title'))}${edit?'<button type="button" class="title-edit" aria-label="모임 정보 수정">✎</button>':''}</h2>`:edit?`<h2 class="title-empty" data-info="title" role="button" tabindex="0" aria-label="모임 이름 입력">모임 이름을 눌러 적어보세요 ✎</h2>`:''}${fmt()?`<div class="meta"${edit?' data-info="date" role="button" tabindex="0" aria-label="날짜와 장소 수정"':''}>${fmt()}${edit?' ✎':''}</div>`:edit?`<div class="meta meta-empty" data-info="date" role="button" tabindex="0" aria-label="날짜와 장소 입력">날짜 · 장소 넣기 (선택) ✎</div>`:''}</div><div class="layer">${S.stk.map(stkHtml).join('')}</div><div class="frame${S.fr==='none'?'':' fr-'+S.fr}"></div>`;
+ el.innerHTML=`<div class="bg" style="background-image:url('${URL_[S.bg]}')">${live?fixedVideoHtml(live):full?mediaHtml(4/5):''}</div>${S.ovl===false?'':'<div class="readability" aria-hidden="true"></div>'}${media&&!full&&!live?`<div class="pp">${mediaHtml(1)}</div>`:''}<div class="fx" aria-hidden="true">${fxHtml()}</div>${(S.dd||'tag')==='none'||!dday()?'':`<div class="dd dd-${S.dd||'tag'}">${dday()}</div>`}<div class="txt">${V('host')?`<span class="pill"${edit?' data-info="host" role="button" tabindex="0" aria-label="주최자 수정"':''}>💌 ${esc(V('host'))}님의 초대</span>`:''}${V('title')?`<h2${edit?' data-info="title" role="button" tabindex="0" aria-label="모임 이름 수정"':''}>${esc(V('title'))}${edit?'<button type="button" class="title-edit" aria-label="모임 정보 수정">✎</button>':''}</h2>`:''}${fmt()?`<div class="meta"${edit?' data-info="date" role="button" tabindex="0" aria-label="날짜와 장소 수정"':''}>${fmt()}${edit?' ✎':''}</div>`:''}</div><div class="layer">${S.stk.map(stkHtml).join('')}</div><div class="frame${S.fr==='none'?'':' fr-'+S.fr}"></div>`;
  if(edit)el.querySelectorAll('[data-info]').forEach(t=>{const go=e=>{e.stopPropagation();openInfo(t.dataset.info)};t.addEventListener('click',go);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})});
  mountCv(el);
  if(!edit)el.querySelectorAll('.stk').forEach(s=>{s.style.pointerEvents='none';s.classList.remove('picked');s.querySelectorAll('.hd').forEach(h=>h.remove())});
@@ -2446,6 +2446,39 @@ body[data-screen="0"].toolopen #p0.on>#opts{touch-action:auto;overscroll-behavio
  body[data-screen="0"]:not(.toolopen) #p0.on>.stage{flex:1 1 auto;height:auto;min-height:0}
  body[data-screen="0"].toolopen #p0.on>.stage{flex:0 0 calc(27dvh + 8px);height:calc(27dvh + 8px)}
  body[data-screen="0"].toolopen #p0.on>#opts{flex:1 1 0;height:auto;min-height:0}
+}
+</style>
+
+<style id="editor-compact-20261213">
+/* 편집 버튼 축소: 레일은 가볍게, 도구 버튼은 적당히 (터치 48px 이상 유지) */
+#p0.on>.stage{padding-right:60px}
+body:not(.toolopen) #p0.on>.stage>.poster{width:min(calc(100cqw - 60px),calc(100cqh * .8),460px)}
+body.toolopen #p0.on>.stage>.poster{width:min(calc(100% - 60px),calc(38dvh * .8),440px)}
+.rail{gap:7px}
+.rail button{width:50px;min-height:52px;border-radius:15px;gap:2px;padding:5px 2px;box-shadow:0 8px 18px -14px rgba(40,32,20,.5)}
+.rail button i{font-size:18px}
+.rail button span{font-size:10.5px}
+.rail .rail-share{min-height:56px}
+.rail .rail-share i{font-size:20px}
+.rail .rail-share span{font-size:12px}
+body.toolopen .rail{gap:6px}
+body.toolopen .rail button{width:48px;min-height:50px;border-radius:14px}
+body.toolopen .rail .rail-share{min-height:54px}
+#p0.on>.tools{padding:6px;gap:4px;border-radius:18px}
+#p0.on>.tools button{min-height:56px;font-size:13px;gap:4px;padding:6px 2px;border-radius:13px}
+#p0.on>.tools button svg{width:24px;height:24px}
+body.toolopen #p0.on>.tools button{min-height:52px;font-size:12.5px;padding:5px 2px}
+@media(max-width:360px){
+ #p0.on>.stage{padding-right:56px}
+ body:not(.toolopen) #p0.on>.stage>.poster{width:min(calc(100cqw - 56px),calc(100cqh * .8))}
+ body.toolopen #p0.on>.stage>.poster{width:min(calc(100% - 56px),calc(38dvh * .8))}
+ .rail button{width:48px;min-height:50px}
+ .rail .rail-share{min-height:54px}
+}
+@media(max-height:600px){
+ .rail button{min-height:48px}
+ .rail .rail-share{min-height:52px}
+ body.toolopen #p0.on>.stage>.poster{width:min(calc(100% - 60px),calc(30dvh * .8))}
 }
 </style>
 </body>
