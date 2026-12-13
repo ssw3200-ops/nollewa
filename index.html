@@ -1312,16 +1312,17 @@ function show(i){cur=i;try{if(!navPop&&!GUEST){const st=history.state;if(!st||st
  const h=document.querySelector(`#p${i} h2, #top .ttl`);if(h&&i!==0&&i!=='s'){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(_){}}}
 const BRAND_WORDMARK='꼬모<small>초대장은 힙하게,<br>모임은 완벽하게</small>';
 function brandLogo(interactive=false){return '<h1 class="logo">'+(interactive?'<button type="button" class="logo-home-button" data-logo-home aria-label="꼬모 홈으로 이동">'+BRAND_WORDMARK+'</button>':BRAND_WORDMARK)+'</h1>'}
-function renderTop(){const i=cur,el=$('#top'),logo=brandLogo();
+function renderTop(){const i=cur,el=$('#top');
  const back=(to,lab)=>`<button type="button" class="back" data-nav="${to}">${ic('back',20)}<span>${lab}</span></button>`;
- if(GUEST){el.innerHTML=logo;return}
- const editorLogo=brandLogo(true);
- const acct=!ONLINE?'':AUTH.user?`<button type="button" class="tlink" data-acct="1">${esc(uname())}님</button>`:`<button type="button" class="tlink klog" data-login="1">카카오 로그인</button>`;
- el.innerHTML=i==='s'?editorLogo+`<span class="tacts"><button type="button" class="home-icon" data-home-alert aria-label="알림">${homeIcon('bell')}</button><button type="button" class="home-icon" data-home-page="my" aria-label="마이페이지">${homeIcon('user')}</button></span>` :i===0?editorLogo+`<span class="tacts"><button type="button" class="tlink tsave${isSaved()&&S.did?' done':''}" data-save="1" aria-label="보관함에 저장${saveTimeStr()?' · 자동저장 '+saveTimeStr():''}">${isSaved()&&S.did?'저장됨':'저장'}${saveTimeStr()?' · '+saveTimeStr():''}</button><button type="button" class="topcta" data-go="1" aria-label="미리보기 · 공유하기">미리보기 · 공유하기</button></span>`
-  :i===1?back(0,'다시 꾸미기')+`<span class="ttl">${S.pid?'내 초대장':'받는 사람 화면 미리보기'}</span>`
-  :i===3?back(1,'초대장')+`<span class="ttl">공유하기</span>`
-  :i===2?(S.pid?back(3,'공유하기'):back(1,'초대장'))+`<span class="ttl">스토리 이미지</span>`:logo}
-$('#top').addEventListener('click',e=>{if(e.target.closest('[data-logo-home]'))return goHome();if(e.target.closest('[data-home-alert]'))return homeAlerts();if(e.target.closest('[data-home-page]'))return homePage('my');if(e.target.closest('[data-block-settings]'))return confirmClearBlocks();if(e.target.closest('[data-save]'))return saveDraft();if(e.target.closest('[data-login]'))return openLogin('');if(e.target.closest('[data-acct]'))return openAcct();const b=e.target.closest('[data-nav]');if(!b)return;const v=b.dataset.nav;show(v==='s'?'s':+v)});
+ const header=`<div class="top-main">${brandLogo(!GUEST)}<span class="tacts top-icons"><button type="button" class="home-icon" data-home-alert aria-label="알림">${homeIcon('bell')}</button><button type="button" class="home-icon" data-home-page="my" aria-label="마이페이지">${homeIcon('user')}</button></span></div>`;
+ const sub=GUEST||i==='s'?'':i===0?`<div class="top-sub top-editor"><button type="button" class="tlink tsave${isSaved()&&S.did?' done':''}" data-save="1" aria-label="보관함에 저장${saveTimeStr()?' · 자동저장 '+saveTimeStr():''}">${isSaved()&&S.did?'저장됨':'저장'}${saveTimeStr()?' · '+saveTimeStr():''}</button><button type="button" class="topcta" data-go="1" aria-label="미리보기 · 공유하기">미리보기 · 공유하기</button></div>`
+  :i===1?`<div class="top-sub">${back(0,'다시 꾸미기')}<span class="ttl">${S.pid?'내 초대장':'받는 사람 화면 미리보기'}</span></div>`
+  :i===3?`<div class="top-sub">${back(1,'초대장')}<span class="ttl">공유하기</span></div>`
+  :i===2?`<div class="top-sub">${S.pid?back(3,'공유하기'):back(1,'초대장')}<span class="ttl">스토리 이미지</span></div>`:'';
+ el.innerHTML=header+sub;
+ el.classList.toggle('has-sub',!!sub)}
+
+$('#top').addEventListener('click',e=>{if(e.target.closest('[data-logo-home]'))return goHome();if(e.target.closest('[data-home-alert]'))return GUEST?toastMsg('초대장 소식은 이 화면에서 확인할 수 있어요'):homeAlerts();if(e.target.closest('[data-home-page]'))return GUEST?openLogin(''):(homePage('my'),cur!=='s'&&show('s'));if(e.target.closest('[data-block-settings]'))return confirmClearBlocks();if(e.target.closest('[data-save]'))return saveDraft();if(e.target.closest('[data-login]'))return openLogin('');if(e.target.closest('[data-acct]'))return openAcct();const b=e.target.closest('[data-nav]');if(!b)return;const v=b.dataset.nav;show(v==='s'?'s':+v)});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go==='s'?'s':+b.dataset.go)});
 $('#mystk').addEventListener('click',e=>{const b=e.target.closest('[data-stk]');if(b)pickStk(b.dataset.stk)});
@@ -1563,7 +1564,7 @@ const HOME_GROUPS={birthday:['birthday'],home:['home'],travel:['travel'],drink:[
 function homeMatches(t){return homeCat==='all'||(t.occ||[]).some(id=>(HOME_GROUPS[homeCat]||[]).includes(id))}
 function homePage(tab){if(!HOME_NAV.some(x=>x[0]===tab))return;homeTab=tab;homeLimit=24;if(tab==='home'){homeCat='all';homeOnlyFav=false}if(tab==='templates')homeOnlyFav=false;renderStart();window.scrollTo(0,0);if(tab==='mine'&&ONLINE)loadMine().then(()=>{if(cur==='s'&&homeTab==='mine')renderStart()})}
 function goHome(){if(GUEST)return;if(cur==='s')return homePage('home');homeTab='home';homeCat='all';homeOnlyFav=false;homeLimit=24;tool=null;renderTools();show('s')}
-function homeAlerts(){$('#shb').innerHTML='<h4>알림</h4><p class="mini">초대장별 참석 응답과 댓글은 내 초대장에서 확인할 수 있어요. 푸시 알림은 아직 지원하지 않아요.</p><button type="button" class="cta" id="homeAlertMine">내 초대장 보기</button>';$('#sheet').hidden=false;$('#homeAlertMine').onclick=()=>{closeSheet();homePage('mine')}}
+function homeAlerts(){$('#shb').innerHTML='<h4>알림</h4><p class="mini">초대장별 참석 응답과 댓글은 내 초대장에서 확인할 수 있어요. 푸시 알림은 아직 지원하지 않아요.</p><button type="button" class="cta" id="homeAlertMine">내 초대장 보기</button>';$('#sheet').hidden=false;$('#homeAlertMine').onclick=()=>{closeSheet();homePage('mine');if(cur!=='s')show('s')}}
 function homeProfile(){const signed=!!AUTH.user,desc=signed?'카카오 계정으로 연결되어 있어요.':ONLINE?'로그인하면 다른 기기에서도 초대장을 관리할 수 있어요.':'현재 이 기기에서 초대장을 관리하고 있어요.';return `<section class="home-profile" aria-labelledby="ps-h"><h2 class="home-heading" id="ps-h">마이페이지</h2><div class="profile-account"><div class="profile-identity"><span class="profile-avatar" aria-hidden="true">${homeIcon('user')}</span><div><h3>${signed?esc(uname())+'님':'반가워요!'}</h3><p>${desc}</p></div></div>${ONLINE?`<button class="cta profile-login" type="button" data-home-account ${signed?'':'data-login'}>${signed?'계정 관리':'카카오 로그인'}</button>`:''}</div><section class="profile-section"><h3>내 활동</h3><div class="profile-menu"><button type="button" data-home-page="mine"><span class="profile-menu-icon">${homeIcon('cards')}</span><span class="profile-menu-copy"><strong>내 초대장</strong><small>작성한 초대장과 참석 응답 확인</small></span>${ic('chev',18)}</button><button type="button" data-home-block><span class="profile-menu-icon">${homeIcon('user')}</span><span class="profile-menu-copy"><strong>차단 관리</strong><small>차단 목록 관리</small></span>${ic('chev',18)}</button></div></section><section class="profile-section"><h3>서비스 안내</h3><div class="profile-menu"><a href="terms.html"><span class="profile-menu-copy"><strong>이용약관 및 운영정책</strong></span>${ic('chev',18)}</a><a href="privacy.html"><span class="profile-menu-copy"><strong>개인정보처리방침</strong></span>${ic('chev',18)}</a><a class="profile-delete" href="delete-account.html"><span class="profile-menu-copy"><strong>계정 삭제 요청</strong></span>${ic('chev',18)}</a></div></section></section>`}
 function homeCatCount(id){return TPL.filter(t=>homeVisible(t)&&(t.occ||[]).some(o=>(HOME_GROUPS[id]||[]).includes(o))).length}
 function homeCreate(){const cats=HOME_CREATE.filter(([id])=>!TPL.length||homeCatCount(id)>0);
@@ -2150,6 +2151,39 @@ body[data-screen=s] .top .tacts{gap:8px}
  .home-pop-card{width:132px}
 }
 @media(prefers-reduced-motion:reduce){.home-pop-card{transition:none}}
+</style>
+
+<style id="unified-header-20261213">
+/* ===== 모든 화면 공통 최상단: 꼬모 + 슬로건 두 줄 + 알림/프로필 ===== */
+.top{display:block;min-height:0;padding:0 2px;background:light-dark(rgba(247,242,233,.94),rgba(23,21,18,.94));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-main{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px}
+.top .logo{display:flex;align-items:center;flex:0 1 auto;min-width:0;margin:0;padding:0;overflow:visible;color:var(--ink);font:400 27px/1 "Black Han Sans",var(--sys);letter-spacing:.02em;white-space:nowrap}
+.top .logo-home-button{display:flex;align-items:center;min-height:48px;padding:0 2px;gap:0}
+.top .logo small{display:inline-block!important;margin-left:12px;color:var(--sub);font:600 12.5px/1.35 var(--sys);letter-spacing:-.02em;white-space:nowrap}
+.top .top-icons{display:flex;align-items:center;gap:2px;flex:none;margin-left:auto}
+.top .home-icon{display:grid;place-items:center;width:44px;height:48px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);cursor:pointer}
+.top .home-icon svg{width:24px;height:24px}
+.top .home-icon:active{transform:scale(.94)}
+.top-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;border-top:1px solid var(--line)}
+.top-sub .ttl{margin-left:auto;text-align:right}
+.top-editor .tsave{min-height:44px;padding:0 4px}
+.top-editor .topcta{margin-left:auto}
+/* 헤더가 두 줄인 편집 화면 높이 보정 */
+body[data-screen="0"] #p0.on,body[data-screen="0"].toolopen #p0.on{height:calc(100dvh - 107px)}
+body[data-screen="0"] .opth{top:107px}
+@media(max-width:390px){
+ .top .logo{font-size:24px}
+ .top .logo small{margin-left:9px;font-size:11.5px}
+ .top .home-icon{width:40px}
+ .top .home-icon svg{width:22px;height:22px}
+}
+@media(max-width:360px){
+ .top .logo{font-size:22px}
+ .top .logo small{margin-left:7px;font-size:10.5px}
+ .top .home-icon{width:36px}
+ .top-sub .back{font-size:14px}
+ .top-sub .ttl{font-size:14.5px}
+}
 </style>
 </body>
 </html>
