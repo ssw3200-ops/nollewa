@@ -13,11 +13,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
-<meta name="theme-color" content="#ff3d6e">
+<meta name="theme-color" content="#173f35">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Nanum+Pen+Script&family=Gaegu:wght@700&family=Pacifico&family=Bungee&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Nanum+Pen+Script&family=Gaegu:wght@700&family=Pacifico&family=Bungee&family=Noto+Serif+KR:wght@600;800&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 친구한테 보내는 장난스럽고 설레는 초대장 앱, 꾸미는 재미가 핵심
    IDEA: 해외 파티 포스터처럼 장면·사진·스티커를 마구 붙이는 폰 속 포스터 스튜디오
@@ -578,12 +578,13 @@ async function loadData(){let j=null;try{const r=await fetch('templates.json',{c
  FEAT=j.featured||[];PHOTOS=j.photos||[];VIDEOS=(Array.isArray(j.videos)?j.videos:[]).filter(v=>v&&typeof v.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(v.id)&&typeof v.n==='string'&&typeof v.file==='string'&&/^video\/[a-zA-Z0-9_-]+\.(mp4|webm)$/i.test(v.file));TPL=j.templates;OCCS=j.occasions||[];STYS=(j.styles||[]).filter(s=>s.id!=='new');BG=[...PHOTOS,...COLORS,{n:'기본 컬러',custom:1}];CI=BG.length-1;URL_=BG.map(b=>b.custom?'':b.f?`ph/${b.f}.jpg`:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(b.sv()));ccSet()}
 function canonicalBgURL(u){if(typeof u!=='string')return null;if(URL_.includes(u))return u;const i=PHOTOS.findIndex(p=>typeof p.legacy==='string'&&u===`ph/${p.legacy}.jpg`);return i>=0?URL_[i]:null}
 let CI=-1;function ccSet(){const c=/^#[0-9a-f]{6}$/i.test(S.cc||'')?S.cc:'#ff6b9a';S.cc=c;if(CI>=0)URL_[CI]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="${c}"/></svg>`)}
-function applyTpl(i){const t=TPL[i];if(!S.bgmSet||!bgmOk(S.bgm))S.bgm=OCC_BGM[(t.occ||[])[0]]||'lofi';Object.assign(S,{bg:tplBg(t),fx:t.fx,font:S.font??t.font,tc:S.tc??t.tc,sh:S.sh??t.sh,fr:S.fr||'none',stk:S.stk||[],tpl:i,liveBg:null})}
+function applyTpl(i){const t=TPL[i];if(!S.bgmSet||!bgmOk(S.bgm))S.bgm=OCC_BGM[(t.occ||[])[0]]||'cc0_common_03';Object.assign(S,{bg:tplBg(t),fx:t.fx,font:S.font??t.font,tc:S.tc??t.tc,sh:S.sh??t.sh,fr:S.fr||'none',stk:S.stk||[],tpl:i,liveBg:null})}
 
 /* ---------- 꾸미기 데이터 ---------- */
 const FX=[{k:'none',n:'없음',i:'✕'},{k:'snow',n:'눈',i:'❄️'},{k:'confetti',n:'꽃가루',i:'🎊'},{k:'spark',n:'반짝이',i:'✨'},{k:'heart',n:'하트',i:'💗'},{k:'bubble',n:'거품',i:'🫧'},{k:'star',n:'별똥별',i:'🌠'},{k:'money',n:'돈비',i:'💸'},{k:'gold',n:'골드 가루',i:'✨',p:1},{k:'bokeh',n:'보케 조명',i:'🔆',p:1},{k:'firework',n:'불꽃놀이',i:'🎆',p:1},{k:'snow2',n:'함박눈',i:'🌨️',p:1},{k:'petal',n:'꽃잎',i:'🌸',p:1},{k:'balloon',n:'풍선',i:'🎈',p:1},{k:'rball',n:'빨간 풍선',i:'🎈',p:1},{k:'bunch',n:'풍선 다발',i:'🎈',p:1},{k:'ribbon',n:'리본 꽃가루',i:'🎉',p:1},{k:'leak',n:'필름 감성',i:'🎞️',p:1},{k:'cv:fireworks',n:'불꽃 축제',i:'🎇',p:1,g:'kit'},{k:'cv:lights',n:'무대 조명',i:'🔦',p:1,g:'kit'},{k:'cv:confetti',n:'호일 꽃가루',i:'🎊',p:1,g:'kit'},{k:'ov:encore',n:'단톡방 앙코르',img:'fx/encore.png',p:1,g:'kit'},{k:'ov:soda',n:'탄산 파티',img:'fx/soda.png',p:1,g:'kit'},{k:'ov:vip',n:'오늘은 내가 셀럽',img:'fx/vip.png',p:1,g:'kit'},{k:'ov:aurora',n:'새벽 오로라',img:'fx/aurora.png',p:1,g:'kit'},{k:'ov:pop',n:'팝콘각 모임',img:'fx/pop.png',p:1,g:'kit'},{k:'ov:late',n:'5분만 기다려',img:'fx/late.png',p:1,g:'kit'},{k:'ov:receipt',n:'일단 내가 쏠게',img:'fx/receipt.png',p:1,g:'kit'},{k:'ov:karaoke',n:'마지막 곡만 세 번째',img:'fx/karaoke.png',p:1,g:'kit'}];
-const FONTS=[{n:'굵게',f:"'Black Han Sans'"},{n:'동글',f:"'Jua'"},{n:'손글씨',f:"'Nanum Pen Script'"},{n:'귀염',f:"'Gaegu'"},{n:'Script',f:"'Pacifico','Jua'"},{n:'BUNGEE',f:"'Bungee','Black Han Sans'"}];
-const TCOL=['#ffffff','#ffe14d','#ff7eb6','#2bd2ff','#1d1824'];
+const FONTS=[{n:'굵게',f:"'Black Han Sans'"},{n:'동글',f:"'Jua'"},{n:'손글씨',f:"'Nanum Pen Script'"},{n:'귀염',f:"'Gaegu'"},{n:'Script',f:"'Pacifico','Jua'"},{n:'BUNGEE',f:"'Bungee','Black Han Sans'"},{n:'명조',f:"'Noto Serif KR',serif"},{n:'감성 손글씨',f:"'Nanum Brush Script','Nanum Pen Script'"}];
+const FONT_PANEL=[6,2,7,0,1,4];/* 귀염(3)·BUNGEE(5)는 패널에서만 숨김, 인덱스 유지 */
+const TCOL=['#ffffff','#ffe14d','#ff7eb6','#2bd2ff','#1d1824','#fff8ec','#7a1f2b','#1f2a44','#5a6236','#173f35'];/* 크림·버건디·네이비·올리브·딥그린 끝에 추가 */
 const SH=[{k:'shadow',n:'그림자'},{k:'outline',n:'외곽선'},{k:'glow',n:'네온'},{k:'none',n:'없음'}];
 const FR=[{k:'none',n:'없음'},{k:'pola',n:'폴라로이드'},{k:'film',n:'필름'},{k:'ticket',n:'티켓'},{k:'gold',n:'골드'},{k:'neon',n:'네온'}];
 const PACK={'파티':['🎉','🥳','🎈','🍾','🥂','🎂','🍕','🍻','🪩','🎁','🎤','🕺'],'연말':['🎄','🎅','⛄','❄️','🔔','🧦','🦌','⭐','🕯️','🍷','🎆','🧣'],'해외 파티':['🗽','🗼','🎰','🌴','🍸','🍔','🌭','🥤','🎸','🛹','🚕','🎡'],'귀요미':['🐶','🐱','🐰','🐻','🐹','🐥','🦊','🐼','🐸','🦄','👻','🍓'],'하트·반짝':['💖','💘','💝','✨','🌟','💫','🔥','🌈','💋','👑','💎','🫶']};
@@ -768,8 +769,8 @@ const SMP={title:'2026 연말 홈파티',date:'2026-12-19',time:'19:00',place:'�
 const OCC_T={birthday:'생일 파티',home:'집들이',drink:'번개 모임',xmas:'연말 파티',newyear:'새해 파티',formal:'기념일 모임',cinema:'영화의 밤',outdoor:'야외 모임',travel:'우리 여행'};
 const V=k=>String(S[k]||'').trim()?S[k]:'';
 const plc=()=>S.tbd?'장소 미정':(V('place')||V('addr'));
-const DEF={dc:true,bgm:'jingle',bal:[0,2],bring:['🍾 와인','🍺 맥주','🥤 음료수','🍿 과자','🥢 일회용 컵·접시','🔊 블루투스 스피커'],title:'',date:'',time:'',place:'',host:'',msg:'',bg:2,fx:'snow',font:0,tc:0,sh:'shadow',fr:'none',mm:'full',fit:'auto',z:1,px:0,py:0,
- stk:[{k:'t',v:"YOU'RE INVITED",x:.36,y:.1,s:.14,r:-8,bx:'fill',c:0,f:5},{k:'e',v:'🥂',x:.84,y:.36,s:.15,r:12},{k:'t',v:'안 오면 손절',x:.72,y:.52,s:.13,r:8,bx:'bubble',c:1,f:0},{k:'e',v:'✨',x:.6,y:.2,s:.1,r:0}]};
+const DEF={dc:true,ovl:true,bgm:'cc0_common_03',bal:[0,2],bring:['🍾 와인','🍺 맥주','🥤 음료수','🍿 과자','🥢 일회용 컵·접시','🔊 블루투스 스피커'],title:'',date:'',time:'',place:'',host:'',msg:'',bg:2,fx:'snow',font:0,tc:0,sh:'shadow',fr:'none',mm:'full',fit:'auto',z:1,px:0,py:0,
+ stk:[{k:'t',v:"YOU'RE INVITED",x:.36,y:.1,s:.14,r:0,bx:'text',c:3,f:6}]};
 let S=JSON.parse(JSON.stringify(DEF));
 let media=null,sel=null,tool=null,me=null,drag=null;const tp={bx:'fill',c:0,f:0};
 const guests=[{n:'지수',r:'yes'},{n:'현우',r:'yes'},{n:'소연',r:'yes'},{n:'태민',r:'yes'},{n:'하나',r:'yes'},{n:'준호',r:'maybe'}];
@@ -842,9 +843,9 @@ function stkHtml(t,i){const sel_=i===sel?' picked':'',pos=`left:${t.x*100}%;top:
 const acc=()=>BG[S.bg].a;
 function poster(el,edit){
  el.className='poster sh-'+S.sh+' f-'+S.fr;
- el.style.cssText=`--tf:${FONTS[S.font].f};--tc:${TCOL[S.tc]};--acc:${acc()};--tsz:${S.font===2?'14cqw':S.font>=4?'9.5cqw':'11cqw'}`;
+ el.style.cssText=`--tf:${FONTS[S.font].f};--tc:${TCOL[S.tc]};--acc:${acc()};--tsz:${S.font===2||S.font===7?'14cqw':S.font===4||S.font===5?'9.5cqw':'11cqw'}`;
  const live=liveById(S.liveBg),full=media&&S.mm==='full';unmountCv(el);
- el.innerHTML=`<div class="bg" style="background-image:url('${URL_[S.bg]}')">${live?fixedVideoHtml(live):full?mediaHtml(4/5):''}</div>${media&&!full&&!live?`<div class="pp">${mediaHtml(1)}</div>`:''}<div class="fx" aria-hidden="true">${fxHtml()}</div>${(S.dd||'tag')==='none'||!dday()?'':`<div class="dd dd-${S.dd||'tag'}">${dday()}</div>`}<div class="txt">${V('host')?`<span class="pill"${edit?' data-info="host" role="button" tabindex="0" aria-label="주최자 수정"':''}>💌 ${esc(V('host'))}님의 초대</span>`:''}${V('title')?`<h2${edit?' data-info="title" role="button" tabindex="0" aria-label="모임 이름 수정"':''}>${esc(V('title'))}${edit?'<button type="button" class="title-edit" aria-label="모임 정보 수정">✎</button>':''}</h2>`:edit?`<h2 class="title-empty" data-info="title" role="button" tabindex="0" aria-label="모임 이름 입력">모임 이름을 눌러 적어보세요 ✎</h2>`:''}${fmt()?`<div class="meta"${edit?' data-info="date" role="button" tabindex="0" aria-label="날짜와 장소 수정"':''}>${fmt()}${edit?' ✎':''}</div>`:edit?`<div class="meta meta-empty" data-info="date" role="button" tabindex="0" aria-label="날짜와 장소 입력">날짜 · 장소 넣기 (선택) ✎</div>`:''}</div><div class="layer">${S.stk.map(stkHtml).join('')}</div><div class="frame${S.fr==='none'?'':' fr-'+S.fr}"></div>`;
+ el.innerHTML=`<div class="bg" style="background-image:url('${URL_[S.bg]}')">${live?fixedVideoHtml(live):full?mediaHtml(4/5):''}</div>${S.ovl===false?'':'<div class="readability" aria-hidden="true"></div>'}${media&&!full&&!live?`<div class="pp">${mediaHtml(1)}</div>`:''}<div class="fx" aria-hidden="true">${fxHtml()}</div>${(S.dd||'tag')==='none'||!dday()?'':`<div class="dd dd-${S.dd||'tag'}">${dday()}</div>`}<div class="txt">${V('host')?`<span class="pill"${edit?' data-info="host" role="button" tabindex="0" aria-label="주최자 수정"':''}>💌 ${esc(V('host'))}님의 초대</span>`:''}${V('title')?`<h2${edit?' data-info="title" role="button" tabindex="0" aria-label="모임 이름 수정"':''}>${esc(V('title'))}${edit?'<button type="button" class="title-edit" aria-label="모임 정보 수정">✎</button>':''}</h2>`:edit?`<h2 class="title-empty" data-info="title" role="button" tabindex="0" aria-label="모임 이름 입력">모임 이름을 눌러 적어보세요 ✎</h2>`:''}${fmt()?`<div class="meta"${edit?' data-info="date" role="button" tabindex="0" aria-label="날짜와 장소 수정"':''}>${fmt()}${edit?' ✎':''}</div>`:edit?`<div class="meta meta-empty" data-info="date" role="button" tabindex="0" aria-label="날짜와 장소 입력">날짜 · 장소 넣기 (선택) ✎</div>`:''}</div><div class="layer">${S.stk.map(stkHtml).join('')}</div><div class="frame${S.fr==='none'?'':' fr-'+S.fr}"></div>`;
  if(edit)el.querySelectorAll('[data-info]').forEach(t=>{const go=e=>{e.stopPropagation();openInfo(t.dataset.info)};t.addEventListener('click',go);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})});
  mountCv(el);
  if(!edit)el.querySelectorAll('.stk').forEach(s=>{s.style.pointerEvents='none';s.classList.remove('picked');s.querySelectorAll('.hd').forEach(h=>h.remove())});
@@ -886,10 +887,11 @@ syncUndoBtns();
 /* ---------- BGM (실제 음원 · 카테고리별) ---------- */
 const BGM_CAT=[['birthday','🎂 생일'],['party','🎉 파티·기념일'],['travel','🧳 여행'],['cafe','☕ 모임·카페'],['romantic','💐 기념일·로맨틱'],['common','🌿 공통 감성'],['xmas','🎄 크리스마스'],['newyear','🎆 새해']];
 const BGMS=[{id:'none',n:'없음',c:''},
- {id:'jingle',n:'징글벨의 초대',c:'xmas'},{id:'merry',n:'메리 크리스마스',c:'xmas'},{id:'magic',n:'크리스마스의 마법',c:'xmas'},{id:'xjazz',n:'크리스마스 재즈 파티',c:'xmas'},{id:'cafe',n:'눈 내리는 재즈 카페',c:'xmas'},{id:'winter',n:'포근한 겨울밤',c:'xmas'},
- {id:'ny1',n:'새해의 첫 인사',c:'newyear'},{id:'midnight',n:'열두 시의 설렘',c:'newyear'},{id:'sparkle',n:'반짝이는 새해',c:'newyear'},{id:'luck',n:'복이 오는 날',c:'newyear'},
- {id:'party',n:'오늘은 파티하는 날',c:'party'},{id:'gift',n:'선물 같은 하루',c:'party'},{id:'cc0_birthday_01',n:'밝은 생일 주말',c:'birthday'},{id:'cc0_birthday_02',n:'신나는 생일 피아노',c:'birthday'},{id:'cc0_birthday_03',n:'해피 버스데이 송',c:'birthday'},{id:'cc0_party_01',n:'레트로 펑크 파티',c:'party'},{id:'cc0_party_02',n:'디스코 펑크 루프',c:'party'},{id:'cc0_party_03',n:'펑키 비트',c:'party'},{id:'cc0_travel_01',n:'쿠반 여행 밴드',c:'travel'},{id:'cc0_travel_02',n:'몽환 어드벤처',c:'travel'},{id:'cc0_travel_03',n:'산뜻한 기타 여행',c:'travel'},{id:'cc0_cafe_01',n:'빅밴드 재즈',c:'cafe'},{id:'cc0_cafe_02',n:'스윙 브라스',c:'cafe'},{id:'cc0_cafe_03',n:'따뜻한 어쿠스틱 카페',c:'cafe'},{id:'cc0_christmas_01',n:'겨울 피아노 루프',c:'xmas'},{id:'cc0_christmas_02',n:'벨 크리스마스',c:'xmas'},{id:'cc0_christmas_03',n:'크리스마스 잼',c:'xmas'},{id:'cc0_newyear_01',n:'겨울 오케스트라',c:'newyear'},{id:'cc0_newyear_02',n:'새해 아침 그루브',c:'newyear'},{id:'cc0_newyear_03',n:'벨 일렉트로닉',c:'newyear'},{id:'cc0_romantic_01',n:'로맨틱 왈츠',c:'romantic'},{id:'cc0_romantic_02',n:'사랑의 피아노',c:'romantic'},{id:'cc0_romantic_03',n:'잔잔한 러브 피아노',c:'romantic'},{id:'cc0_common_01',n:'노을 피아노',c:'common'},{id:'cc0_common_02',n:'감성 피아노 멜로디',c:'common'},{id:'cc0_common_03',n:'차분한 피아노 루프',c:'common'}];
-const OCC_BGM={xmas:'jingle',birthday:'gift',newyear:'sparkle',formal:'gift',home:'winter',cinema:'cafe',outdoor:'party',drink:'party'};
+ {id:'jingle',n:'겨울 종소리',c:'xmas'},{id:'merry',n:'따뜻한 크리스마스',c:'xmas'},{id:'magic',n:'겨울밤 피아노',c:'xmas'},{id:'xjazz',n:'크리스마스 재즈 파티',c:'xmas'},{id:'cafe',n:'눈 오는 카페',c:'xmas'},{id:'winter',n:'포근한 겨울밤',c:'xmas'},
+ {id:'ny1',n:'새해 첫 인사',c:'newyear'},{id:'midnight',n:'열두 시의 설렘',c:'newyear'},{id:'sparkle',n:'반짝이는 새해',c:'newyear'},{id:'luck',n:'복이 오는 날',c:'newyear'},
+ {id:'party',n:'가벼운 파티',c:'party'},{id:'gift',n:'선물 같은 하루',c:'party'},{id:'cc0_birthday_01',n:'밝은 주말 피아노',c:'birthday'},{id:'cc0_birthday_02',n:'생일 피아노',c:'birthday'},{id:'cc0_birthday_03',n:'해피 버스데이 송',c:'birthday'},{id:'cc0_party_01',n:'레트로 펑크 파티',c:'party'},{id:'cc0_party_02',n:'디스코 펑크 루프',c:'party'},{id:'cc0_party_03',n:'펑키 비트',c:'party'},{id:'cc0_travel_01',n:'쿠반 여행 밴드',c:'travel'},{id:'cc0_travel_02',n:'몽환적인 밤',c:'travel'},{id:'cc0_travel_03',n:'산뜻한 어쿠스틱',c:'travel'},{id:'cc0_cafe_01',n:'빅밴드 재즈',c:'cafe'},{id:'cc0_cafe_02',n:'스윙 브라스',c:'cafe'},{id:'cc0_cafe_03',n:'따뜻한 어쿠스틱',c:'cafe'},{id:'cc0_christmas_01',n:'잔잔한 겨울 피아노',c:'xmas'},{id:'cc0_christmas_02',n:'종소리 크리스마스',c:'xmas'},{id:'cc0_christmas_03',n:'크리스마스 잼',c:'xmas'},{id:'cc0_newyear_01',n:'겨울 오케스트라',c:'newyear'},{id:'cc0_newyear_02',n:'새해 아침',c:'newyear'},{id:'cc0_newyear_03',n:'벨 일렉트로닉',c:'newyear'},{id:'cc0_romantic_01',n:'로맨틱 왈츠',c:'romantic'},{id:'cc0_romantic_02',n:'사랑의 피아노',c:'romantic'},{id:'cc0_romantic_03',n:'잔잔한 러브 피아노',c:'romantic'},{id:'cc0_common_01',n:'노을 피아노',c:'common'},{id:'cc0_common_02',n:'감성 피아노',c:'common'},{id:'cc0_common_03',n:'잔잔한 피아노',c:'common'}];
+const BGM_HIDE=new Set(['cc0_cafe_01','cc0_cafe_02','cc0_travel_01','cc0_party_01','cc0_party_02','cc0_party_03','cc0_birthday_03','cc0_newyear_01','cc0_newyear_03','cc0_christmas_03','xjazz']);/* 정의·파일 유지, 패널에서만 숨김 */
+const OCC_BGM={xmas:'cc0_christmas_01',birthday:'cc0_birthday_02',newyear:'cc0_newyear_02',formal:'cc0_romantic_03',home:'cc0_cafe_03',cinema:'cc0_common_02',outdoor:'cc0_travel_03',drink:'cc0_cafe_03',travel:'cc0_travel_03'};
 const bgmOk=id=>BGMS.some(b=>b.id===id);
 let AU=null,bgmOn=null,fadeT=null;
 function bgmPlay(id){bgmStop();if(!id||id==='none'||!bgmOk(id))return;AU=new Audio('bgm/'+id+'.mp3');AU.loop=true;AU.volume=0;bgmOn=id;const a=AU;
@@ -915,17 +917,19 @@ const IC={
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'};
 const ic=(k,s=22)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const TOOLS=[['bg','템플릿','tpl'],['ph','사진','ph'],['stk','스티커','stk'],['tag','제목·문구','tag'],['fx','효과','fx'],['bgm','음악','bgm']];
+const TOOLS=[['bg','템플릿','tpl'],['tag','제목·문구','tag'],['ph','사진','ph'],['stk','스티커','stk'],['bgm','음악','bgm'],['fx','효과','fx']];
+const FX_KEEP=new Set(['none','snow','confetti','spark','heart','petal','bokeh','leak']);/* 나머지 효과 정의 유지, 패널에서만 숨김 */
 const DDS=[{k:'tag',n:'🏷️ 쪽지'},{k:'circle',n:'⭕ 동그라미'},{k:'neon',n:'💡 네온'},{k:'ticket',n:'🎟️ 티켓'},{k:'big',n:'🔢 큰 숫자'},{k:'none',n:'숨기기'}];
 function renderTools(){renderRec();$('#tools').innerHTML=TOOLS.map(([k,n,i])=>`<button type="button" data-t="${k}" aria-pressed="${k===tool}" aria-controls="opts">${ic(i)}<span>${n}</span></button>`).join('');renderOpts()}
 const chips=(arr,key,cur,lab=x=>x.n)=>`<div class="chips">${arr.map((x,i)=>{const v=x.k??i;return `<button data-${key}="${v}" aria-pressed="${String(cur)===String(v)}">${lab(x)}</button>`}).join('')}</div>`;
+const COLOR_HIDE=new Set(['네온 나이트','포차 번개','무지개 줄무늬','햇살 선버스트','오렌지 레트로','홀로그램','핑크 땡땡이','라일락 체크']);/* 정의·인덱스 유지, 패널에서만 숨김 */
 const sw=(i,cls)=>`<button class="sw${cls}" data-bg="${i}" aria-pressed="${S.bg===i}"><b style="background-image:url('${URL_[i]}')"></b><span>${BG[i].n}</span></button>`;
 function sl(id,lab,min,max,step,val,out){return `<div class="sl"><span>${lab}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${lab}"><output id="${id}o">${out}</output></div>`}
 function selTag(){return sel!==null&&S.stk[sel]&&S.stk[sel].k==='t'?S.stk[sel]:null}
 const FOLD={},FOLD_DEF=['bg|포토 배경 (관리자)','bg|프레임'];
 function foldify(o){[...o.children].filter(e=>e.tagName==='H4').forEach(h=>{const key=tool+'|'+h.textContent.replace(/\s*·\s*지금.*$/,'').trim();
  const w=document.createElement('div');w.className='fsec';let n=h.nextSibling;while(n&&n.tagName!=='H4'){const x=n.nextSibling;w.appendChild(n);n=x}h.after(w);
- if(!(key in FOLD))FOLD[key]=FOLD_DEF.includes(key)||(tool==='stk'&&stkPack==='all'&&!['stk|움직이는 스티커','stk|연말 인사','stk|이모지 스티커 테두리','stk|최근 사용','stk|선택한 스티커'].includes(key));
+ if(!(key in FOLD))FOLD[key]=FOLD_DEF.includes(key)||(tool==='stk'&&stkPack==='all'&&!['stk|말풍선·장식·꽃','stk|리본·반짝이','stk|연말 인사','stk|이모지 스티커 테두리','stk|최근 사용','stk|선택한 스티커'].includes(key));
  h.classList.add('fh');const st=()=>{h.classList.toggle('closed',FOLD[key]);w.hidden=FOLD[key];h.setAttribute('aria-expanded',!FOLD[key])};st();
  h.setAttribute('role','button');h.tabIndex=0;const tg=()=>{FOLD[key]=!FOLD[key];st()};h.addEventListener('click',tg);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})})}
 /* 다시 그려도 가로 슬라이드·세로 스크롤 위치 유지 (같은 도구일 때) */
@@ -943,40 +947,42 @@ function _renderOpts(){const o=$('#opts');let h='';document.body.classList.toggl
    <div class="chips" style="margin-top:8px"><button data-reset="1">맞춤 초기화</button><button data-rm="1">사진·영상 빼기</button></div>`}}
  else if(tool==='bg'){
   h=TPLH+`<h4>라이브 배경</h4>${videoBackgrounds()}`;
-  h+=`<h4>기본 배경(색상)</h4><div class="row"><label class="sw c cc" aria-pressed="${S.bg===CI}"><b id="ccb" style="background:${S.bg===CI?S.cc:'conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)'}">🎨</b><span>기본 컬러</span><input type="color" id="cc" value="${S.cc}" aria-label="기본 컬러 직접 고르기"></label>${COLORS.map((_,i)=>sw(PHOTOS.length+i,' c')).join('')}</div><h4>프레임</h4><div class="row">${FR.map(f=>`<button class="sw frp" data-fr="${f.k}" aria-pressed="${S.fr===f.k}"><b style="background-image:url('${URL_[S.bg]||URL_[0]}')"><span class="frame${f.k==='none'?'':' fr-'+f.k}"></span></b><span>${f.n}</span></button>`).join('')}</div><div class="optf"><button type="button" class="lnk" data-q="rand">${ic('shuffle',18)}랜덤 디자인</button><button type="button" class="lnk" data-q="clear">디자인 처음으로</button></div>`;if(ADM)h+=`<h4>포토 배경 (관리자)</h4><div class="row">${PHOTOS.map((_,i)=>sw(i,'')).join('')}</div>`}
-  else if(tool==='bgm'){const cats=BGM_CAT.filter(([c])=>BGMS.some(b=>b.c===c));if(bgmCat!=='all'&&!cats.some(([c])=>c===bgmCat))bgmCat='all';
+  h+=`<h4>기본 배경(색상)</h4><div class="row"><label class="sw c cc" aria-pressed="${S.bg===CI}"><b id="ccb" style="background:${S.bg===CI?S.cc:'conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)'}">🎨</b><span>기본 컬러</span><input type="color" id="cc" value="${S.cc}" aria-label="기본 컬러 직접 고르기"></label>${COLORS.map((c,i)=>COLOR_HIDE.has(c.n)?'':sw(PHOTOS.length+i,' c')).join('')}</div><h4>프레임</h4><div class="row">${FR.map(f=>`<button class="sw frp" data-fr="${f.k}" aria-pressed="${S.fr===f.k}"><b style="background-image:url('${URL_[S.bg]||URL_[0]}')"><span class="frame${f.k==='none'?'':' fr-'+f.k}"></span></b><span>${f.n}</span></button>`).join('')}</div><div class="optf"><button type="button" class="lnk" data-q="rand">${ic('shuffle',18)}랜덤 디자인</button><button type="button" class="lnk" data-q="clear">디자인 처음으로</button></div>`;if(ADM)h+=`<h4>포토 배경 (관리자)</h4><div class="row">${PHOTOS.map((_,i)=>sw(i,'')).join('')}</div>`}
+  else if(tool==='bgm'){const vis=BGMS.filter(b=>!BGM_HIDE.has(b.id));const cats=BGM_CAT.filter(([c])=>vis.some(b=>b.c===c));if(bgmCat!=='all'&&!cats.some(([c])=>c===bgmCat))bgmCat='all';
  const R=b=>`<div class="bgr${S.bgm===b.id?' on':''}"><button class="bgs" data-bgm="${b.id}" aria-pressed="${S.bgm===b.id}"><b>${esc(b.n)}</b>${S.bgm===b.id?'<small>선택됨</small>':''}</button>${b.id==='none'?'':`<button class="bgp" data-bplay="${b.id}" aria-label="${esc(b.n)} 미리듣기">${bgmOn===b.id?'■':'▶'}</button>`}</div>`;
  const chip=(id,n)=>`<button type="button" data-bgmcat="${id}" class="${bgmCat===id?'on':''}" aria-pressed="${bgmCat===id}">${n}</button>`;
- h=`<div class="fchips packchips">${chip('all','전체 '+BGMS.filter(b=>b.id!=='none').length+'개')}${cats.map(([c,n])=>chip(c,n+' '+BGMS.filter(b=>b.c===c).length+'개')).join('')}</div><p class="mini">곡 이름을 누르면 배경음악으로 선택돼요. ▶ 버튼은 미리듣기만 해요.</p>`;
- if(bgmCat==='all')h+=`<div class="bgl bgl2">${R(BGMS[0])}</div>`+cats.map(([c,n])=>`<h4 class="bgh">${n}</h4><div class="bgl bgl2">${BGMS.filter(b=>b.c===c).map(R).join('')}</div>`).join('');
- else h+=`<div class="bgl bgl2">${BGMS.filter(b=>b.c===bgmCat).map(R).join('')||'<p class="mini">이 카테고리에는 곡이 없어요.</p>'}</div>`}
+ h=`<div class="fchips packchips">${chip('all','전체')}${cats.map(([c,n])=>chip(c,n)).join('')}</div><p class="mini">곡 이름을 누르면 배경음악으로 선택돼요. ▶ 버튼은 미리듣기만 해요.</p>`;
+ if(bgmCat==='all')h+=`<div class="bgl bgl2">${R(BGMS[0])}</div>`+cats.map(([c,n])=>`<h4 class="bgh">${n}</h4><div class="bgl bgl2">${vis.filter(b=>b.c===c).map(R).join('')}</div>`).join('');
+ else h+=`<div class="bgl bgl2">${vis.filter(b=>b.c===bgmCat).map(R).join('')||'<p class="mini">이 카테고리에는 곡이 없어요.</p>'}</div>`}
  else if(tool==='fx'){const pbg=URL_[S.bg]?`background-image:url('${URL_[S.bg]}')`:'background:linear-gradient(160deg,#2b3f9e,#ff3d6e)';
  const FXF={gold:'sepia(.55) saturate(1.7) brightness(1.08)',bokeh:'brightness(1.18) saturate(1.25)',firework:'contrast(1.3) saturate(1.5)',snow2:'brightness(1.22)',petal:'hue-rotate(-18deg) saturate(1.35)',balloon:'saturate(1.45)',rball:'saturate(1.45)',bunch:'saturate(1.45)',ribbon:'hue-rotate(18deg) saturate(1.35)',leak:'sepia(.75) contrast(1.12)',snow:'brightness(1.12)',confetti:'saturate(1.5)',spark:'brightness(1.2)',heart:'hue-rotate(-12deg) saturate(1.4)',bubble:'brightness(1.1) saturate(1.2)',star:'contrast(1.25)',money:'hue-rotate(35deg) saturate(1.3)'};
  const fb=f=>`<button class="sw fxs" data-fx="${f.k}" aria-pressed="${S.fx===f.k}" aria-label="${f.n}"><b style="${pbg};filter:${FXF[f.k]||'none'}">${f.k==='none'?'<i class="fxn">✕</i>':`<span class="poster fxm" aria-hidden="true"><span class="fx">${fxHtml(f.k)}</span></span>`}</b>${f.k==='none'?'':`<i class="fxbadge" aria-hidden="true">${f.i||'✨'}</i>`}<span>${f.n}</span></button>`;
- h=`<h4>기본 효과</h4><div class="row">${FX.filter(f=>!f.p).map(fb).join('')}</div><h4>프리미엄 효과</h4><p class="mini fxnote">프리미엄·특수효과도 결제나 잠금 없이 누구나 무료로 바로 쓸 수 있어요.</p><div class="row">${FX.filter(f=>f.p&&!f.g).map(fb).join('')}</div><h4>특수효과</h4><div class="row">${FX.filter(f=>f.g==='kit').map(fb).join('')}</div><h4>D-day 표시</h4>${chips(DDS,'dd',S.dd||'tag')}`;}
+ h=`<h4>절제된 효과</h4><p class="mini fxnote">사진을 가리지 않는 효과만 남겼어요.</p><div class="row">${FX.filter(f=>FX_KEEP.has(f.k)).map(fb).join('')}</div><h4>D-day 표시</h4>${chips(DDS,'dd',S.dd||'tag')}`;}
  else if(tool==='stk'){
- const illus={'일러스트 스티커':['파티 일러스트','생일 일러스트','크리스마스·연말 일러스트','여행 일러스트','하트·로맨틱','귀여운 동물','꽃·자연','말풍선·장식'],'파티·초대':['파티 낙서','파티 친구들','초대 친구들'],'크리스마스·연말':['연말 인사','크리스마스 소녀','연말 콜라주','겨울 친구들'],'캐릭터·리액션':['젤리','말랑 미니','리액션','토끼곰']};
+ const STK_KEEP=['cc0_deco_01','cc0_deco_02','cc0_deco_03','cc0_deco_04','cc0_deco_05','cc0_deco_06','cc0_deco_07','cc0_deco_08','cc0_deco_10','cc0_deco_11','cc0_deco_12','cc0_deco_16','cc0_deco_17','cc0_flower_01','cc0_flower_02','cc0_flower_03','cc0_flower_06','cc0_flower_07','cc0_flower_08','cc0_flower_11','cc0_flower_15','cc0_heart_01','cc0_heart_02','cc0_heart_03','cc0_heart_08','cc0_heart_10','cc0_heart_13','cc0_heart_14','cc0_heart_15','cc0_birthday_01','cc0_birthday_02','cc0_birthday_03','cc0_birthday_06','cc0_birthday_10','cc0_birthday_11','cc0_birthday_18','cc0_party_02','cc0_party_04','cc0_party_05','cc0_party_08','cc0_party_09','cc0_party_12','cc0_party_17','cc0_travel_01','cc0_travel_05','cc0_travel_12','cc0_travel_13','cc0_travel_15','cc0_travel_16','cc0_travel_17','cc0_travel_18','cc0_christmas_11','cc0_christmas_12','cc0_christmas_14','cc0_christmas_15','cc0_christmas_16'];/* 큐레이션: 정의 유지, 노출만 축소 */
+ const PREM_KEEP=['bow','sparkle','seal','tape','flowers','heart','camera'];
+ const EMO_KEEP=['파티','하트·반짝'];
+ const illus={'말풍선·장식·꽃':STK_KEEP.slice(0,21),'하트·체리':STK_KEEP.slice(21,29),'생일·파티':STK_KEEP.slice(29,43),'여행':STK_KEEP.slice(43,51),'크리스마스':STK_KEEP.slice(51),'파티 낙서':STK_PACKS['파티 낙서']||[],'연말 인사':STK_PACKS['연말 인사']||[]};
  const groups=[];
- groups.push(['anim','움직이는',Object.keys(ANIM).length,`<h4>움직이는 스티커</h4><div class="grid ag">${Object.entries(ANIM).map(([k,n])=>`<button data-adda="${k}" aria-label="${n} 붙이기"><img src="fx/still/${k}.png" alt="" loading="lazy"></button>`).join('')}</div>`]);
- Object.entries(illus).forEach(([pk,keys])=>{const ids=keys.flatMap(k=>STK_PACKS[k]||[]);if(ids.length)groups.push([pk,pk,ids.length,`<h4>${pk}</h4><div class="grid ig">${ids.map(id=>`<button data-addi="${id}" aria-label="${pk} 스티커 붙이기"><img src="stk/${id}.webp" alt="" loading="lazy"></button>`).join('')}</div>`])});
- groups.push(['prem','프리미엄',Object.keys(PREM).length,`<h4>프리미엄</h4><div class="grid pg">${Object.entries(PREM).map(([k,[n]])=>`<button data-addp="${k}" aria-label="${n} 붙이기"><img src="${premUrl(k)}" alt=""></button>`).join('')}</div>`]);
- const emoN=Object.values(PACK).reduce((a,x)=>a+x.length,0);
- groups.push(['emoji','이모지',emoN,Object.entries(PACK).map(([k,a])=>`<h4>${k}</h4><div class="grid">${a.map(e=>`<button data-add="${e}" aria-label="${e} 붙이기">${e}</button>`).join('')}</div>`).join('')]);
+ Object.entries(illus).forEach(([pk,ids])=>{if(ids.length)groups.push([pk,pk,ids.length,`<h4>${pk}</h4><div class="grid ig">${ids.map(id=>`<button data-addi="${id}" aria-label="${pk} 스티커 붙이기"><img src="stk/${id}.webp" alt="" loading="lazy"></button>`).join('')}</div>`])});
+ groups.push(['prem','리본·반짝이',PREM_KEEP.length,`<h4>리본·반짝이</h4><div class="grid pg">${PREM_KEEP.filter(k=>PREM[k]).map(k=>`<button data-addp="${k}" aria-label="${PREM[k][0]} 붙이기"><img src="${premUrl(k)}" alt=""></button>`).join('')}</div>`]);
+ const emoPacks=EMO_KEEP.filter(k=>PACK[k]).map(k=>[k,PACK[k]]);
+ groups.push(['emoji','이모지',emoPacks.reduce((a,[,x])=>a+x.length,0),emoPacks.map(([k,a])=>`<h4>${k}</h4><div class="grid">${a.map(e=>`<button data-add="${e}" aria-label="${e} 붙이기">${e}</button>`).join('')}</div>`).join('')]);
  const rec=getRecStk();
  const recBtn=x=>x.k==='e'?`<button data-add="${esc(x.v)}" aria-label="${esc(x.v)} 붙이기">${esc(x.v)}</button>`:x.k==='p'&&PREM[x.v]?`<button data-addp="${x.v}" aria-label="${PREM[x.v][0]} 붙이기"><img src="${premUrl(x.v)}" alt=""></button>`:x.k==='i'&&STK_SET.has(x.v)?`<button data-addi="${x.v}" aria-label="최근 스티커 붙이기"><img src="stk/${x.v}.webp" alt="" loading="lazy"></button>`:x.k==='a'&&ANIM[x.v]?`<button data-adda="${x.v}" aria-label="${ANIM[x.v]} 붙이기"><img src="fx/still/${x.v}.png" alt="" loading="lazy"></button>`:'';
  const recHtml=rec.length?`<h4>최근 사용</h4><div class="grid ig recgrid">${rec.map(recBtn).join('')}</div>`:'';
  if(stkPack!=='all'&&stkPack!=='recent'&&!groups.some(g=>g[0]===stkPack))stkPack='all';
  const chip=(id,n)=>`<button type="button" data-stkpack="${esc(id)}" class="${stkPack===id?'on':''}" aria-pressed="${stkPack===id}">${esc(n)}</button>`;
- h=`<div class="fchips packchips">${chip('all','전체')}${rec.length?chip('recent','최근 사용 '+rec.length+'개'):''}${groups.map(([id,n,c])=>chip(id,n+' '+c+'개')).join('')}</div>`
+ h=`<div class="fchips packchips">${chip('all','전체')}${rec.length?chip('recent','최근 사용'):''}${groups.map(([id,n])=>chip(id,n)).join('')}</div>`
   +selStkHtml()
   +(stkPack==='all'?recHtml+groups.map(g=>g[3]).join(''):stkPack==='recent'?(recHtml||'<p class="mini">아직 최근 사용한 스티커가 없어요.</p>'):groups.filter(g=>g[0]===stkPack).map(g=>g[3]).join(''))
   +`<h4>이모지 스티커 테두리</h4>${chips([{k:'0',n:'없음'},{k:'1',n:'흰 테두리 (다이컷)'}],'dc',S.dc?'1':'0')}<div class="optf"><button type="button" class="lnk" data-q="unstk">붙인 스티커 모두 떼기</button></div>`}
  else if(tool==='tag'){const t=selTag()||tp;
  const pv=v=>`<button data-tag="${esc(v)}" class="stk t${t.bx==='bubble'?' bub':''}" style="${tagCss(t)}">${esc(v)}</button>`;
- h=`<h4>✍️ 제목 글꼴</h4><div class="chips">${FONTS.map((f,i)=>`<button data-font="${i}" aria-pressed="${S.font===i}" style="font-family:${f.f};font-size:17px">${f.n}</button>`).join('')}</div><h4>제목 글자 색</h4><div class="chips">${TCOL.map((c,i)=>`<button class="dot" data-tc="${i}" aria-pressed="${S.tc===i}" style="background:${c}" aria-label="글자색 ${i+1}"></button>`).join('')}</div><h4>제목 글자 효과</h4>${chips(SH,'sh',S.sh)}`
+ h=`<h4>✍️ 제목 글꼴</h4><div class="chips">${FONT_PANEL.map(i=>`<button data-font="${i}" aria-pressed="${S.font===i}" style="font-family:${FONTS[i].f};font-size:17px">${FONTS[i].n}</button>`).join('')}</div><h4>제목 글자 색</h4><div class="chips">${TCOL.map((c,i)=>`<button class="dot" data-tc="${i}" aria-pressed="${S.tc===i}" style="background:${c}" aria-label="글자색 ${i+1}"></button>`).join('')}</div><h4>제목 글자 효과</h4>${chips(SH,'sh',S.sh)}`
  +selStkHtml()
- +(selTag()&&String(t.v||'').trim()?`<h4>선택한 문구 스타일</h4>${chips(BX,'bx',t.bx)}<h4>색</h4><div class="chips">${TC.map((c,i)=>`<button class="dot" data-tcol="${i}" aria-pressed="${(t.c||0)===i}" style="background:${c}" aria-label="색 ${i+1}"></button>`).join('')}</div><h4>글꼴</h4>${chips(FONTS,'tf',t.f||0)}`:'')
- +`<h4>한글 밈 · 누르면 붙어요</h4><div class="tags">${TAGS_K.map(pv).join('')}</div><h4>영어 파티 문구</h4><div class="tags">${TAGS_E.map(pv).join('')}</div><button type="button" class="cta ghost" id="addtxt" style="margin-top:12px">＋ 문구 추가 <small style="font-family:inherit;font-size:13px">누르면 바로 입력</small></button><p class="mini" style="margin:6px 0 0">포스터의 문구를 한 번 더 누르면 내용을 고칠 수 있어요. 입력 중에는 오른쪽 위 ‘완료’ 버튼으로 마칠 수 있어요.</p>`}
+ +(selTag()&&String(t.v||'').trim()?`<h4>선택한 문구 스타일</h4>${chips(BX,'bx',t.bx)}<h4>색</h4><div class="chips">${TC.map((c,i)=>`<button class="dot" data-tcol="${i}" aria-pressed="${(t.c||0)===i}" style="background:${c}" aria-label="색 ${i+1}"></button>`).join('')}</div><h4>글꼴</h4><div class="chips">${FONT_PANEL.map(i=>`<button data-tf="${i}" aria-pressed="${(t.f||0)===i}" style="font-family:${FONTS[i].f}">${FONTS[i].n}</button>`).join('')}</div>`:'')
+ +`<h4>글자 가독성</h4><div class="chips"><button data-ovl="1" aria-pressed="${S.ovl!==false}">어둡게 오버레이</button><button data-ovl="0" aria-pressed="${S.ovl===false}">오버레이 끄기</button></div><h4>한글 밈 · 누르면 붙어요</h4><div class="tags">${TAGS_K.map(pv).join('')}</div><h4>영어 파티 문구</h4><div class="tags">${TAGS_E.map(pv).join('')}</div><button type="button" class="cta ghost" id="addtxt" style="margin-top:12px">＋ 문구 추가 <small style="font-family:inherit;font-size:13px">누르면 바로 입력</small></button><p class="mini" style="margin:6px 0 0">포스터의 문구를 한 번 더 누르면 내용을 고칠 수 있어요. 입력 중에는 오른쪽 위 ‘완료’ 버튼으로 마칠 수 있어요.</p>`}
  else h=`<label class="f" for="i_title" style="margin-top:0">파티 이름</label><input id="i_title" maxlength="24" value="${esc(S.title)}"><div class="row2"><div><label class="f" for="i_date">날짜</label><input id="i_date" type="date" value="${esc(S.date)}"></div><div><label class="f" for="i_time">시간</label><input id="i_time" type="time" value="${esc(S.time)}"></div></div><label class="f" for="i_place">장소 (초대받은 사람에게만 보여요)</label><input id="i_place" maxlength="60" value="${esc(S.place)}"><label class="f" for="i_host">주최자</label><input id="i_host" maxlength="10" value="${esc(S.host)}"><label class="f" for="i_msg">한마디</label><textarea id="i_msg" maxlength="120">${esc(S.msg)}</textarea>`;
  const tn=(TOOLS.find(x=>x[0]===tool)||[])[1]||'';setTimeout(()=>tool==='fx'&&mountCv(o),0);o.innerHTML=`<div class="opth"><b>${tn}</b><button type="button" class="optx" aria-label="${tn} 도구 닫기">${ic('x',20)}</button></div>`+(ADM?`<div class="admbar">🛠 관리자 모드 · 숨긴 항목 ${new Set([...HIDE,...HIDE_SRV]).size}개 · ${AUTH.token?'✕ 누르면 모두에게 바로 적용':'⚠ 카카오 로그인해야 모두에게 적용돼요'}${HLOG.length?' <button type="button" data-adm="undo">방금 것 되돌리기</button>':''}</div>`:'')+h;hideScan(o);foldify(o);o.querySelector('.optx').addEventListener('click',()=>{const k=tool;tool=null;renderTools();const tb=$(`#tools [data-t="${k}"]`);tb&&tb.focus()});
  if(tool==='bg'){renderTplGrid();const tq=$('#tplq');tq&&tq.addEventListener('input',e=>{q=e.target.value.trim();shown=12;renderTplGrid()});$('#bgVideoFile').addEventListener('change',e=>{if(e.target.files[0])addVideoBackground(e.target.files[0])})}
@@ -993,15 +999,15 @@ async function addVideoBackground(file){if(!file||!/^video\//.test(file.type)){t
  const u=URL.createObjectURL(file),v=document.createElement('video');v.preload='metadata';v.src=u;let ok=false;try{ok=await new Promise(resolve=>{let timer=setTimeout(()=>resolve(false),5000);v.onloadedmetadata=()=>{clearTimeout(timer);resolve(v.videoWidth>0&&v.videoHeight>0)};v.onerror=()=>{clearTimeout(timer);resolve(false)}})}finally{v.removeAttribute('src');v.load();URL.revokeObjectURL(u)}if(!ok){toastMsg('재생할 수 없는 영상이에요. 다른 파일을 선택해 주세요.');return false}S.mm='full';await setMedia(file);S.fit='cover';P();renderTools();return true}
 function selectVideoBackground(id,b){const v=liveById(id);if(!v||hid('video:'+id))return;pushUndo();if(media){if(media.u?.startsWith('blob:'))URL.revokeObjectURL(media.u);media=null}Object.assign(S,{liveBg:id,bg:CI,cc:'#283141',tpl:-1,mm:'full',fit:'cover',z:1,px:0,py:0});ccSet();P();renderOpts()}
 const isPhotoTemplate=t=>!t.color&&PHOTOS.some(p=>p.f===t.bg);
-function renderTplGrid(){let list=TPL.map((t,i)=>[t,i]).filter(([t])=>match(t)&&isPhotoTemplate(t)&&(ADM||homeVisible(t)));
+function renderTplGrid(){let list=TPL.map((t,i)=>[t,i]).filter(([t])=>match(t)&&isPhotoTemplate(t)&&homeVisible(t));
  if(!fOcc&&!fSty&&!q){const r=t=>{const k=FEAT.indexOf(t.id);return k<0?999:k};list.sort((a,b)=>r(a[0])-r(b[0])||a[1]-b[1])}
  if(fSty!=='solid'){const so=t=>(t.style||[]).includes('solid')?1:0;list.sort((a,b)=>so(a[0])-so(b[0]))}
  const lab=[fOcc&&occN(fOcc),fSty&&styN(fSty)].filter(Boolean).join(' · ')||'전체';
- $('#tcount').textContent=`${lab} ${list.length}개`;
+ $('#tcount').textContent=lab==='전체'?'추천 템플릿부터 보여드려요':lab+' 추천부터 보여드려요';
  $('#tgrid').innerHTML=list.slice(0,shown).map(([t,i])=>tcard(t,i)).join('')||'<p class="mini">조건에 맞는 템플릿이 없어요. 필터를 바꿔 보세요.</p>';
  if(list.length>shown)$('#tgrid').insertAdjacentHTML('beforeend',`<button class="more" data-more="1">더 보기<br>${list.length-shown}개</button>`);$('#tmore').innerHTML='';hideScan($('#tgrid'))}
 function openSheet(kind){const sh=$('#sheet');let h='';
- if(kind==='occ'){const rows=OCCS.map(o=>[o,TPL.filter(x=>isPhotoTemplate(x)&&(ADM||homeVisible(x))&&(x.occ||[]).includes(o.id)).length]).filter(([o,n])=>n||fOcc===o.id);
+ if(kind==='occ'){const rows=OCCS.map(o=>[o,TPL.filter(x=>isPhotoTemplate(x)&&homeVisible(x)&&(x.occ||[]).includes(o.id)).length]).filter(([o,n])=>n||fOcc===o.id);
   h=`<h4>모임 종류</h4><div class="occg"><button data-occ="" aria-pressed="${!fOcc}"><b>🗂️</b>모든 모임</button>${rows.map(([o,n])=>{const t=TPL.find(x=>x.bg&&(x.occ||[]).includes(o.id))||TPL.find(x=>(x.occ||[]).includes(o.id));return `<button data-occ="${esc(o.id)}" aria-pressed="${fOcc===o.id}"><b style="${t?`background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('${URL_[tplBg(t)]}')`:''}">${o.i||''}</b>${esc(o.n)} <small>${n}개</small></button>`}).join('')}</div>`}
  else h=`<h4>${fOcc?esc(occN(fOcc))+' 스타일':'스타일'}</h4><div class="styl"><button data-sty="" aria-pressed="${!fSty}">모든 스타일<span>${!fSty?'✓':''}</span></button>${STYS.map(o=>[o,TPL.filter(t=>isPhotoTemplate(t)&&(ADM||homeVisible(t))&&hasSty(t,o.id)&&(!fOcc||(t.occ||[]).includes(fOcc))).length]).filter(([o,n])=>n||fSty===o.id).map(([o,n])=>`<button data-sty="${esc(o.id)}" aria-pressed="${fSty===o.id}">${esc(o.n)} <small>${n}개</small><span>${fSty===o.id?'✓':''}</span></button>`).join('')}</div>`;
  $('#shb').innerHTML=h;sh.hidden=false}
@@ -1030,7 +1036,7 @@ function closeSheet(){$('#sheet').hidden=true}
  top.addEventListener('pointermove',e=>{if(sy===null)return;box.style.transform=`translateY(${Math.max(0,e.clientY-sy)}px)`});
  const up=e=>{if(sy===null)return;const d=e.clientY-sy;sy=null;box.classList.remove('drag');if(d>80)closeSheet();else box.style.transform=''};
  top.addEventListener('pointerup',up);top.addEventListener('pointercancel',up)})();
-const OCC_FX={xmas:'snow',birthday:'confetti',newyear:'spark',formal:'heart',home:'spark',drink:'bubble',cinema:'star',outdoor:'confetti'};
+const OCC_FX={xmas:'snow',birthday:'confetti',newyear:'spark',formal:'petal',home:'spark',drink:'bokeh',cinema:'leak',outdoor:'petal',travel:'leak'};
 const OCC_EM={xmas:['🎄','🎅','⛄','❄️','🔔','🦌','⭐','🎁'],birthday:['🎂','🎉','🎈','🥳','🎁','🎤','💖'],newyear:['🎆','✨','🥂','🍾','⭐','🌟','🎉'],formal:['💖','💝','✨','🥂','👑','💎','🌟'],home:['🍕','🍷','🕯️','🎉','🐶','🎁','🥂'],drink:['🍻','🍾','🪩','🎤','🔥','🍸','🕺'],cinema:['⭐','🌟','🍔','🥤','🎸'],outdoor:['🌴','🌈','🎡','🍔','🛹']};
 let recLast=-1;
 const OCC_P={xmas:['sparkle','gift','bow'],birthday:['cake','balloons','hat','gift'],newyear:['cheers','sparkle','crown'],formal:['seal','flowers','bow','cheers'],home:['gift','camera','flowers'],drink:['cheers','disco','sparkle'],cinema:['camera','sparkle'],outdoor:['balloons','camera','sparkle']};
@@ -1081,7 +1087,7 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  pushUndo();if(d.tpl!==undefined){applyTpl(+d.tpl);sel=null;if(media){URL.revokeObjectURL(media.u);media=null}}else if(d.bg!==undefined){S.liveBg=null;S.bg=+d.bg;S.tpl=-1;}else if(d.fx)S.fx=d.fx;else if(d.add)return addStk({k:'e',v:d.add});else if(d.addp)return addStk({k:'p',v:d.addp,s:.2});else if(d.addi)return addStk({k:'i',v:d.addi,s:.22});else if(d.adda)return addStk({k:'a',v:d.adda,s:.24,r:0});else if(d.dc!==undefined)S.dc=d.dc==='1';
  else if(d.tag!==undefined){addStk({k:'t',v:d.tag,bx:(st||tp).bx,c:(st||tp).c,f:(st||tp).f});return renderOpts()}
  else if(d.bx){tp.bx=d.bx;if(st)st.bx=d.bx}else if(d.tcol){tp.c=+d.tcol;if(st)st.c=+d.tcol}else if(d.tf){tp.f=+d.tf;if(st)st.f=+d.tf}
- else if(d.font)S.font=+d.font;else if(d.tc)S.tc=+d.tc;else if(d.sh)S.sh=d.sh;else if(d.fr)S.fr=d.fr;else if(d.dd)S.dd=d.dd;
+ else if(d.ovl!==undefined)S.ovl=d.ovl==='1';else if(d.font)S.font=+d.font;else if(d.tc)S.tc=+d.tc;else if(d.sh)S.sh=d.sh;else if(d.fr)S.fr=d.fr;else if(d.dd)S.dd=d.dd;
  else if(d.mm){if(!liveById(S.liveBg))S.mm=d.mm;}else if(d.fit){if(liveById(S.liveBg))return;S.fit=d.fit;S.z=1;S.px=0;S.py=0}else if(d.reset){if(liveById(S.liveBg))return;S.fit='auto';S.z=1;S.px=0;S.py=0}
  else if(d.rm){if(!media||liveById(S.liveBg))return;URL.revokeObjectURL(media.u);media=null}else return;
  P();renderOpts()});
@@ -1117,7 +1123,7 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(
  if(b.dataset.q==='unstk'){if(!S.stk.length)return;pushUndo();S.stk=[];sel=null;P();toastUndo('스티커를 모두 뗐어요');if(tool)renderOpts();return}
  if(b.dataset.q==='clear'){$('#shb').innerHTML=`<h4>꾸미기를 처음 상태로 되돌릴까요?</h4><p class="mini">템플릿·사진·스티커·효과가 처음으로 돌아가요. 파티 정보는 그대로 남아요.</p><button class="cta" type="button" id="rsok">처음으로 되돌리기</button><button class="cta ghost" type="button" style="margin-top:8px" onclick="closeSheet()">취소</button>`;$('#sheet').hidden=false;$('#rsok').addEventListener('click',resetDesign);return}if(b.dataset.q!=='rand')return;
  const r=Math.random,pick=a=>a[Math.floor(r()*a.length)];
- pushUndo();S.liveBg=null;S.bg=r()<.8&&PHOTOS.length?Math.floor(r()*PHOTOS.length):Math.floor(r()*BG.length);S.tpl=-1;S.fx=pick(FX.slice(1)).k;
+ pushUndo();S.liveBg=null;S.bg=r()<.8&&PHOTOS.length?Math.floor(r()*PHOTOS.length):Math.floor(r()*BG.length);S.tpl=-1;S.fx=pick(FX.filter(f=>FX_KEEP.has(f.k)&&f.k!=='none')).k;
  sel=null;P();renderOpts();toastUndo('랜덤 디자인을 적용했어요')});
 
 /* ---------- 받는 사람 화면 ---------- */
@@ -1230,8 +1236,9 @@ async function drawCard(o={}){
   else if(k==='money'){x.font=`${s*2.2}px sans-serif`;x.fillText('💸',0,0)}
   else if(k==='star'){x.rotate(-.56);const gg=x.createLinearGradient(0,0,22*u,0);gg.addColorStop(0,'#fff');gg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gg;x.fillRect(0,0,22*u,.6*u)}
   x.restore()}
+ if(S.ovl!==false){const og=x.createLinearGradient(0,PY+PH*.45,0,PY+PH);og.addColorStop(0,'rgba(10,8,6,0)');og.addColorStop(1,'rgba(10,8,6,.52)');x.fillStyle=og;x.fillRect(PX,PY+PH*.45,PW,PH*.55);const og2=x.createLinearGradient(0,PY,0,PY+PH*.22);og2.addColorStop(0,'rgba(10,8,6,.28)');og2.addColorStop(1,'rgba(10,8,6,0)');x.fillStyle=og2;x.fillRect(PX,PY,PW,PH*.22)}
  const TX=PX+(S.fr==='film'?11:S.fr==='pola'?9:6)*u,BOT=PY+PH-(S.fr==='pola'?16:7)*u;
- const tc=TCOL[S.tc],tsz=(S.font===2?14:S.font>=4?9.5:11)*u;
+ const tc=TCOL[S.tc],tsz=(S.font===2||S.font===7?14:S.font===4||S.font===5?9.5:11)*u;
  x.font=`${tsz}px ${ff}`;const lines=wrap(x,V('title'),PW-2*(TX-PX)).slice(0,3);
  const ty=BOT-(fmt()?6.6*u:0)-tsz*1.05*Math.max(0,lines.length-1),pillY=ty-(lines.length?tsz+3*u:0)-6*u;
  x.font=`${3.6*u}px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif`;const pt=`💌 ${V('host')}님의 초대`,pw2=x.measureText(pt).width+6.8*u;if(V('host')){
@@ -1332,7 +1339,7 @@ function clearBlocks(){try{for(const k of Object.keys(localStorage))if(k.startsW
 function confirmClearBlocks(){if(confirm('이 기기에 저장된 모든 작성자·초대장 차단을 해제할까요?')){clearBlocks();toastMsg('차단을 해제했어요');return true}return false}
 const gComments=()=>ONLINE?(party&&party.id===curPid()?party.comments:[]).filter(c=>!blockedAuthors().has(c.author)).map(c=>({n:c.name,t:c.body,id:c.id,author:c.author})):comments;
 const linkOf=id=>location.origin+location.pathname.replace(/index\.html$/,'')+'?i='+id;
-const KEYS=['title','date','time','place','addr','tbd','dc','host','msg','cc','fx','font','tc','sh','fr','mm','fit','z','px','py','stk','bgm','dd','liveBg'];
+const KEYS=['title','date','time','place','addr','tbd','dc','ovl','host','msg','cc','fx','font','tc','sh','fr','mm','fit','z','px','py','stk','bgm','dd','liveBg'];
 async function uploadBlob(blob,ext,dir){const path=(dir||'')+new Date().toISOString().slice(0,7)+'/'+rid()+'.'+ext;
  const r=await fetch(CFG.url.replace(/\/$/,'')+'/storage/v1/object/media/'+path,{method:'POST',headers:{...H(),'Content-Type':blob.type},body:blob});
  if(!r.ok)throw new Error('upload '+r.status);return CFG.url.replace(/\/$/,'')+'/storage/v1/object/public/media/'+path}
@@ -1466,7 +1473,7 @@ function safePartyData(value){
  for(const [k,n] of [['title',24],['place',60],['addr',80],['host',10],['msg',120]])o[k]=str(d[k],n);
  o.date=typeof d.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&!Number.isNaN(Date.parse(d.date))?d.date:'';
  o.time=typeof d.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(d.time)?d.time:'';
- o.tbd=d.tbd===true;o.dc=d.dc===true;o.cc=typeof d.cc==='string'&&/^#[0-9a-f]{6}$/i.test(d.cc)?d.cc:'#ff6b9a';
+ o.tbd=d.tbd===true;o.dc=d.dc===true;o.ovl=d.ovl!==false;o.cc=typeof d.cc==='string'&&/^#[0-9a-f]{6}$/i.test(d.cc)?d.cc:'#ff6b9a';
  o.font=idx(d.font,FONTS.length);o.tc=idx(d.tc,TCOL.length);
  o.fx=pick(d.fx,FX.map(x=>x.k),'none');o.sh=pick(d.sh,SH.map(x=>x.k),'shadow');o.fr=pick(d.fr,FR.map(x=>x.k),'none');o.dd=pick(d.dd,DDS.map(x=>x.k),'tag');
  o.mm=pick(d.mm,['full','pola'],'full');o.fit=pick(d.fit,['auto','cover','contain'],'auto');o.bgm=bgmOk(d.bgm)?d.bgm:'none';
@@ -1525,7 +1532,7 @@ function freshS(){S=JSON.parse(JSON.stringify(DEF));if(media){try{URL.revokeObje
 function startNew(occ){askKeep(()=>startNew_(occ))}
 function startNew_(occ){freshS();const pool=TPL.map((x,i)=>[x,i]).filter(([x])=>homeVisible(x)&&(!occ||(x.occ||[]).includes(occ)));
  const r=x=>{const k=FEAT.indexOf(x.id);return k<0?999:k},so=x=>(x.style||[]).includes('solid')?1:0;const pr=x=>occ&&(x.occ||[])[0]===occ?0:1,ph=x=>tplBg(x)<PHOTOS.length?0:1;pool.sort((a,b)=>so(a[0])-so(b[0])||ph(a[0])-ph(b[0])||pr(a[0])-pr(b[0])||r(a[0])-r(b[0])||a[1]-b[1]);
- S.fr='none';if(pool.length)applyTpl(pool[0][1]);else{Object.assign(S,{bg:CI,cc:'#ffffff',tc:4,font:1,sh:'none',fx:'none',tpl:-1,liveBg:null,bgm:'none',bgmSet:true})}S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)}
+ S.fr='none';if(pool.length){applyTpl(pool[0][1]);const _t=pool[0][0];S.font=_t.font??S.font;S.tc=_t.tc??S.tc;S.sh=_t.sh??S.sh}else{Object.assign(S,{bg:CI,cc:'#ffffff',tc:4,font:1,sh:'none',fx:'none',tpl:-1,liveBg:null,bgm:'none',bgmSet:true})}S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)}
 function resumeDraft(k){const d=getDrafts()[k];if(!d)return;if(S.did&&S.did===d.did){tool=null;renderTools();return show(0)}askKeep(()=>resumeDraft_(d))}
 function resumeDraft_(d){freshS();S=Object.assign(S,migrateBgIndex(JSON.parse(JSON.stringify(d))));if(!S.did)S.did=Date.now().toString(36);delete S.savedAt;if(!BG[S.bg])S.bg=0;ccSet();if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;tool=null;save();renderTools();show(0)}
 let homeTab='home',homeCat='all',homeOnlyFav=false,homeLimit=24,homeFav=new Set();
@@ -1535,8 +1542,8 @@ const HOME_CREATE=[['birthday','생일','cake'],['home','파티','party'],['trav
 const HOME_CATS=HOME_CREATE;
 const HOME_IC={party:'<path d="m3 21 4-13 9 9-13 4ZM12 4l2 3m5-4-2 4m4 5-4 1M8 11l5 5"/>',travel:'<rect x="4" y="7" width="16" height="14" rx="3"/><path d="M9 7V4h6v3M9 11v6m6-6v6"/>',tree:'<path d="m12 2-5 7h3l-5 6h4l-5 4h16l-5-4h4l-5-6h3L12 2ZM12 19v3"/>',mail:'<rect x="3" y="6" width="18" height="14" rx="4"/><path d="m3 8 9 6 9-6M12 2l1.5 2.5L16 5l-2.5 1.5L12 9l-1.5-2.5L8 5l2.5-.5Z"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',cake:'<path d="M3 21h18v-8H3zM3 15c3 3 5-2 9 0s6 2 9 0M8 13V9m8 4V9M12 13V5m0-3v1"/>',rings:'<circle cx="8" cy="14" r="6"/><circle cx="16" cy="14" r="6"/><path d="m13 4 3-2 3 2-3 4z"/>',baby:'<circle cx="12" cy="13" r="8"/><path d="M12 5c2 0 3-4 0-3M8 12h.1m8 0h.1M9 16q3 3 6 0"/>',people:'<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 4q4 1 4 7"/>',star:'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>',home:'<path d="m3 10 9-8 9 8v10H3Z"/><path d="M9 20v-6h6v6"/>',cards:'<rect x="7" y="3" width="14" height="16" rx="2"/><path d="M4 7H3v15h14v-1M10 8h8m-8 4h6"/>',plusbox:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M7 12h10"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>'};
 function homeIcon(k){return '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+HOME_IC[k]+'</svg>'}
-function homeVisible(t){const b=BG[tplBg(t)];return !hid('tpl:'+t.id)&&!(b&&hid('bg:'+(b.f||b.n)))}
-const HOME_FEATURE=['t012','t006','t080','t049','t087','t093'];
+function homeVisible(t){if(t.hide)return false;const b=BG[tplBg(t)];return !hid('tpl:'+t.id)&&!(b&&hid('bg:'+(b.f||b.n)))}
+const HOME_FEATURE=()=>FEAT.length?FEAT:['t103','t186','t221','t241','t250','t088','t159','t239','t108','t262'];
 const HOME_LABEL={t064:'우리의 결혼식에 초대합니다',t030:'Birthday Party',t071:'첫 생일에 초대합니다',t009:'연말 모임',t021:'친구들과 함께',t012:'Christmas Party'};
 
 const HOME_GROUPS={birthday:['birthday'],home:['home'],travel:['travel'],drink:['drink','outdoor','cinema'],xmas:['xmas','newyear'],formal:['formal']};
@@ -1547,15 +1554,16 @@ function homeAlerts(){$('#shb').innerHTML='<h4>알림</h4><p class="mini">초대
 function homeProfile(){const signed=!!AUTH.user,desc=signed?'카카오 계정으로 연결되어 있어요.':ONLINE?'로그인하면 다른 기기에서도 초대장을 관리할 수 있어요.':'현재 이 기기에서 초대장을 관리하고 있어요.';return `<section class="home-profile" aria-labelledby="ps-h"><h2 class="home-heading" id="ps-h">마이페이지</h2><div class="profile-account"><div class="profile-identity"><span class="profile-avatar" aria-hidden="true">${homeIcon('user')}</span><div><h3>${signed?esc(uname())+'님':'반가워요!'}</h3><p>${desc}</p></div></div>${ONLINE?`<button class="cta profile-login" type="button" data-home-account ${signed?'':'data-login'}>${signed?'계정 관리':'카카오 로그인'}</button>`:''}</div><section class="profile-section"><h3>내 활동</h3><div class="profile-menu"><button type="button" data-home-page="mine"><span class="profile-menu-icon">${homeIcon('cards')}</span><span class="profile-menu-copy"><strong>내 초대장</strong><small>작성한 초대장과 참석 응답 확인</small></span>${ic('chev',18)}</button><button type="button" data-home-block><span class="profile-menu-icon">${homeIcon('user')}</span><span class="profile-menu-copy"><strong>차단 관리</strong><small>차단 목록 관리</small></span>${ic('chev',18)}</button></div></section><section class="profile-section"><h3>서비스 안내</h3><div class="profile-menu"><a href="terms.html"><span class="profile-menu-copy"><strong>이용약관 및 운영정책</strong></span>${ic('chev',18)}</a><a href="privacy.html"><span class="profile-menu-copy"><strong>개인정보처리방침</strong></span>${ic('chev',18)}</a><a class="profile-delete" href="delete-account.html"><span class="profile-menu-copy"><strong>계정 삭제 요청</strong></span>${ic('chev',18)}</a></div></section></section>`}
 function homeCatCount(id){return TPL.filter(t=>homeVisible(t)&&(t.occ||[]).some(o=>(HOME_GROUPS[id]||[]).includes(o))).length}
 function homeCreate(){const cats=HOME_CREATE.filter(([id])=>!TPL.length||homeCatCount(id)>0);
- const pop=(HOME_FEATURE.map(id=>TPL.findIndex(t=>t.id===id)).filter(i=>i>=0&&homeVisible(TPL[i])).map(i=>[TPL[i],i]).concat(TPL.map((t,i)=>[t,i]).filter(([t])=>homeVisible(t)))).filter((x,idx,a)=>a.findIndex(y=>y[1]===x[1])===idx).slice(0,8);
- return `<section class="home-create" aria-labelledby="home-create-title"><h2 class="home-heading" id="home-create-title">새 초대장 만들기</h2><p class="mini" style="margin:-6px 0 12px">모임 종류를 누르면 맞는 템플릿만 골라 보여줘요.</p><div class="home-create-grid">${cats.map(([id,n,k])=>`<button type="button" data-occ-new="${id}">${homeIcon(k)}<span>${n}</span><small>${TPL.length?homeCatCount(id)+'개':''}</small></button>`).join('')}</div><button type="button" class="home-blank" data-blank><span aria-hidden="true">＋</span> 빈 초대장으로 시작하기</button>${homeFav.size?`<button type="button" class="home-favlink" data-home-favs>♥ 찜한 디자인 ${homeFav.size}개 모아보기</button>`:''}${pop.length?`<h2 class="home-heading" style="margin:22px 0 10px">인기 템플릿</h2><div class="home-pop">${pop.map(([t,i])=>`<button type="button" class="home-pop-card" data-home-tpl="${i}" aria-label="${esc(HOME_LABEL[t.id]||t.n)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,rgba(23,12,54,.62),transparent 55%),url('${URL_[tplBg(t)]}')"><span>${esc(HOME_LABEL[t.id]||t.n)}</span></button>`).join('')}</div>`:''}</section>`}
-function homeGallery(){const priority=HOME_FEATURE,rank=t=>{const n=priority.indexOf(t.id);return n<0?999:n};
+ const pop=(HOME_FEATURE().map(id=>TPL.findIndex(t=>t.id===id)).filter(i=>i>=0&&homeVisible(TPL[i])).map(i=>[TPL[i],i]).concat(TPL.map((t,i)=>[t,i]).filter(([t])=>homeVisible(t)))).filter((x,idx,a)=>a.findIndex(y=>y[1]===x[1])===idx).slice(0,10);
+ const thumb=id=>{const t=TPL.find(x=>homeVisible(x)&&(x.occ||[]).some(o=>(HOME_GROUPS[id]||[]).includes(o)));return t?URL_[tplBg(t)]:''};
+ return `<section class="home-create" aria-labelledby="home-create-title">${pop.length?`<div class="home-section"><h2 class="home-heading" id="home-create-title">추천 템플릿</h2><span class="home-note">먼저 이 중에서</span></div><div class="home-pop">${pop.map(([t,i])=>`<button type="button" class="home-pop-card" data-home-tpl="${i}" aria-label="${esc(t.n)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,rgba(20,16,12,.55),transparent 55%),url('${URL_[tplBg(t)]}')"><span>${esc(t.n)}</span></button>`).join('')}</div>`:''}<h2 class="home-heading" style="margin:26px 0 6px">모임 종류로 찾기</h2><p class="mini" style="margin:0 0 12px">종류를 고르면 추천부터 보여드려요.</p><div class="home-create-grid">${cats.map(([id,n,k])=>`<button type="button" data-occ-new="${id}"><span class="cat-thumb" style="background-image:url('${thumb(id)}')" aria-hidden="true"></span><span class="cat-name">${n}</span></button>`).join('')}</div><button type="button" class="home-blank" data-blank><span aria-hidden="true">＋</span> 빈 초대장 · 내 사진으로 시작하기</button>${homeFav.size?`<button type="button" class="home-favlink" data-home-favs>♥ 찜한 디자인 모아보기</button>`:''}</section>`}
+function homeGallery(){const priority=HOME_FEATURE(),rank=t=>{const n=priority.indexOf(t.id);return n<0?999:n};
  const list=TPL.map((t,i)=>[t,i]).filter(([t])=>homeVisible(t)&&homeMatches(t)&&(!homeOnlyFav||homeFav.has(t.id))).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]);
- const cards=list.slice(0,homeLimit).map(([t,i])=>{const label=homeCat==='birthday'&&t.id!=='t030'?t.n:HOME_LABEL[t.id]||t.n,fav=homeFav.has(t.id);return `<article class="home-card"><button type="button" class="home-preview" data-home-tpl="${i}" aria-label="${esc(label)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,#170c365e,transparent 47%),url('${URL_[tplBg(t)]}')"><span>${esc(label)}</span></button><button type="button" class="home-fav" data-fav="${esc(t.id)}" aria-label="${esc(label)} 찜하기" aria-pressed="${fav}">${homeIcon('heart')}</button></article>`}).join('');
+ const cards=list.slice(0,homeLimit).map(([t,i])=>{const label=homeCat==='birthday'&&t.id!=='t030'?t.n:HOME_LABEL[t.id]||t.n,fav=homeFav.has(t.id);return `<article class="home-card"><button type="button" class="home-preview" data-home-tpl="${i}" aria-label="${esc(label)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,rgba(20,16,12,.55),transparent 50%),url('${URL_[tplBg(t)]}')"><span>${FEAT.includes(t.id)?'<em class="rec-badge">추천</em>':''}${esc(label)}</span></button><button type="button" class="home-fav" data-fav="${esc(t.id)}" aria-label="${esc(label)} 찜하기" aria-pressed="${fav}">${homeIcon('heart')}</button></article>`}).join('');
  const selected=HOME_CATS.find(([id])=>id===homeCat);
- return `<section class="library-templates"><div class="home-section"><h2 class="home-heading" id="ps-h">템플릿</h2><button type="button" data-favs-only aria-pressed="${homeOnlyFav}">${homeIcon('heart')} 찜한 디자인</button></div><div class="home-cats library-cats" aria-label="모임 종류">${HOME_CATS.filter(([id])=>!TPL.length||homeCatCount(id)>0||homeCat===id).map(([id,n,k])=>`<button type="button" data-home-cat="${id}" aria-pressed="${homeCat===id}">${homeIcon(k)}<span>${n}</span><small>${TPL.length?homeCatCount(id)+'개':''}</small></button>`).join('')}</div><div class="library-filter"><button type="button" data-home-cat="all" aria-pressed="${homeCat==='all'}">전체 보기</button><span>${selected?selected[1]:'전체'} · ${list.length}개</span></div><div class="home-grid">${cards}</div>${!list.length?`<div class="library-empty"><span aria-hidden="true">${homeIcon(homeOnlyFav?'heart':'cards')}</span><strong>${homeOnlyFav?'찜한 디자인이 없어요':'아직 등록된 템플릿이 없어요'}</strong><p>${homeOnlyFav?'마음에 드는 디자인에 하트를 눌러 보세요.':'빈 초대장에 원하는 사진과 문구를 넣어 보세요.'}</p></div>`:''}${list.length>homeLimit?'<button type="button" class="home-more" data-home-more>더 보기</button>':''}<button type="button" class="home-blank" data-blank><span>＋</span> 빈 초대장으로 시작하기</button></section>`;
+ return `<section class="library-templates"><div class="home-section"><h2 class="home-heading" id="ps-h">템플릿</h2><button type="button" data-favs-only aria-pressed="${homeOnlyFav}">${homeIcon('heart')} 찜한 디자인</button></div><div class="home-cats library-cats" aria-label="모임 종류">${HOME_CATS.filter(([id])=>!TPL.length||homeCatCount(id)>0||homeCat===id).map(([id,n,k])=>`<button type="button" data-home-cat="${id}" aria-pressed="${homeCat===id}">${homeIcon(k)}<span>${n}</span></button>`).join('')}</div><div class="library-filter"><button type="button" data-home-cat="all" aria-pressed="${homeCat==='all'}">전체 보기</button><span>${selected?selected[1]+' · 추천부터':'전체 · 추천부터'}</span></div><div class="home-grid">${cards}</div>${!list.length?`<div class="library-empty"><span aria-hidden="true">${homeIcon(homeOnlyFav?'heart':'cards')}</span><strong>${homeOnlyFav?'찜한 디자인이 없어요':'아직 등록된 템플릿이 없어요'}</strong><p>${homeOnlyFav?'마음에 드는 디자인에 하트를 눌러 보세요.':'빈 초대장에 원하는 사진과 문구를 넣어 보세요.'}</p></div>`:''}${list.length>homeLimit?'<button type="button" class="home-more" data-home-more>더 보기</button>':''}<button type="button" class="home-blank" data-blank><span>＋</span> 빈 초대장으로 시작하기</button></section>`;
 }
-function startHomeTemplate(i){if(i>=0&&(!TPL[i]||!homeVisible(TPL[i])))return;askKeep(()=>{freshS();S.stk=[];S.fr='none';S.fx='none';S.bgm='none';S.bgmSet=true;S.occ='';if(i>=0){const t=TPL[i];S.bgmSet=false;applyTpl(i);S.occ=(t.occ||[])[0]||'';if(homeCat!=='all'&&(t.occ||[]).includes(homeCat))S.occ=homeCat}else{S.bg=CI;S.cc='#ffffff';S.tc=4;S.font=1;S.sh='none';S.tpl=-1;S.touched=true}fOcc=S.occ;fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)})}
+function startHomeTemplate(i){if(i>=0&&(!TPL[i]||!homeVisible(TPL[i])))return;askKeep(()=>{freshS();S.stk=[];S.fr='none';S.fx='none';S.bgm='none';S.bgmSet=true;S.occ='';if(i>=0){const t=TPL[i];S.bgmSet=false;applyTpl(i);S.font=t.font??S.font;S.tc=t.tc??S.tc;S.sh=t.sh??S.sh;S.occ=(t.occ||[])[0]||'';if(homeCat!=='all'&&(t.occ||[]).includes(homeCat))S.occ=homeCat}else{S.bg=CI;S.cc='#ffffff';S.tc=4;S.font=1;S.sh='none';S.tpl=-1;S.touched=true}fOcc=S.occ;fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)})}
 function mineTitle(d){return String(d.title||'').trim()||(Object.hasOwn(OCC_T,d.occ)?OCC_T[d.occ]:'제목 없는 초대장')}
 function mineThumb(d,remote=false){
  const live=liveById(d.liveBg),poster=live&&typeof live.poster==='string'&&/^video\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(live.poster)?live.poster:'';
@@ -1575,7 +1583,7 @@ function mineCard(d,k,remote=false,hidden=false){
 function renderStart(){
  const nm=s=>esc(String(s.title||'').trim()||'제목 없는 초대장'),drafts=getDrafts(),showCurrent=hasContent(S)&&(homeTab==='home'||homeTab==='mine');
  $('#ps').dataset.homeLayout=homeTab==='home'?(showCurrent?'resume':'spacious'):homeTab;
- $('#homehero').innerHTML=homeTab==='home'?'<div class="home-hero"><div><p class="home-kicker">3분이면 완성 · 로그인 없이 시작</p><h2 id="ps-h">어떤 모임의<br><span>초대장을 만들까요?</span> 👀</h2></div><div class="home-envelope" aria-hidden="true"><i>♥</i><b></b><em>✦</em></div></div>':homeTab==='mine'?'<h2 class="home-heading" id="ps-h">내 초대장</h2>':'';
+ $('#homehero').innerHTML=homeTab==='home'?'<div class="home-hero editorial"><p class="home-kicker">GGOMO &nbsp;·&nbsp; INVITATION</p><h2 id="ps-h">초대장은<br><span>차분하게, 선명하게.</span></h2><p class="home-sub">추천 템플릿에서 고르고, 제목과 날짜만 넣으면 완성돼요.</p></div>':homeTab==='mine'?'<h2 class="home-heading" id="ps-h">내 초대장</h2>':'';
  $('#stcont').innerHTML=showCurrent?`<div class="cont"><div class="cont-pv"><div class="poster" id="pst0"></div></div><div class="cont-tx"><p class="t-cap">작성 중인 초대장${isSaved()?' · 저장됨':' · 저장 안 됨'}</p><p class="cont-t">${nm(S)}</p><button class="cta" type="button" id="resume">이어서 꾸미기</button></div></div>`:'';
  if(showCurrent){poster($('#pst0'),0);$('#resume').onclick=()=>{tool=null;renderTools();show(0)}}
  $('#stmine').innerHTML=homeTab==='mine'&&!MINE.length&&!drafts.length&&!showCurrent?`<div class="library-empty mine-empty"><span aria-hidden="true">${homeIcon('mail')}</span><strong>아직 만든 초대장이 없어요</strong><p>첫 모임을 위한 초대장을 만들어 보세요.</p><button type="button" class="cta" data-home-page="home">새 초대장 만들기</button></div>`:'';
@@ -1898,54 +1906,65 @@ body.toolopen #p0.on>.tools button{min-height:54px;font-size:13px}
 </style>
 
 <style id="redesign-20261213">
-/* ===== 꼬모 리디자인 2026-12-13: 파스텔 라벤더 + 바이올렛·핑크 그라데이션, 타이포 중심 ===== */
-:root{--brand:#7c5cff;--brand2:light-dark(#efe9ff,#352a5e);--bg:light-dark(#faf8ff,#151022);--card:light-dark(#ffffff,#221a38);--ink:light-dark(#211a33,#f5f1ff);--sub:light-dark(#7a7194,#b7add4);--line:light-dark(#e9e2f7,#3a2f58);--grad:linear-gradient(120deg,#7c5cff,#ff5c9e)}
-body{background:radial-gradient(560px 380px at 88% -6%,light-dark(rgba(255,182,217,.5),rgba(124,92,255,.28)),transparent 62%),radial-gradient(520px 420px at -12% 22%,light-dark(rgba(196,181,253,.45),rgba(255,92,158,.16)),transparent 60%),var(--bg);background-attachment:fixed}
-.app{padding:0 16px 48px}
-.top{background:transparent;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.logo,.logo h1{color:var(--ink)}
-/* 홈 히어로: 타이포 중심 */
-#ps .home-hero{padding:18px 2px 20px;min-height:0}
-.home-kicker{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--brand2);color:var(--brand);font:750 12px/1.2 var(--sys);letter-spacing:.02em}
-.home-hero h2{margin-top:12px;font-size:clamp(27px,7.4vw,36px);line-height:1.18;letter-spacing:-1.6px;font-weight:850}
-.home-hero h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.home-heading{font-size:20px;letter-spacing:-.6px;font-weight:800}
-/* 카테고리 카드: 파스텔 + 큰 라운드 */
-.home-create-grid{gap:11px}
-.home-create-grid button{min-height:104px;border:0;border-radius:24px;font-size:16px;box-shadow:0 10px 24px -14px rgba(80,50,160,.35);transition:transform .15s ease}
-.home-create-grid button:active{transform:scale(.96)}
-.home-create-grid button small{font-size:12px;font-weight:650;opacity:.65}
-.home-blank{border-radius:20px;min-height:54px;font-weight:750}
-.home-pop-card,.home-card,.home-preview{border-radius:22px}
-.home-pop-card,.home-card{box-shadow:0 14px 30px -16px rgba(60,35,120,.45)}
-.home-cats button{border-radius:18px;border-color:transparent;box-shadow:0 6px 16px -10px rgba(80,50,160,.3)}
-.home-cats button[aria-pressed=true]{background:var(--grad);color:#fff}
-/* 하단 내비: 플로팅 글래스 */
-.home-nav{bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 24px),496px);border:1px solid var(--line);border-radius:26px;background:light-dark(rgba(255,255,255,.86),rgba(34,26,56,.88));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -18px rgba(60,35,120,.5);padding:6px}
-.home-nav button{border-radius:20px;min-height:52px}
-.home-nav button[aria-current=page]{background:var(--brand2)}
-/* CTA: 그라데이션 필 */
-.cta{background:var(--grad);border-radius:999px;box-shadow:0 14px 30px -12px rgba(150,80,220,.65);font-family:var(--sys);font-weight:850;letter-spacing:-.4px}
+/* ===== 꼬모 에디토리얼 리디자인 2026-12-13: 크림/아이보리 + 딥그린·버건디 포인트 + 블랙 타이포 ===== */
+:root{--brand:#173f35;--brand2:light-dark(#ece5d3,#24382f);--bg:light-dark(#f7f2e9,#171512);--card:light-dark(#fffdf7,#221f1a);--ink:light-dark(#191713,#f3eee3);--sub:light-dark(#6f675c,#b3aa9c);--line:light-dark(#e3d9c8,#3a352c);--grad:linear-gradient(120deg,#173f35,#173f35);--wine:#7a1f2b}
+body{background:var(--bg)}
+.app{padding:0 18px 56px}
+.top{background:light-dark(rgba(247,242,233,.88),rgba(23,21,18,.88));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo,.logo h1{color:var(--ink);letter-spacing:.14em}
+#ps .home-hero{padding:30px 2px 24px;min-height:0}
+.home-kicker{display:block;padding:0;background:none;color:var(--wine);font:700 11px/1.4 var(--sys);letter-spacing:.34em}
+.home-hero h2{margin-top:14px;font-family:"Noto Serif KR",serif;font-size:clamp(32px,8.6vw,44px);line-height:1.16;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+.home-hero h2 span{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--brand)}
+.home-sub{margin:14px 0 0;color:var(--sub);font-size:14px;line-height:1.65;word-break:keep-all}
+.home-heading{font-size:19px;letter-spacing:-.02em;font-weight:800}
+.home-note{color:var(--sub);font:600 12px var(--sys)}
+.home-pop{gap:12px;padding:2px 2px 12px}
+.home-pop-card{width:132px;border-radius:8px;box-shadow:none;border:1px solid var(--line)}
+.home-pop-card span{background:linear-gradient(to top,rgba(20,16,12,.62),transparent);font-weight:650;letter-spacing:.01em}
+.home-create-grid{gap:10px}
+.home-create-grid button{min-height:0;padding:0 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)!important;color:var(--ink)!important;box-shadow:none;font:700 14px/1.25 var(--sys);overflow:hidden;gap:8px;justify-content:flex-start}
+.cat-thumb{display:block;width:100%;aspect-ratio:4/3;background:#e8dfcd center/cover}
+.cat-name{display:block;padding:0 4px}
+.home-create-grid button:active{transform:scale(.98)}
+.home-blank{background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:8px;min-height:52px;font-weight:750;box-shadow:none}
+.home-favlink{border-radius:8px;color:var(--brand)}
+.home-card,.home-preview{border-radius:8px;box-shadow:none}
+.home-preview{border:1px solid var(--line)}
+.home-preview span{background:linear-gradient(to top,rgba(20,16,12,.62),rgba(20,16,12,.18) 62%,transparent)}
+.rec-badge{display:inline-block;font-style:normal;background:#f7f2e9;color:#173f35;border-radius:3px;padding:2px 6px;margin-right:5px;font:800 10px/1.3 var(--sys);letter-spacing:.08em;vertical-align:2px}
+.home-cats button{border-radius:8px;border:1px solid var(--line);background:var(--card);box-shadow:none}
+.home-cats button[aria-pressed=true]{background:var(--brand);color:#f7f2e9}
+.library-filter button{border-radius:999px}
+.library-filter button[aria-pressed=true]{background:var(--brand);color:#f7f2e9}
+.home-nav{bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 24px),496px);border:1px solid var(--line);border-radius:14px;background:light-dark(rgba(255,253,247,.92),rgba(34,31,26,.92));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 34px -20px rgba(40,32,20,.45);padding:6px}
+.home-nav button{border-radius:9px;min-height:52px}
+.home-nav button[aria-current=page]{background:var(--brand2);color:var(--brand)}
+.cta{background:var(--brand);border-radius:8px;box-shadow:none;font-family:var(--sys);font-weight:800;letter-spacing:.02em;color:#f7f2e9}
 .cta:active{transform:scale(.985)}
-.cta.ghost{background:var(--card);color:var(--brand);border:1.5px solid var(--line);box-shadow:none}
-/* 편집: 포스터 주인공, 도구는 필 */
-.poster{border-radius:28px;box-shadow:0 28px 56px -24px rgba(60,30,120,.55)}
+.cta.ghost{background:var(--card);color:var(--brand);border:1px solid var(--line);box-shadow:none}
+.cta.kakao{background:#FEE500;color:#191919}
+.poster{border-radius:10px;box-shadow:0 24px 48px -26px rgba(40,32,20,.55)}
+.poster .readability{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(12,10,8,.52),rgba(12,10,8,0) 46%),linear-gradient(to bottom,rgba(12,10,8,.26),rgba(12,10,8,0) 24%)}
+.poster .txt{left:7cqw;right:7cqw}
+.poster .meta{letter-spacing:.14em;font-weight:650}
+.poster .pill{letter-spacing:.06em}
 .tools{gap:7px;padding:4px 2px 6px;scrollbar-width:none}
 .tools::-webkit-scrollbar{display:none}
-.tools button{min-height:46px;padding:0 17px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;box-shadow:0 6px 16px -10px rgba(80,50,160,.35)}
+.tools button{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;box-shadow:none}
 .tools button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.opts{border-radius:26px;border-color:transparent;box-shadow:0 18px 40px -22px rgba(60,35,120,.4);padding:16px}
-.rec{border-radius:999px}
+.opts{border-radius:12px;border:1px solid var(--line);box-shadow:none;padding:16px}
+.rec{border-radius:999px;border-color:var(--brand);color:var(--brand)}
 .dock{background:transparent;box-shadow:none}
-#pvdock{background:light-dark(rgba(255,255,255,.88),rgba(34,26,56,.9));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
-/* 입력·칩·시트 */
-.opts input:not([type=range]):not([type=file]),textarea,.box input,.sel{border-radius:16px;border-color:var(--line);background:light-dark(#fbfaff,#1a1430)}
+#pvdock{background:light-dark(rgba(247,242,233,.92),rgba(23,21,18,.92));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.opts input:not([type=range]):not([type=file]),textarea,.box input,.sel{border-radius:8px;border-color:var(--line);background:var(--card)}
 .opts input:focus,textarea:focus,.box input:focus{outline:2px solid var(--brand);outline-offset:1px}
 .chips button,.fchips button{border-radius:999px}
-.sh{border-radius:30px 30px 0 0}
-.box,.pvinfo{border-radius:24px;border-color:transparent;box-shadow:0 14px 34px -20px rgba(60,35,120,.4)}
-.cont{border-radius:26px}
-.mine-card{border-radius:22px}
+.sh{border-radius:16px 16px 0 0}
+.box,.pvinfo{border-radius:12px;border:1px solid var(--line);box-shadow:none}
+.pvinfo-btn{background:var(--brand2);color:var(--brand)}
+.cont{border-radius:12px}
+.mine-card{border-radius:10px}
 @media(prefers-reduced-motion:reduce){.home-create-grid button,.cta{transition:none}}
 </style>
 </body>
