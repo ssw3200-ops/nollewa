@@ -267,10 +267,12 @@ textarea{min-height:76px;resize:vertical}
 </section>
 <section class="panel" id="p0" aria-label="초대장 꾸미기">
   <div class="seedbar" id="seedbar" hidden></div>
+  <nav class="stepbar" id="stepbar" aria-label="만들기 단계"></nav>
   <div class="stage"><div class="poster" id="pst"></div></div>
   <div class="recrow"><button type="button" class="rec undo" data-undo aria-label="되돌리기" disabled>↩ 되돌리기</button><button type="button" class="rec" id="recbtn"></button><button type="button" class="rec undo" data-redo aria-label="다시 실행" disabled>↪ 다시</button></div>
   <nav class="tools" id="tools" aria-label="꾸미기 도구"></nav>
   <div class="opts" id="opts" hidden></div>
+  <div class="stepnav" id="stepnav"></div>
 </section>
 
 <style>
@@ -919,7 +921,18 @@ const ic=(k,s=22)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 2
 const TOOLS=[['bg','템플릿','tpl'],['tag','제목·문구','tag'],['ph','사진','ph'],['stk','스티커','stk'],['bgm','음악','bgm'],['fx','효과','fx']];
 const FX_KEEP=new Set(['none','snow','confetti','spark','heart','petal','bokeh','leak']);/* 나머지 효과 정의 유지, 패널에서만 숨김 */
 const DDS=[{k:'tag',n:'🏷️ 쪽지'},{k:'circle',n:'⭕ 동그라미'},{k:'neon',n:'💡 네온'},{k:'ticket',n:'🎟️ 티켓'},{k:'big',n:'🔢 큰 숫자'},{k:'none',n:'숨기기'}];
-function renderTools(){renderRec();$('#tools').innerHTML=TOOLS.map(([k,n,i])=>`<button type="button" data-t="${k}" aria-pressed="${k===tool}" aria-controls="opts">${ic(i)}<span>${n}</span></button>`).join('');renderOpts()}
+let step=1;
+const STEP_TOOLS={1:['bg','ph'],2:['tag','stk','fx','bgm']};
+const STEP_DEF={1:'bg',2:null};
+function setStep(n){step=n;if(!STEP_TOOLS[step].includes(tool))tool=STEP_DEF[step];renderTools();window.scrollTo(0,0)}
+function renderStepBar(){document.body.dataset.step=step;const b=$('#stepbar');if(!b)return;const items=[[1,'배경 고르기'],[2,'꾸미기'],[3,'미리보기·공유']];
+ b.innerHTML=items.map(([n,t])=>`<button type="button" data-step="${n}" class="${n===step?'on':''}" aria-current="${n===step?'step':'false'}"><b>${n}</b><span>${t}</span></button>`).join('<i aria-hidden="true">›</i>');
+ b.querySelectorAll('[data-step]').forEach(x=>x.addEventListener('click',()=>{const n=+x.dataset.step;if(n===3)show(1);else setStep(n)}));
+ const nv=$('#stepnav');if(!nv)return;
+ nv.innerHTML=(step===1?`<button type="button" class="stepbtn ghost" data-stepnav="home">← 홈</button><button type="button" class="stepbtn main" data-stepnav="next">다음 · 꾸미기 →</button>`
+  :`<button type="button" class="stepbtn ghost" data-stepnav="prev">← 배경 고르기</button><button type="button" class="stepbtn main" data-stepnav="share">미리보기 · 공유 →</button>`);
+ nv.querySelectorAll('[data-stepnav]').forEach(x=>x.addEventListener('click',()=>{const v=x.dataset.stepnav;if(v==='home')show('s');else if(v==='next')setStep(2);else if(v==='prev')setStep(1);else show(1)}))}
+function renderTools(){renderRec();renderStepBar();const vis=TOOLS.filter(([k])=>STEP_TOOLS[step].includes(k));$('#tools').dataset.step=step;$('#tools').innerHTML=vis.map(([k,n,i])=>`<button type="button" data-t="${k}" aria-pressed="${k===tool}" aria-controls="opts">${ic(i)}<span>${n}</span></button>`).join('');renderOpts()}
 const chips=(arr,key,cur,lab=x=>x.n)=>`<div class="chips">${arr.map((x,i)=>{const v=x.k??i;return `<button data-${key}="${v}" aria-pressed="${String(cur)===String(v)}">${lab(x)}</button>`}).join('')}</div>`;
 const COLOR_HIDE=new Set(['네온 나이트','포차 번개','무지개 줄무늬','햇살 선버스트','오렌지 레트로','홀로그램','핑크 땡땡이','라일락 체크']);/* 정의·인덱스 유지, 패널에서만 숨김 */
 const sw=(i,cls)=>`<button class="sw${cls}" data-bg="${i}" aria-pressed="${S.bg===i}"><b style="background-image:url('${URL_[i]}')"></b><span>${BG[i].n}</span></button>`;
@@ -1107,7 +1120,7 @@ pst.addEventListener('pointerdown',e=>{if(e.target.closest('.editing,.tag-done')
   drag={rot:1,pre:snapS(),el,t,cx,cy,a0:Math.atan2(e.clientY-cy,e.clientX-cx),d0:Math.max(8,Math.hypot(e.clientX-cx,e.clientY-cy)),s0:t.s,r0:t.r};el.classList.add('busy');try{h.setPointerCapture(e.pointerId)}catch(_){}return}
  const wasSel=sel===i;
  if(sel!==i){sel=i;pst.querySelectorAll('.stk').forEach(s=>{const on=+s.dataset.i===i;s.classList.toggle('picked',on);s.querySelectorAll('.hd').forEach(x=>x.remove());if(on)s.insertAdjacentHTML('beforeend',HD)});
-  if(t.k==='t'&&tool!=='tag'){tool='tag';renderTools()}else if(tool==='tag')renderOpts()}
+  if(t.k==='t'&&tool!=='tag'){step=2;tool='tag';renderTools()}else if(tool==='tag')renderOpts()}
  drag={pre:snapS(),el,t,r,i,wasSel,x0:e.clientX,y0:e.clientY,moved:false,dx:e.clientX-(r.left+t.x*r.width),dy:e.clientY-(r.top+t.y*r.height)};
  try{el.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 pst.addEventListener('pointermove',e=>{if(!drag)return;if(drag.rot){const d=drag,a=Math.atan2(e.clientY-d.cy,e.clientX-d.cx),ds=Math.hypot(e.clientX-d.cx,e.clientY-d.cy);
@@ -1406,7 +1419,7 @@ async function loadMine(){if(AUTH.user){try{MINE=await rpc('my_parties',{})||[]}
 function openMine(k){const p=MINE[k];if(!p)return;if(p.moderated){toastMsg('운영정책에 따라 숨겨진 초대장이에요.');return}if(S.pid&&S.pid===p.id){tool=null;renderTools();return show(0)}askKeep(()=>openMine_(p))}
 function openMine_(p){freshS();const d=safePartyData(p.data);S=Object.assign(S,d,{pid:p.id,infoDone:true,touched:true});
  ccSet();const bi=d.bgu?URL_.indexOf(d.bgu):-1;S.bg=bi>=0?bi:CI;S.tpl=TPL.findIndex(t=>t.id===d.tplId);if(d.media&&d.media.u)media={t:d.media.t,u:d.media.u,w:d.media.w,h:d.media.h,remote:d.media.u};
- me=ls('nw_me_'+p.id)||null;tool=null;save();renderTools();show(0)}
+ me=ls('nw_me_'+p.id)||null;step=2;tool=null;save();renderTools();show(0)}
 let publishing=false,guestOk=false;
 async function goInvite(){if(!ONLINE)return show(1);if(publishing)return;if(!await agreeToPublish())return;if(S.pid&&!AUTH.user&&!myParties()[S.pid]){await authInit();if(!AUTH.user)return openLogin('publish')}if(!AUTH.user&&!S.pid&&!guestOk&&KAKAO_ON){await authInit();if(!AUTH.user)return openLogin('publish')}publishing=true;const b=$('#pvgo')||document.createElement('button'),t0=b.innerHTML;b.disabled=true;b.setAttribute('aria-busy','true');b.textContent=S.pid?'반영하는 중…':'링크 만드는 중…';const fresh=!S.pid;
  try{const id=await publish();me=ls('nw_me_'+id)||null;shareFresh=fresh;show(3);loadMine()}
@@ -1531,9 +1544,9 @@ function freshS(){S=JSON.parse(JSON.stringify(DEF));if(media){try{URL.revokeObje
 function startNew(occ){askKeep(()=>startNew_(occ))}
 function startNew_(occ){freshS();const pool=TPL.map((x,i)=>[x,i]).filter(([x])=>homeVisible(x)&&(!occ||(x.occ||[]).includes(occ)));
  const r=x=>{const k=FEAT.indexOf(x.id);return k<0?999:k},so=x=>(x.style||[]).includes('solid')?1:0;const pr=x=>occ&&(x.occ||[])[0]===occ?0:1,ph=x=>tplBg(x)<PHOTOS.length?0:1;pool.sort((a,b)=>so(a[0])-so(b[0])||ph(a[0])-ph(b[0])||pr(a[0])-pr(b[0])||r(a[0])-r(b[0])||a[1]-b[1]);
- S.fr='none';if(pool.length){applyTpl(pool[0][1]);const _t=pool[0][0];S.font=_t.font??S.font;S.tc=_t.tc??S.tc;S.sh=_t.sh??S.sh}else{Object.assign(S,{bg:CI,cc:'#ffffff',tc:4,font:1,sh:'none',fx:'none',tpl:-1,liveBg:null,bgm:'none',bgmSet:true})}S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)}
+ S.fr='none';if(pool.length){applyTpl(pool[0][1]);const _t=pool[0][0];S.font=_t.font??S.font;S.tc=_t.tc??S.tc;S.sh=_t.sh??S.sh}else{Object.assign(S,{bg:CI,cc:'#ffffff',tc:4,font:1,sh:'none',fx:'none',tpl:-1,liveBg:null,bgm:'none',bgmSet:true})}S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=12;step=1;tool='bg';ccSet();save();renderTools();show(0)}
 function resumeDraft(k){const d=getDrafts()[k];if(!d)return;if(S.did&&S.did===d.did){tool=null;renderTools();return show(0)}askKeep(()=>resumeDraft_(d))}
-function resumeDraft_(d){freshS();S=Object.assign(S,migrateBgIndex(JSON.parse(JSON.stringify(d))));if(!S.did)S.did=Date.now().toString(36);delete S.savedAt;if(!BG[S.bg])S.bg=0;ccSet();if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;tool=null;save();renderTools();show(0)}
+function resumeDraft_(d){freshS();S=Object.assign(S,migrateBgIndex(JSON.parse(JSON.stringify(d))));if(!S.did)S.did=Date.now().toString(36);delete S.savedAt;if(!BG[S.bg])S.bg=0;ccSet();if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;step=2;tool=null;save();renderTools();show(0)}
 let homeTab='home',homeCat='all',homeOnlyFav=false,homeLimit=24,homeFav=new Set();
 try{const f=JSON.parse(ls('nw_home_fav')||'[]');if(Array.isArray(f))homeFav=new Set(f.filter(x=>typeof x==='string'))}catch(_){}
 const HOME_NAV=[['home','홈','home'],['templates','템플릿','cards'],['mine','내 초대장','plusbox'],['my','마이페이지','user']];
@@ -1562,7 +1575,7 @@ function homeGallery(){const priority=HOME_FEATURE(),rank=t=>{const n=priority.i
  const selected=HOME_CATS.find(([id])=>id===homeCat);
  return `<section class="library-templates"><div class="home-section"><h2 class="home-heading" id="ps-h">템플릿</h2><button type="button" data-favs-only aria-pressed="${homeOnlyFav}">${homeIcon('heart')} 찜한 디자인</button></div><div class="home-cats library-cats" aria-label="모임 종류">${HOME_CATS.filter(([id])=>!TPL.length||homeCatCount(id)>0||homeCat===id).map(([id,n,k])=>`<button type="button" data-home-cat="${id}" aria-pressed="${homeCat===id}">${homeIcon(k)}<span>${n}</span></button>`).join('')}</div><div class="library-filter"><button type="button" data-home-cat="all" aria-pressed="${homeCat==='all'}">전체 보기</button><span>${selected?selected[1]+' · 추천부터':'전체 · 추천부터'}</span></div><div class="home-grid">${cards}</div>${!list.length?`<div class="library-empty"><span aria-hidden="true">${homeIcon(homeOnlyFav?'heart':'cards')}</span><strong>${homeOnlyFav?'찜한 디자인이 없어요':'아직 등록된 템플릿이 없어요'}</strong><p>${homeOnlyFav?'마음에 드는 디자인에 하트를 눌러 보세요.':'빈 초대장에 원하는 사진과 문구를 넣어 보세요.'}</p></div>`:''}${list.length>homeLimit?'<button type="button" class="home-more" data-home-more>더 보기</button>':''}<button type="button" class="home-blank" data-blank><span>＋</span> 빈 초대장으로 시작하기</button></section>`;
 }
-function startHomeTemplate(i){if(i>=0&&(!TPL[i]||!homeVisible(TPL[i])))return;askKeep(()=>{freshS();S.stk=[];S.fr='none';S.fx='none';S.bgm='none';S.bgmSet=true;S.occ='';if(i>=0){const t=TPL[i];S.bgmSet=false;applyTpl(i);S.font=t.font??S.font;S.tc=t.tc??S.tc;S.sh=t.sh??S.sh;S.occ=(t.occ||[])[0]||'';if(homeCat!=='all'&&(t.occ||[]).includes(homeCat))S.occ=homeCat}else{S.bg=CI;S.cc='#ffffff';S.tc=4;S.font=1;S.sh='none';S.tpl=-1;S.touched=true}fOcc=S.occ;fSty='';q='';shown=12;tool=null;ccSet();save();renderTools();show(0)})}
+function startHomeTemplate(i){if(i>=0&&(!TPL[i]||!homeVisible(TPL[i])))return;askKeep(()=>{freshS();S.stk=[];S.fr='none';S.fx='none';S.bgm='none';S.bgmSet=true;S.occ='';if(i>=0){const t=TPL[i];S.bgmSet=false;applyTpl(i);S.font=t.font??S.font;S.tc=t.tc??S.tc;S.sh=t.sh??S.sh;S.occ=(t.occ||[])[0]||'';if(homeCat!=='all'&&(t.occ||[]).includes(homeCat))S.occ=homeCat}else{S.bg=CI;S.cc='#ffffff';S.tc=4;S.font=1;S.sh='none';S.tpl=-1;S.touched=true}fOcc=S.occ;fSty='';q='';shown=12;step=i>=0?2:1;tool=i>=0?null:'bg';ccSet();save();renderTools();show(0)})}
 function mineTitle(d){return String(d.title||'').trim()||(Object.hasOwn(OCC_T,d.occ)?OCC_T[d.occ]:'제목 없는 초대장')}
 function mineThumb(d,remote=false){
  const live=liveById(d.liveBg),poster=live&&typeof live.poster==='string'&&/^video\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(live.poster)?live.poster:'';
@@ -1584,7 +1597,7 @@ function renderStart(){
  $('#ps').dataset.homeLayout=homeTab==='home'?(showCurrent?'resume':'spacious'):homeTab;
  $('#homehero').innerHTML=homeTab==='home'?'<div class="home-hero editorial"><p class="home-kicker">GGOMO &nbsp;·&nbsp; INVITATION</p><h2 id="ps-h">초대장은<br><span>차분하게, 선명하게.</span></h2><p class="home-sub">추천 템플릿에서 고르고, 제목과 날짜만 넣으면 완성돼요.</p></div>':homeTab==='mine'?'<h2 class="home-heading" id="ps-h">내 초대장</h2>':'';
  $('#stcont').innerHTML=showCurrent?`<div class="cont"><div class="cont-pv"><div class="poster" id="pst0"></div></div><div class="cont-tx"><p class="t-cap">작성 중인 초대장${isSaved()?' · 저장됨':' · 저장 안 됨'}</p><p class="cont-t">${nm(S)}</p><button class="cta" type="button" id="resume">이어서 꾸미기</button></div></div>`:'';
- if(showCurrent){poster($('#pst0'),0);$('#resume').onclick=()=>{tool=null;renderTools();show(0)}}
+ if(showCurrent){poster($('#pst0'),0);$('#resume').onclick=()=>{step=2;tool=null;renderTools();show(0)}}
  $('#stmine').innerHTML=homeTab==='mine'&&!MINE.length&&!drafts.length&&!showCurrent?`<div class="library-empty mine-empty"><span aria-hidden="true">${homeIcon('mail')}</span><strong>아직 만든 초대장이 없어요</strong><p>첫 모임을 위한 초대장을 만들어 보세요.</p><button type="button" class="cta" data-home-page="home">새 초대장 만들기</button></div>`:'';
  const mine=MINE.length?`<details class="stfold" data-fold="mine" open><summary><span>공유한 초대장 <small>${MINE.length}개</small></span>${ic('chev',18)}</summary>${AUTH.user?'':`<p class="t-cap lgcap">이 기기에서 공유한 초대장이에요. <button type="button" class="lnk" data-login style="min-height:0;padding:0;font-size:inherit">로그인</button>하면 다른 기기에서도 볼 수 있어요.</p>`}${MINE.map((p,k)=>mineCard(safePartyData(p.data),k,true,!!p.moderated)).join('')}</details>`:'';
 
@@ -2027,6 +2040,30 @@ body.toolopen #p0.on>.tools button{min-height:52px;font-size:11.5px;padding:5px 
  .tools button{font-size:11px}
  .recrow .rec{font-size:12px}
 }
+</style>
+
+<style id="stepcss">
+/* ===== 스텝 흐름: 1 배경 → 2 꾸미기 → 3 공유 ===== */
+.stepbar{display:flex;align-items:center;gap:4px;margin:2px 0 10px}
+.stepbar button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 2px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--sub);font:700 13px/1.15 var(--sys);white-space:nowrap}
+.stepbar button b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--sub);font-size:12px;flex:none}
+.stepbar button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.stepbar button.on b{background:var(--bg);color:var(--ink)}
+.stepbar i{font-style:normal;color:var(--sub);flex:none}
+.stepnav{position:sticky;bottom:0;z-index:26;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:12px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:light-dark(rgba(247,242,233,.94),rgba(23,21,18,.94));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.stepbtn{min-height:52px;padding:0 18px;border-radius:16px;font:800 15px/1 var(--sys);cursor:pointer}
+.stepbtn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.stepbtn.main{background:var(--ink);border:1px solid var(--ink);color:var(--bg)}
+/* 스텝1: 도구 2개 크게, 랜덤 행 표시 / 스텝2: 도구 4개, 랜덤 숨김(되돌리기만) */
+#tools[data-step="1"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tools[data-step="2"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-step="2"] #p0 .recrow #recbtn{display:none}
+body[data-step="2"] #p0 .recrow{justify-content:space-between}
+/* 스텝1 패널 열림: 포스터는 미리보기로 조금 작게, 그리드 넓게 */
+body[data-step="1"].toolopen #p0.on>.stage>.poster{width:min(72%,calc(34dvh * .8),440px)}
+/* 스텝2 패널 열림: 포스터 크게 유지 */
+body[data-step="2"].toolopen #p0.on>.stage>.poster{width:min(94%,calc(44dvh * .8),440px)}
+@media(max-width:360px){.stepbar button{font-size:12px;gap:4px}.stepbar button b{width:18px;height:18px}.stepbtn{padding:0 12px;font-size:14px}}
 </style>
 </body>
 </html>
