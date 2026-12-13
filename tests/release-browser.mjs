@@ -193,6 +193,7 @@ try{
  await pub.route('**/*',async route=>{
   const u=route.request().url();
   if(u===base+'config.js')return route.fulfill({contentType:'text/javascript',body:'window.NOLLEWA_CFG={url:"'+testApi+'",key:"test-key"};'});
+  if(u===testApi+'/auth/v1/settings')return route.fulfill({json:{external:{kakao:false}}});
   if(u.startsWith(testApi+'/rest/v1/')){
    const fn=u.split('/').pop();
    if(fn==='create_party'){payload=route.request().postDataJSON().p_data;return route.fulfill({json:{id:'optional-test',token:'mock-token'}})}
@@ -204,7 +205,7 @@ try{
   return route.abort();
  });
  const pp=await pub.newPage();const pe=[];pp.on('pageerror',e=>pe.push(String(e)));
- await pp.goto(base);await pp.locator('[data-occ-new="xmas"]').click();await pp.locator('#p0 [data-go="1"]').click();await pp.locator('#pvgo').click();await pp.locator('#p3.on').waitFor({timeout:20000});
+ await pp.goto(base);await pp.waitForFunction(()=>document.documentElement.classList.contains('nokakao'));await pp.locator('[data-occ-new="xmas"]').click();await pp.locator('#p0 [data-go="1"]').click();await pp.locator('#pvgo').click();await pp.locator('#p3.on').waitFor({timeout:20000});
  if(!payload||['title','date','time','place','addr','host','msg'].some(k=>payload[k]))throw Error('Empty information publish failed');
  await pp.goto(base+'?i=optional-test');await pp.locator('#p1.on').waitFor();
  if(await pp.locator('#pst2 h2,#pst2 .meta,#info > div').count()||await pp.locator('#report-party').count()!==1)throw Error('Empty guest invitation or reporting broken');
