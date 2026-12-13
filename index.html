@@ -2103,5 +2103,25 @@ body[data-step="1"] #tools button{min-height:48px}
 .home-pop-card span{min-height:2.6em}
 @media(max-width:360px){.tp .tpname{font-size:11px;padding:14px 4px 6px}}
 </style>
+
+<style id="step2-scroll-fix-20261213">
+/* 스텝2 꾸미기: 포스터 높이가 도구 탭/하단 바를 밀어내 잘리던 문제 수정.
+   원인: 포스터 높이가 100dvh-190px 기준이라 스텝바+되돌리기+도구+하단 바(약 340px)를
+   반영 못 했고, #p0가 overflow:hidden 고정 높이라 넘친 도구 탭이 잘렸음. */
+#p0.on{height:calc(100dvh - 56px)}
+#p0.on>.stepbar,#p0.on>.recrow,#p0.on>.tools,#p0.on>.stepnav{flex-shrink:0}
+#p0.on>.stage{flex:1 1 auto;min-height:0;container-type:size}
+/* 패널 닫힘: 남은 공간(stage) 높이에 맞춰 포스터 크기 결정 */
+body[data-step="2"]:not(.toolopen) #p0.on>.stage>.poster{width:min(100%,calc((100dvh - 350px) * .8),440px);width:min(100cqw,calc(100cqh * .8),440px)}
+/* 패널 열림: 포스터를 줄여 패널 스크롤 공간 확보 */
+body[data-step="2"].toolopen #p0.on>.stage{flex:0 0 auto}
+body[data-step="2"].toolopen #p0.on>.stage>.poster{width:min(94%,calc(40dvh * .8),440px)}
+body.toolopen #p0.on>#opts{flex:1 1 0;min-height:96px;overflow-y:auto}
+/* 하단 이전/다음 바는 흐름 맨 아래 고정, 위 요소와 겹치지 않게 */
+#p0.on>.stepnav{margin-top:auto}
+@media(max-height:600px){
+ body[data-step="2"].toolopen #p0.on>.stage>.poster{width:min(88%,calc(34dvh * .8))}
+}
+</style>
 </body>
 </html>
