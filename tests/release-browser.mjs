@@ -105,10 +105,10 @@ try{
  const christmas=await newPage(390,844,1),cp=christmas.page;
  const catalog=JSON.parse(readFileSync('templates.json','utf8'));
  const xmasAll=catalog.templates.filter(t=>t.occ.includes('xmas')),xmas=xmasAll.filter(t=>/^xmas_full_\d{2}$/.test(t.bg));
- if(xmas.length!==38||xmas.some(t=>t.color)||xmasAll.some(t=>!/^xmas_full_\d{2}$|^cc0_(?:xmas|newyear)_\d{2}$/.test(t.bg)||t.color))throw Error('Christmas catalog contains invalid background');
+ if(xmas.length!==38||xmas.some(t=>t.color)||xmasAll.some(t=>!/^xmas_full_\d{2}$|^cc0_(?:christmas|newyear)_\d{2}$/.test(t.bg)||t.color))throw Error('Christmas catalog contains invalid background');
  if(catalog.photos.filter(p=>p.legacy).length!==38||new Set(xmas.map(t=>t.bg)).size!==38)throw Error('Christmas photo replacement mapping invalid');
  const clipsAll=catalog.videos.filter(t=>t.occ.includes('xmas')),clips=clipsAll.filter(t=>/^video\/xmas_full_live_\d{2}\.mp4$/.test(t.file));
- if(clips.length!==7||clipsAll.some(t=>!/^video\/(?:xmas_full_live|cc0_(?:xmas|newyear)_live)_\d{2}\.mp4$/.test(t.file)))throw Error('Christmas live background catalog invalid');
+ if(clips.length!==7||clipsAll.some(t=>!/^video\/(?:xmas_full_live|cc0_(?:christmas|newyear)_live)_\d{2}\.mp4$/.test(t.file)))throw Error('Christmas live background catalog invalid');
  await cp.locator('[data-occ-new="xmas"]').click();
  await cp.locator('#tools [data-t="bg"]').click();
  if(!(await cp.locator('#tcount').textContent()).includes(xmasAll.length+'개'))throw Error('Christmas editor photo count mismatch');
@@ -126,7 +126,7 @@ try{
  await cp.screenshot({path:'release-artifacts/christmas-full-live.png',animations:'disabled'});
  if(christmas.errors.length)throw Error(christmas.errors.join('\n'));
  await christmas.ctx.close();
- console.log('Christmas 38 photos and 7 live catalog, all photos dimensions, actual MP4/WebM full bleed verified');
+ console.log('Christmas expanded catalog, original 38 photos and 7 live backgrounds, image dimensions and actual video full bleed verified');
  const vid=await newPage(390,844,1), vp=vid.page;
  const sampleVideo=Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAIvEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEjTbuMU6uEHFO7a1OsggIZ7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDNXQYxMYXZmNjEuNy4xMDNEiYhAgsAAAAAAABZUrmvIrgEAAAAAAAA/14EBc8WI9SSqDa2c+wScgQAitZyDdW5kiIEAhoVWX1ZQOIOBASPjg4QL68IA4JCwgSC6gSiagQJVsIRVuYEBElTDZ/tzc59jwIBnyJlFo4dFTkNPREVSRIeMTGF2ZjYxLjcuMTAzc3PWY8CLY8WI9SSqDa2c+wRnyKFFo4dFTkNPREVSRIeUTGF2YzYxLjE5LjEwMSBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAwLjYwMDAwMDAwMAAfQ7Z18eeBAKO+gQAAgDADAJ0BKiAAKAAARwiFhYiFhIgCAgJ1qgP4A/oCB8bwKnBA/v7A6//xID6sdf/Ehf/pb3WTof/0pACjlYEAyACxAQAFEKwAGAAYWC/0AAiIAKOVgQGQALEBAAUQrAAYABhYL/QACIgAHFO7a5G7j7OBALeK94EB8YIBo/CBAw==','base64');
  await vp.route(base+'templates.json',route=>{const j=JSON.parse(readFileSync('templates.json','utf8'));j.videos=[{id:'qa-video',n:'QA video',file:'video/qa.webm'}];return route.fulfill({json:j})});
