@@ -547,7 +547,7 @@ COLORS.push(
  {n:'라일락 체크',a:'#ff3d6e',sv:()=>SV(`<pattern id="p" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#fff"/><rect width="25" height="25" fill="#e2d1ff"/><rect x="25" y="25" width="25" height="25" fill="#e2d1ff"/></pattern>`,`<rect width="400" height="500" fill="url(#p)"/>`)},
  {n:'오렌지 레트로',a:'#fff3b0',sv:()=>SV('',`<rect width="400" height="500" fill="#ff8a3d"/>${rays('#ff8a3d','#ffa766',200,520)}<rect y="380" width="400" height="120" fill="#fff1dc"/><rect y="372" width="400" height="10" fill="#ff5a3c"/>`)},
  {n:'하늘 땡땡이',a:'#ff3d6e',sv:()=>SV(`<pattern id="d" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#e3f1ff"/><circle cx="16" cy="16" r="4" fill="#8cc4ff"/></pattern>`,`<rect width="400" height="500" fill="url(#d)"/>`)});
-let FEAT=[],PHOTOS=[],VIDEOS=[],TPL=[],OCCS=[],STYS=[],BG=[],URL_=[],fOcc='',fSty='',q='',shown=12;
+let FEAT=[],PHOTOS=[],VIDEOS=[],TPL=[],OCCS=[],STYS=[],BG=[],URL_=[],fOcc='',fSty='',q='',shown=15;
 const LEGACY_PHOTOS=["champagne","champagne2","champagne3","fireplace","fireplace2","fireplace3","rooftop","rooftop2","rooftop3","fireworks","fireworks2","fireworks3","garden","garden2","garden3","disco","disco2","disco3","snow","snow2","snow3","birthday","birthday2","birthday3","pop","pop2","pop3","balloons","balloons2","balloons3","beach","beach2","neonbar","neonbar2","pocha","pocha2","housewarming","housewarming2","movie","movie2","envelope","roses","ribbon","navygold","pastel","shadow","arch","watercolor","linen","xmas_pattern","bunny_pattern","meadow","pastel_balloons","xmas_wreath","bunny_card","party_frame","xmas_kitten","snowman","santa_wc","polarbear","xmas_wc","xmas_letter","nisse","tree_min","xmas26_16","xmas26_17","xmas26_18","xmas26_19","xmas26_20","xmas26_21","xmas26_22","xmas26_23","xmas26_24","xmas26_25","xmas26_26","xmas26_28","xmas26_29","xmas26_30","xmas26_31","xmas26_32","xmas26_33","xmas26_34","xmas26_35","xmas26_36","xmas26_37","xmas26_38"];
 const LEGACY_TPL_IDS=["t001","t002","t003","t004","t005","t006","t007","t008","t009","t010","t011","t012","t013","t014","t015","t016","t017","t018","t019","t020","t021","t022","t023","t024","t025","t026","t027","t028","t029","t030","t031","t032","t033","t034","t035","t036","t037","t038","t039","t040","t041","t042","t043","t044","t045","t046","t047","t048","t049","t050","t051","t052","t053","t054","t055","t056","t057","t058","t059","t060","t061","t062","t063","t064","t065","t066","t067","t068","t069","t070","t071","t072","t073","t074","t075","t076","t077","t078","t079","t080","t081","t082","t083","t084","t085","t086","t087","t088","t089","t090","t091","t092","t093","t094","t095","t096","t097","t098","t099","t100"];
 const liveById=id=>VIDEOS.find(v=>v.id===id)||null;
@@ -997,7 +997,7 @@ function _renderOpts(){const o=$('#opts');let h='';document.body.classList.toggl
  +`<h4>글자 가독성</h4><div class="chips"><button data-ovl="1" aria-pressed="${S.ovl!==false}">어둡게 오버레이</button><button data-ovl="0" aria-pressed="${S.ovl===false}">오버레이 끄기</button></div><h4>한글 밈 · 누르면 붙어요</h4><div class="tags">${TAGS_K.map(pv).join('')}</div><h4>영어 파티 문구</h4><div class="tags">${TAGS_E.map(pv).join('')}</div><button type="button" class="cta ghost" id="addtxt" style="margin-top:12px">＋ 문구 추가 <small style="font-family:inherit;font-size:13px">누르면 바로 입력</small></button><p class="mini" style="margin:6px 0 0">포스터의 문구를 한 번 더 누르면 내용을 고칠 수 있어요. 입력 중에는 오른쪽 위 ‘완료’ 버튼으로 마칠 수 있어요.</p>`}
  else h=`<label class="f" for="i_title" style="margin-top:0">파티 이름</label><input id="i_title" maxlength="24" value="${esc(S.title)}"><div class="row2"><div><label class="f" for="i_date">날짜</label><input id="i_date" type="date" value="${esc(S.date)}"></div><div><label class="f" for="i_time">시간</label><input id="i_time" type="time" value="${esc(S.time)}"></div></div><label class="f" for="i_place">장소 (초대받은 사람에게만 보여요)</label><input id="i_place" maxlength="60" value="${esc(S.place)}"><label class="f" for="i_host">주최자</label><input id="i_host" maxlength="10" value="${esc(S.host)}"><label class="f" for="i_msg">한마디</label><textarea id="i_msg" maxlength="120">${esc(S.msg)}</textarea>`;
  const tn=(TOOLS.find(x=>x[0]===tool)||[])[1]||'';setTimeout(()=>tool==='fx'&&mountCv(o),0);o.innerHTML=`<div class="opth"><b>${tn}</b><button type="button" class="optx" aria-label="${tn} 도구 닫기">${ic('x',20)}</button></div>`+(ADM?`<div class="admbar">🛠 관리자 모드 · 숨긴 항목 ${new Set([...HIDE,...HIDE_SRV]).size}개 · ${AUTH.token?'✕ 누르면 모두에게 바로 적용':'⚠ 카카오 로그인해야 모두에게 적용돼요'}${HLOG.length?' <button type="button" data-adm="undo">방금 것 되돌리기</button>':''}</div>`:'')+h;hideScan(o);foldify(o);o.querySelector('.optx').addEventListener('click',()=>{const k=tool;tool=null;renderTools();const tb=$(`#tools [data-t="${k}"]`);tb&&tb.focus()});
- if(tool==='bg'){renderTplGrid();const tq=$('#tplq');tq&&tq.addEventListener('input',e=>{q=e.target.value.trim();shown=12;renderTplGrid()});$('#bgVideoFile').addEventListener('change',e=>{if(e.target.files[0])addVideoBackground(e.target.files[0])})}
+ if(tool==='bg'){renderTplGrid();const tq=$('#tplq');tq&&tq.addEventListener('input',e=>{q=e.target.value.trim();shown=15;renderTplGrid()});$('#bgVideoFile').addEventListener('change',e=>{if(e.target.files[0])addVideoBackground(e.target.files[0])})}
  if(tool==='info')['title','date','time','place','host','msg'].forEach(k=>$('#i_'+k).addEventListener('input',e=>{S[k]=e.target.value;P()}));
  if(tool==='ph'){['#ph','#vd'].forEach(id=>$(id).addEventListener('change',e=>setMedia(e.target.files[0])));if(media&&!liveById(S.liveBg))[['rz','z'],['rx','px'],['ry','py']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{S[k]=+e.target.value;if(k==='z')$('#rzo').textContent=Math.round(S.z*100)+'%';P()}))}
  if(tool==='bg'){const cc=$('#cc');cc.addEventListener('input',e=>{S.liveBg=null;S.cc=e.target.value;ccSet();S.bg=CI;$('#ccb').style.background=S.cc;cc.closest('.cc').setAttribute('aria-pressed','true');document.querySelectorAll('.sw[data-bg]').forEach(b=>b.setAttribute('aria-pressed','false'));P()});cc.addEventListener('click',()=>pushUndo());cc.addEventListener('change',()=>{save();updSave()});
@@ -1005,7 +1005,7 @@ function _renderOpts(){const o=$('#opts');let h='';document.body.classList.toggl
  if(tool==='tag')$('#addtxt').addEventListener('click',()=>{addStk({k:'t',v:'',bx:tp.bx,c:tp.c,f:tp.f,s:.14,x:.5,y:.45,r:0});editStk(S.stk.length-1)});
  const ssz=$('#stksize');if(ssz){ssz.addEventListener('pointerdown',()=>pushUndo());ssz.addEventListener('focus',()=>pushUndo());ssz.addEventListener('input',e=>{const t=sel!==null?S.stk[sel]:null;if(!t)return;t.s=+e.target.value/100;const o=$('#stksizeo');if(o)o.textContent=e.target.value+'%';poster($('#pst'),1);save();updSave()})}
 }
-function tcard(t,i){return `<button class="tp" data-tpl="${i}" aria-pressed="${S.tpl===i}" aria-label="${esc(t.n)}"><b style="background-image:url('${URL_[tplBg(t)]}')">${(t.stk||[]).map(k=>k.k==='e'?`<span class="ms" style="left:${k.x*100}%;top:${k.y*100}%;font-size:${k.s*100}cqw;rotate:${k.r}deg">${esc(k.v)}</span>`:`<span class="ms mt" style="left:${k.x*100}%;top:${k.y*100}%;font-size:${k.s*33}cqw;rotate:${k.r}deg;${tagCss(k)}">${esc(k.v)}</span>`).join('')}</b></button>`}
+function tcard(t,i){return `<button class="tp" data-tpl="${i}" aria-pressed="${S.tpl===i}" aria-label="${esc(t.n)}"><b style="background-image:url('${URL_[tplBg(t)]}')"><span class="tpname">${esc(t.n)}</span>${(t.stk||[]).map(k=>k.k==='e'?`<span class="ms" style="left:${k.x*100}%;top:${k.y*100}%;font-size:${k.s*100}cqw;rotate:${k.r}deg">${esc(k.v)}</span>`:`<span class="ms mt" style="left:${k.x*100}%;top:${k.y*100}%;font-size:${k.s*33}cqw;rotate:${k.r}deg;${tagCss(k)}">${esc(k.v)}</span>`).join('')}</b></button>`}
 function videoBackgrounds(){const items=VIDEOS.filter(v=>(ADM||!hid('video:'+v.id))&&(!fOcc||!Array.isArray(v.occ)||!v.occ.length||v.occ.includes(fOcc))&&(!fSty||!Array.isArray(v.style)||!v.style.length||v.style.includes(fSty)));return `<div class="video-bg-tools"><p class="mini">실제 동영상이 반복 재생되는 배경이에요.</p><div class="video-list">${items.map(v=>{const poster=typeof v.poster==='string'&&/^video\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(v.poster)?v.poster:'';return `<button type="button" class="video-tile" data-video-bg="${esc(v.id)}" aria-pressed="${S.liveBg===v.id}" aria-label="${esc(v.n)} 영상 배경"><span class="video-thumb" ${poster?`style="background-image:url('${poster}')"`:''}>▶</span><span>${esc(v.n)}</span></button>`}).join('')}</div>${items.length?'':`<p class="mini">${VIDEOS.length?'조건에 맞는 라이브 배경이 없어요.':'등록된 라이브 배경은 아직 없어요.'} 원하는 영상을 직접 넣어 보세요.</p>`}<label class="video-upload"><span>＋ 내 영상으로 만들기</span><input type="file" id="bgVideoFile" accept="video/mp4,video/webm,video/quicktime,video/*" aria-label="라이브 배경 파일 선택"></label><p class="mini">최대 30MB · 공유할 때 업로드돼요.</p></div>`}
 async function addVideoBackground(file){if(!file||!/^video\//.test(file.type)){toastMsg('동영상 파일을 선택해 주세요');return false}if(file.size>30*1024*1024){toastMsg('영상은 30MB 이하만 사용할 수 있어요');return false}
  const u=URL.createObjectURL(file),v=document.createElement('video');v.preload='metadata';v.src=u;let ok=false;try{ok=await new Promise(resolve=>{let timer=setTimeout(()=>resolve(false),5000);v.onloadedmetadata=()=>{clearTimeout(timer);resolve(v.videoWidth>0&&v.videoHeight>0)};v.onerror=()=>{clearTimeout(timer);resolve(false)}})}finally{v.removeAttribute('src');v.load();URL.revokeObjectURL(u)}if(!ok){toastMsg('재생할 수 없는 영상이에요. 다른 파일을 선택해 주세요.');return false}S.mm='full';await setMedia(file);S.fit='cover';P();renderTools();return true}
@@ -1016,7 +1016,7 @@ function renderTplGrid(){let list=TPL.map((t,i)=>[t,i]).filter(([t])=>match(t)&&
  if(fSty!=='solid'){const so=t=>(t.style||[]).includes('solid')?1:0;list.sort((a,b)=>so(a[0])-so(b[0]))}
  const lab=[fOcc&&occN(fOcc),fSty&&styN(fSty)].filter(Boolean).join(' · ')||'전체';
  $('#tcount').textContent=lab==='전체'?'추천 템플릿부터 보여드려요':lab+' 추천부터 보여드려요';
- $('#tgrid').innerHTML=list.slice(0,shown).map(([t,i])=>tcard(t,i)).join('')||'<p class="mini">조건에 맞는 템플릿이 없어요. 필터를 바꿔 보세요.</p>';
+ $('#tgrid').innerHTML='<button type="button" class="tp tp-photo" data-gophoto="1" aria-label="내 사진으로 시작"><b><span class="tp-photo-ic">＋</span><span class="tpname">내 사진</span></b></button>'+list.slice(0,shown).map(([t,i])=>tcard(t,i)).join('')||'<p class="mini">조건에 맞는 템플릿이 없어요. 필터를 바꿔 보세요.</p>';
  if(list.length>shown)$('#tgrid').insertAdjacentHTML('beforeend',`<button class="more" data-more="1">더 보기<br>${list.length-shown}개</button>`);$('#tmore').innerHTML='';hideScan($('#tgrid'))}
 function openSheet(kind){const sh=$('#sheet');let h='';
  if(kind==='occ'){const rows=OCCS.map(o=>[o,TPL.filter(x=>isPhotoTemplate(x)&&homeVisible(x)&&(x.occ||[]).includes(o.id)).length]).filter(([o,n])=>n||fOcc===o.id);
@@ -1090,9 +1090,10 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(d.stkpack!==undefined){stkPack=d.stkpack;Object.keys(FOLD).filter(k=>k.startsWith('stk|')).forEach(k=>delete FOLD[k]);renderOpts();$('#opts').scrollTop=0;return}
  if(d.bgm){if(bgmOn&&bgmOn!==d.bgm)bgmStop();S.bgm=d.bgm;S.bgmSet=1;save();updSave();return renderOpts()}
  if(d.videoBg)return selectVideoBackground(d.videoBg,b);
+ if(d.gophoto){tool='ph';renderTools();return}
  if(d.sheet)return openSheet(d.sheet);
- if(d.resetf){fOcc='';fSty='';q='';shown=12;return renderOpts()}
- if(d.more){const g=$('#tgrid'),x=g.scrollLeft;shown+=12;renderTplGrid();g.scrollLeft=x;return}
+ if(d.resetf){fOcc='';fSty='';q='';shown=15;return renderOpts()}
+ if(d.more){const g=$('#tgrid'),x=g.scrollLeft;shown+=15;renderTplGrid();g.scrollLeft=x;return}
  if(d.export){const n=new Date(),ds=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
   const o=Object.assign({id:'t'+String(Math.max(100,...TPL.map(t=>Number(t.id.slice(1))||0))+1).padStart(3,'0'),n:'새 템플릿',occ:[fOcc||'drink'],style:[fSty||'photo']},S.bg<PHOTOS.length?{bg:PHOTOS[S.bg].f}:{color:BG[S.bg].n},{font:S.font,tc:S.tc,sh:S.sh,fr:S.fr,fx:S.fx,stk:S.stk.map(t=>Object.fromEntries(Object.entries(t).filter(([k])=>!k.startsWith('_')).map(([k,v])=>[k,typeof v==='number'?Math.round(v*1000)/1000:v]))),added:ds});
   const txt=JSON.stringify(o)+',',ta=$('#expo');ta.hidden=false;ta.value=txt;ta.select();try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='✅ 복사됨! templates.json에 붙여 넣으세요'},()=>{})}catch(_){}return}
@@ -1104,7 +1105,7 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  else if(d.rm){if(!media||liveById(S.liveBg))return;URL.revokeObjectURL(media.u);media=null}else return;
  P();renderOpts()});
 $('#shbg').addEventListener('click',closeSheet);
-$('#shb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.occ!==undefined){fOcc=b.dataset.occ;if(fSty&&!TPL.some(t=>hasSty(t,fSty)&&(!fOcc||(t.occ||[]).includes(fOcc))))fSty=''}else if(b.dataset.sty!==undefined)fSty=b.dataset.sty;else return;shown=12;closeSheet();renderOpts()});
+$('#shb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.occ!==undefined){fOcc=b.dataset.occ;if(fSty&&!TPL.some(t=>hasSty(t,fSty)&&(!fOcc||(t.occ||[]).includes(fOcc))))fSty=''}else if(b.dataset.sty!==undefined)fSty=b.dataset.sty;else return;shown=15;closeSheet();renderOpts()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.t;tool=tool===k?null:k;renderTools();if(tool){const o=$('#opts');requestAnimationFrame(()=>{const r=o.getBoundingClientRect();if(innerHeight<=480&&r.top>innerHeight-180)scrollBy({top:r.top-innerHeight+260,behavior:'smooth'});else window.scrollTo(0,0)})}});
 
@@ -1544,7 +1545,7 @@ function freshS(){S=JSON.parse(JSON.stringify(DEF));if(media){try{URL.revokeObje
 function startNew(occ){askKeep(()=>startNew_(occ))}
 function startNew_(occ){freshS();const pool=TPL.map((x,i)=>[x,i]).filter(([x])=>homeVisible(x)&&(!occ||(x.occ||[]).includes(occ)));
  const r=x=>{const k=FEAT.indexOf(x.id);return k<0?999:k},so=x=>(x.style||[]).includes('solid')?1:0;const pr=x=>occ&&(x.occ||[])[0]===occ?0:1,ph=x=>tplBg(x)<PHOTOS.length?0:1;pool.sort((a,b)=>so(a[0])-so(b[0])||ph(a[0])-ph(b[0])||pr(a[0])-pr(b[0])||r(a[0])-r(b[0])||a[1]-b[1]);
- S.fr='none';if(pool.length){applyTpl(pool[0][1]);const _t=pool[0][0];S.font=_t.font??S.font;S.tc=_t.tc??S.tc;S.sh=_t.sh??S.sh}else{Object.assign(S,{bg:CI,cc:'#ffffff',tc:4,font:1,sh:'none',fx:'none',tpl:-1,liveBg:null,bgm:'none',bgmSet:true})}S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=12;step=1;tool='bg';ccSet();save();renderTools();show(0)}
+ S.fr='none';if(pool.length){applyTpl(pool[0][1]);const _t=pool[0][0];S.font=_t.font??S.font;S.tc=_t.tc??S.tc;S.sh=_t.sh??S.sh}else{Object.assign(S,{bg:CI,cc:'#ffffff',tc:4,font:1,sh:'none',fx:'none',tpl:-1,liveBg:null,bgm:'none',bgmSet:true})}S.stk=[];S.occ=occ||'';fOcc=occ||'';fSty='';q='';shown=15;step=1;tool='bg';ccSet();save();renderTools();show(0)}
 function resumeDraft(k){const d=getDrafts()[k];if(!d)return;if(S.did&&S.did===d.did){tool=null;renderTools();return show(0)}askKeep(()=>resumeDraft_(d))}
 function resumeDraft_(d){freshS();S=Object.assign(S,migrateBgIndex(JSON.parse(JSON.stringify(d))));if(!S.did)S.did=Date.now().toString(36);delete S.savedAt;if(!BG[S.bg])S.bg=0;ccSet();if(ONLINE&&S.pid)me=ls('nw_me_'+S.pid)||null;step=2;tool=null;save();renderTools();show(0)}
 let homeTab='home',homeCat='all',homeOnlyFav=false,homeLimit=24,homeFav=new Set();
@@ -1571,11 +1572,11 @@ function homeCreate(){const cats=HOME_CREATE.filter(([id])=>!TPL.length||homeCat
  return `<section class="home-create" aria-labelledby="home-create-title">${pop.length?`<div class="home-section"><h2 class="home-heading" id="home-create-title">추천 템플릿</h2><span class="home-note">먼저 이 중에서</span></div><div class="home-pop">${pop.map(([t,i])=>`<button type="button" class="home-pop-card" data-home-tpl="${i}" aria-label="${esc(t.n)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,rgba(20,16,12,.55),transparent 55%),url('${URL_[tplBg(t)]}')"><span>${esc(t.n)}</span></button>`).join('')}</div>`:''}<h2 class="home-heading" style="margin:26px 0 6px">모임 종류로 찾기</h2><p class="mini" style="margin:0 0 12px">종류를 고르면 추천부터 보여드려요.</p><div class="home-create-grid">${cats.map(([id,n,k])=>`<button type="button" data-occ-new="${id}"><span class="cat-thumb" style="background-image:url('${thumb(id)}')" aria-hidden="true"></span><span class="cat-name">${n}</span></button>`).join('')}</div><button type="button" class="home-blank" data-blank><span aria-hidden="true">＋</span> 빈 초대장 · 내 사진으로 시작하기</button>${homeFav.size?`<button type="button" class="home-favlink" data-home-favs>♥ 찜한 디자인 모아보기</button>`:''}</section>`}
 function homeGallery(){const priority=HOME_FEATURE(),rank=t=>{const n=priority.indexOf(t.id);return n<0?999:n};
  const list=TPL.map((t,i)=>[t,i]).filter(([t])=>homeVisible(t)&&homeMatches(t)&&(!homeOnlyFav||homeFav.has(t.id))).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]);
- const cards=list.slice(0,homeLimit).map(([t,i])=>{const label=homeCat==='birthday'&&t.id!=='t030'?t.n:HOME_LABEL[t.id]||t.n,fav=homeFav.has(t.id);return `<article class="home-card"><button type="button" class="home-preview" data-home-tpl="${i}" aria-label="${esc(label)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,rgba(20,16,12,.55),transparent 50%),url('${URL_[tplBg(t)]}')"><span>${FEAT.includes(t.id)?'<em class="rec-badge">추천</em>':''}${esc(label)}</span></button><button type="button" class="home-fav" data-fav="${esc(t.id)}" aria-label="${esc(label)} 찜하기" aria-pressed="${fav}">${homeIcon('heart')}</button></article>`}).join('');
+ const cards=list.slice(0,homeLimit).map(([t,i])=>{const label=homeCat==='birthday'&&t.id!=='t030'?t.n:HOME_LABEL[t.id]||t.n,fav=homeFav.has(t.id);return `<article class="home-card"><button type="button" class="home-preview" data-home-tpl="${i}" aria-label="${esc(label)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,rgba(20,16,12,.55),transparent 50%),url('${URL_[tplBg(t)]}')"><span>${esc(label)}</span></button><button type="button" class="home-fav" data-fav="${esc(t.id)}" aria-label="${esc(label)} 찜하기" aria-pressed="${fav}">${homeIcon('heart')}</button></article>`}).join('');
  const selected=HOME_CATS.find(([id])=>id===homeCat);
  return `<section class="library-templates"><div class="home-section"><h2 class="home-heading" id="ps-h">템플릿</h2><button type="button" data-favs-only aria-pressed="${homeOnlyFav}">${homeIcon('heart')} 찜한 디자인</button></div><div class="home-cats library-cats" aria-label="모임 종류">${HOME_CATS.filter(([id])=>!TPL.length||homeCatCount(id)>0||homeCat===id).map(([id,n,k])=>`<button type="button" data-home-cat="${id}" aria-pressed="${homeCat===id}">${homeIcon(k)}<span>${n}</span></button>`).join('')}</div><div class="library-filter"><button type="button" data-home-cat="all" aria-pressed="${homeCat==='all'}">전체 보기</button><span>${selected?selected[1]+' · 추천부터':'전체 · 추천부터'}</span></div><div class="home-grid">${cards}</div>${!list.length?`<div class="library-empty"><span aria-hidden="true">${homeIcon(homeOnlyFav?'heart':'cards')}</span><strong>${homeOnlyFav?'찜한 디자인이 없어요':'아직 등록된 템플릿이 없어요'}</strong><p>${homeOnlyFav?'마음에 드는 디자인에 하트를 눌러 보세요.':'빈 초대장에 원하는 사진과 문구를 넣어 보세요.'}</p></div>`:''}${list.length>homeLimit?'<button type="button" class="home-more" data-home-more>더 보기</button>':''}<button type="button" class="home-blank" data-blank><span>＋</span> 빈 초대장으로 시작하기</button></section>`;
 }
-function startHomeTemplate(i){if(i>=0&&(!TPL[i]||!homeVisible(TPL[i])))return;askKeep(()=>{freshS();S.stk=[];S.fr='none';S.fx='none';S.bgm='none';S.bgmSet=true;S.occ='';if(i>=0){const t=TPL[i];S.bgmSet=false;applyTpl(i);S.font=t.font??S.font;S.tc=t.tc??S.tc;S.sh=t.sh??S.sh;S.occ=(t.occ||[])[0]||'';if(homeCat!=='all'&&(t.occ||[]).includes(homeCat))S.occ=homeCat}else{S.bg=CI;S.cc='#ffffff';S.tc=4;S.font=1;S.sh='none';S.tpl=-1;S.touched=true}fOcc=S.occ;fSty='';q='';shown=12;step=i>=0?2:1;tool=i>=0?null:'bg';ccSet();save();renderTools();show(0)})}
+function startHomeTemplate(i){if(i>=0&&(!TPL[i]||!homeVisible(TPL[i])))return;askKeep(()=>{freshS();S.stk=[];S.fr='none';S.fx='none';S.bgm='none';S.bgmSet=true;S.occ='';if(i>=0){const t=TPL[i];S.bgmSet=false;applyTpl(i);S.font=t.font??S.font;S.tc=t.tc??S.tc;S.sh=t.sh??S.sh;S.occ=(t.occ||[])[0]||'';if(homeCat!=='all'&&(t.occ||[]).includes(homeCat))S.occ=homeCat}else{S.bg=CI;S.cc='#ffffff';S.tc=4;S.font=1;S.sh='none';S.tpl=-1;S.touched=true}fOcc=S.occ;fSty='';q='';shown=15;step=i>=0?2:1;tool=i>=0?null:'bg';ccSet();save();renderTools();show(0)})}
 function mineTitle(d){return String(d.title||'').trim()||(Object.hasOwn(OCC_T,d.occ)?OCC_T[d.occ]:'제목 없는 초대장')}
 function mineThumb(d,remote=false){
  const live=liveById(d.liveBg),poster=live&&typeof live.poster==='string'&&/^video\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(live.poster)?live.poster:'';
@@ -2064,6 +2065,43 @@ body[data-step="1"].toolopen #p0.on>.stage>.poster{width:min(72%,calc(34dvh * .8
 /* 스텝2 패널 열림: 포스터 크게 유지 */
 body[data-step="2"].toolopen #p0.on>.stage>.poster{width:min(94%,calc(44dvh * .8),440px)}
 @media(max-width:360px){.stepbar button{font-size:12px;gap:4px}.stepbar button b{width:18px;height:18px}.stepbtn{padding:0 12px;font-size:14px}}
+</style>
+
+<style id="step1-grid-20261213">
+/* ===== 스텝1 배경 고르기: 큰 3열 그리드 전체 화면 ===== */
+/* 포스터는 작은 확인용 미리보기로 축소, 그리드가 화면 대부분 차지 */
+body[data-step="1"] #p0.on>.stage{flex:0 0 auto;padding:2px 0 4px}
+body[data-step="1"] #p0.on>.stage>.poster{width:min(30%,calc(15dvh * .8),120px)}
+body[data-step="1"]:not(.toolopen) #p0.on>.stage>.poster{width:min(72%,calc(34dvh * .8),440px)}
+body[data-step="1"] #p0.on>.recrow{margin:2px 0 0}
+body[data-step="1"] #p0.on>.recrow .rec{min-height:36px;font-size:12.5px}
+body[data-step="1"] #tools button{min-height:48px}
+/* 카테고리 칩 상단 고정 (패널 스크롤 안) */
+#opts[data-tool="bg"] .fchips{position:sticky;top:40px;z-index:3;background:var(--card);margin:0 -16px;padding:8px 16px 6px}
+#opts[data-tool="bg"] .tplq{margin-top:6px}
+/* 3열 큰 그리드 (템플릿 탭과 동일 크기감) */
+#opts .tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;padding:2px 0 10px}
+#opts .tpls .tp,#opts .tpls .more{width:auto;flex:none;min-width:0}
+#opts .tpls .more{aspect-ratio:4/5;border-radius:12px}
+/* 카드 이름: 한 줄 말줄임, 하단 그라데이션 위에 고정 */
+.tp b{position:relative}
+.tp .tpname{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 7px;background:linear-gradient(to top,rgba(20,16,12,.62),rgba(20,16,12,.18) 62%,transparent);color:#fff;font:700 12px/1.25 var(--sys);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.8);pointer-events:none}
+/* 선택 표시: 테두리 + 체크 배지 */
+.tp[aria-pressed=true]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.tp[aria-pressed=true] b::after{content:'✓';position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font:800 13px/22px var(--sys);text-align:center;z-index:2}
+/* 내 사진 첫 칸 */
+.tp-photo b{background:var(--brand2);border:2px dashed var(--brand);align-items:center;justify-content:center}
+.tp-photo .tp-photo-ic{font-size:30px;font-weight:300;color:var(--brand);line-height:1}
+.tp-photo .tpname{background:none;color:var(--brand);text-shadow:none}
+/* 라이브 배경도 3열 그리드, 이름 말줄임 */
+#opts .video-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}
+#opts .video-tile{flex:none;min-width:0}
+#opts .video-tile>span:last-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#opts .video-tile[aria-pressed=true]{border:2px solid var(--brand);box-shadow:0 0 0 1px var(--brand)}
+/* 템플릿 탭/홈 카드 이름: 두 줄까지, 고정 높이로 깨짐 방지 */
+.home-preview span,.home-pop-card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:none;min-height:2.5em;box-sizing:border-box;word-break:keep-all}
+.home-pop-card span{min-height:2.6em}
+@media(max-width:360px){.tp .tpname{font-size:11px;padding:14px 4px 6px}}
 </style>
 </body>
 </html>
