@@ -915,7 +915,7 @@ const IC={
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'};
 const ic=(k,s=22)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const TOOLS=[['bg','템플릿','tpl'],['ph','사진','ph'],['stk','스티커','stk'],['tag','문구','tag'],['fx','효과','fx'],['bgm','음악','bgm']];
+const TOOLS=[['bg','템플릿','tpl'],['ph','사진','ph'],['stk','스티커','stk'],['tag','제목·문구','tag'],['fx','효과','fx'],['bgm','음악','bgm']];
 const DDS=[{k:'tag',n:'🏷️ 쪽지'},{k:'circle',n:'⭕ 동그라미'},{k:'neon',n:'💡 네온'},{k:'ticket',n:'🎟️ 티켓'},{k:'big',n:'🔢 큰 숫자'},{k:'none',n:'숨기기'}];
 function renderTools(){renderRec();$('#tools').innerHTML=TOOLS.map(([k,n,i])=>`<button type="button" data-t="${k}" aria-pressed="${k===tool}" aria-controls="opts">${ic(i)}<span>${n}</span></button>`).join('');renderOpts()}
 const chips=(arr,key,cur,lab=x=>x.n)=>`<div class="chips">${arr.map((x,i)=>{const v=x.k??i;return `<button data-${key}="${v}" aria-pressed="${String(cur)===String(v)}">${lab(x)}</button>`}).join('')}</div>`;
@@ -1575,7 +1575,7 @@ function mineCard(d,k,remote=false,hidden=false){
 function renderStart(){
  const nm=s=>esc(String(s.title||'').trim()||'제목 없는 초대장'),drafts=getDrafts(),showCurrent=hasContent(S)&&(homeTab==='home'||homeTab==='mine');
  $('#ps').dataset.homeLayout=homeTab==='home'?(showCurrent?'resume':'spacious'):homeTab;
- $('#homehero').innerHTML=homeTab==='home'?'<div class="home-hero"><div><p class="home-kicker">초대장은 힙하게, 모임은 완벽하게</p><h2 id="ps-h">어떤 모임의<br><span>초대장을 만들까요?</span> 👀</h2></div><div class="home-envelope" aria-hidden="true"><i>♥</i><b></b><em>✦</em></div></div>':homeTab==='mine'?'<h2 class="home-heading" id="ps-h">내 초대장</h2>':'';
+ $('#homehero').innerHTML=homeTab==='home'?'<div class="home-hero"><div><p class="home-kicker">3분이면 완성 · 로그인 없이 시작</p><h2 id="ps-h">어떤 모임의<br><span>초대장을 만들까요?</span> 👀</h2></div><div class="home-envelope" aria-hidden="true"><i>♥</i><b></b><em>✦</em></div></div>':homeTab==='mine'?'<h2 class="home-heading" id="ps-h">내 초대장</h2>':'';
  $('#stcont').innerHTML=showCurrent?`<div class="cont"><div class="cont-pv"><div class="poster" id="pst0"></div></div><div class="cont-tx"><p class="t-cap">작성 중인 초대장${isSaved()?' · 저장됨':' · 저장 안 됨'}</p><p class="cont-t">${nm(S)}</p><button class="cta" type="button" id="resume">이어서 꾸미기</button></div></div>`:'';
  if(showCurrent){poster($('#pst0'),0);$('#resume').onclick=()=>{tool=null;renderTools();show(0)}}
  $('#stmine').innerHTML=homeTab==='mine'&&!MINE.length&&!drafts.length&&!showCurrent?`<div class="library-empty mine-empty"><span aria-hidden="true">${homeIcon('mail')}</span><strong>아직 만든 초대장이 없어요</strong><p>첫 모임을 위한 초대장을 만들어 보세요.</p><button type="button" class="cta" data-home-page="home">새 초대장 만들기</button></div>`:'';
@@ -1895,6 +1895,58 @@ body.toolopen #p0.on>.recrow{display:flex;align-items:center;justify-content:cen
 body.toolopen #p0.on>.tools button{min-height:54px;font-size:13px}
 #opts .sw.c span{white-space:nowrap;font-size:11px;line-height:15px;min-height:18px;height:auto;overflow:hidden;text-overflow:ellipsis}
 #opts .sw:not(.fxs)>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+</style>
+
+<style id="redesign-20261213">
+/* ===== 꼬모 리디자인 2026-12-13: 파스텔 라벤더 + 바이올렛·핑크 그라데이션, 타이포 중심 ===== */
+:root{--brand:#7c5cff;--brand2:light-dark(#efe9ff,#352a5e);--bg:light-dark(#faf8ff,#151022);--card:light-dark(#ffffff,#221a38);--ink:light-dark(#211a33,#f5f1ff);--sub:light-dark(#7a7194,#b7add4);--line:light-dark(#e9e2f7,#3a2f58);--grad:linear-gradient(120deg,#7c5cff,#ff5c9e)}
+body{background:radial-gradient(560px 380px at 88% -6%,light-dark(rgba(255,182,217,.5),rgba(124,92,255,.28)),transparent 62%),radial-gradient(520px 420px at -12% 22%,light-dark(rgba(196,181,253,.45),rgba(255,92,158,.16)),transparent 60%),var(--bg);background-attachment:fixed}
+.app{padding:0 16px 48px}
+.top{background:transparent;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo,.logo h1{color:var(--ink)}
+/* 홈 히어로: 타이포 중심 */
+#ps .home-hero{padding:18px 2px 20px;min-height:0}
+.home-kicker{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--brand2);color:var(--brand);font:750 12px/1.2 var(--sys);letter-spacing:.02em}
+.home-hero h2{margin-top:12px;font-size:clamp(27px,7.4vw,36px);line-height:1.18;letter-spacing:-1.6px;font-weight:850}
+.home-hero h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-heading{font-size:20px;letter-spacing:-.6px;font-weight:800}
+/* 카테고리 카드: 파스텔 + 큰 라운드 */
+.home-create-grid{gap:11px}
+.home-create-grid button{min-height:104px;border:0;border-radius:24px;font-size:16px;box-shadow:0 10px 24px -14px rgba(80,50,160,.35);transition:transform .15s ease}
+.home-create-grid button:active{transform:scale(.96)}
+.home-create-grid button small{font-size:12px;font-weight:650;opacity:.65}
+.home-blank{border-radius:20px;min-height:54px;font-weight:750}
+.home-pop-card,.home-card,.home-preview{border-radius:22px}
+.home-pop-card,.home-card{box-shadow:0 14px 30px -16px rgba(60,35,120,.45)}
+.home-cats button{border-radius:18px;border-color:transparent;box-shadow:0 6px 16px -10px rgba(80,50,160,.3)}
+.home-cats button[aria-pressed=true]{background:var(--grad);color:#fff}
+/* 하단 내비: 플로팅 글래스 */
+.home-nav{bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 24px),496px);border:1px solid var(--line);border-radius:26px;background:light-dark(rgba(255,255,255,.86),rgba(34,26,56,.88));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -18px rgba(60,35,120,.5);padding:6px}
+.home-nav button{border-radius:20px;min-height:52px}
+.home-nav button[aria-current=page]{background:var(--brand2)}
+/* CTA: 그라데이션 필 */
+.cta{background:var(--grad);border-radius:999px;box-shadow:0 14px 30px -12px rgba(150,80,220,.65);font-family:var(--sys);font-weight:850;letter-spacing:-.4px}
+.cta:active{transform:scale(.985)}
+.cta.ghost{background:var(--card);color:var(--brand);border:1.5px solid var(--line);box-shadow:none}
+/* 편집: 포스터 주인공, 도구는 필 */
+.poster{border-radius:28px;box-shadow:0 28px 56px -24px rgba(60,30,120,.55)}
+.tools{gap:7px;padding:4px 2px 6px;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools button{min-height:46px;padding:0 17px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;box-shadow:0 6px 16px -10px rgba(80,50,160,.35)}
+.tools button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts{border-radius:26px;border-color:transparent;box-shadow:0 18px 40px -22px rgba(60,35,120,.4);padding:16px}
+.rec{border-radius:999px}
+.dock{background:transparent;box-shadow:none}
+#pvdock{background:light-dark(rgba(255,255,255,.88),rgba(34,26,56,.9));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+/* 입력·칩·시트 */
+.opts input:not([type=range]):not([type=file]),textarea,.box input,.sel{border-radius:16px;border-color:var(--line);background:light-dark(#fbfaff,#1a1430)}
+.opts input:focus,textarea:focus,.box input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.chips button,.fchips button{border-radius:999px}
+.sh{border-radius:30px 30px 0 0}
+.box,.pvinfo{border-radius:24px;border-color:transparent;box-shadow:0 14px 34px -20px rgba(60,35,120,.4)}
+.cont{border-radius:26px}
+.mine-card{border-radius:22px}
+@media(prefers-reduced-motion:reduce){.home-create-grid button,.cta{transition:none}}
 </style>
 </body>
 </html>
