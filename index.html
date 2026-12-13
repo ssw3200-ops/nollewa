@@ -268,8 +268,8 @@ textarea{min-height:76px;resize:vertical}
 <section class="panel" id="p0" aria-label="초대장 꾸미기">
   <div class="seedbar" id="seedbar" hidden></div>
   <nav class="stepbar" id="stepbar" aria-label="만들기 단계"></nav>
-  <div class="stage"><div class="poster" id="pst"></div><nav class="rail" aria-label="빠른 메뉴"><button type="button" class="rail-share" data-rail="share"><i aria-hidden="true">↗</i><span>공유</span></button><button type="button" data-rail="bg"><i aria-hidden="true">🖼</i><span>배경</span></button><button type="button" data-rail="rand"><i aria-hidden="true">🔀</i><span>랜덤</span></button><button type="button" data-undo aria-label="되돌리기" disabled><i aria-hidden="true">↩</i><span>되돌리기</span></button><button type="button" data-redo aria-label="다시 실행" disabled><i aria-hidden="true">↪</i><span>다시</span></button></nav></div>
-  <div class="recrow"><button type="button" class="rec undo" data-undo aria-label="되돌리기" disabled>↩ 되돌리기</button><button type="button" class="rec" id="recbtn"></button><button type="button" class="rec undo" data-redo aria-label="다시 실행" disabled>↪ 다시</button></div>
+  <div class="stage"><div class="poster" id="pst"></div><nav class="rail" aria-label="빠른 메뉴"><button type="button" class="rail-share" data-rail="share"><i aria-hidden="true">↗</i><span>공유</span></button><button type="button" data-rail="bg"><i aria-hidden="true">🖼</i><span>배경</span></button><button type="button" data-rail="rand"><i aria-hidden="true">🔀</i><span>랜덤</span></button><button type="button" data-undo aria-label="되돌리기" disabled><i aria-hidden="true">↩</i><span>되돌리기</span></button></nav></div>
+  <div class="recrow"><button type="button" class="rec undo" data-undo aria-label="되돌리기" disabled>↩ 되돌리기</button><button type="button" class="rec" id="recbtn"></button></div>
   <nav class="tools" id="tools" aria-label="꾸미기 도구"></nav>
   <div class="opts" id="opts" hidden></div>
   <div class="stepnav" id="stepnav"></div>
@@ -836,7 +836,7 @@ function tagCss(t){const c=TC[t.c||0],ink=lum(c)>.6?'#1d1824':'#fff',o=lum(c)>.6
  if(t.bx==='text')return base+`color:${c};background:none;box-shadow:none;text-shadow:-.4cqw 0 ${o},.4cqw 0 ${o},0 -.4cqw ${o},0 .6cqw ${o}`;
  if(t.bx==='tape')return base+`background:${c}d9;color:${ink};border-radius:0;box-shadow:none`;
  return base+`background:${c};color:${ink};--bc:${c}`}
-const HD='<i class="hd hx" data-h="del" aria-label="삭제">✕</i><i class="hd hc" data-h="dup" aria-label="복제">＋</i><i class="hd hr" data-h="rot" aria-label="회전·크기">⟳</i>';
+const HD='<i class="hd hc" data-h="dup" aria-label="복제">＋</i><i class="hd hr" data-h="rot" aria-label="회전·크기">⟳</i>';
 function stkHtml(t,i){const sel_=i===sel?' picked':'',pos=`left:${t.x*100}%;top:${t.y*100}%;--s:${t.s};--r:${t.r}deg`;
  if(t.k==='i')return STK_SET.has(t.v)?`<div class="stk i${STK_DC(t.v)?' dc':''}${sel_}" data-i="${i}" style="${pos}"><img src="stk/${t.v}.webp" alt="스티커" draggable="false">${sel_?HD:''}</div>`:'';
  if(t.k==='a')return ANIM[t.v]?`<div class="stk a${sel_}" data-i="${i}" style="${pos}"><picture><source media="(prefers-reduced-motion:reduce)" srcset="fx/still/${t.v}.png"><img src="fx/anim/${t.v}.png" alt="${ANIM[t.v]} 움직이는 스티커" draggable="false"></picture>${sel_?HD:''}</div>`:'';
@@ -868,7 +868,7 @@ function doRedo(){if(!redoStack.length)return;undoStack.push(snapS());applySnap(
 function toastUndo(m){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span><button type="button" id="undoEdit">되돌리기</button>`;t.hidden=false;clearTimeout(toastUndo.t);const b=$('#undoEdit');b&&b.addEventListener('click',()=>{t.hidden=true;doUndo()});toastUndo.t=setTimeout(()=>t.hidden=true,5000)}
 const getRecStk=()=>{try{const a=JSON.parse(localStorage.getItem('nw_recent_stk')||'[]');return Array.isArray(a)?a.filter(x=>x&&['e','p','i','a'].includes(x.k)&&typeof x.v==='string').slice(0,18):[]}catch(e){return[]}};
 function recStk(o){if(!o||!['e','p','i','a'].includes(o.k))return;try{const a=getRecStk().filter(x=>!(x.k===o.k&&x.v===o.v));a.unshift({k:o.k,v:o.v});localStorage.setItem('nw_recent_stk',JSON.stringify(a.slice(0,18)))}catch(e){}}
-function selStkHtml(){const t=sel!==null?S.stk[sel]:null;if(!t)return '';const v=Math.round((t.s||.14)*100);return `<h4>선택한 스티커</h4><div class="sl"><span>크기</span><input type="range" id="stksize" min="4" max="60" step="1" value="${v}" aria-label="선택한 스티커 크기"><output id="stksizeo">${v}%</output></div><p class="mini">포스터에서 스티커를 끌면 이동, 모서리 ⟳ 핸들을 끌면 회전·크기 조절이 돼요.</p>`}
+function selStkHtml(){const t=sel!==null?S.stk[sel]:null;if(!t)return '';const v=Math.round((t.s||.14)*100);return `<h4>선택한 스티커</h4><div class="sl"><span>크기</span><input type="range" id="stksize" min="4" max="60" step="1" value="${v}" aria-label="선택한 스티커 크기"><output id="stksizeo">${v}%</output></div><p class="mini">포스터에서 스티커를 끌면 이동, 모서리 ⟳ 핸들을 끌면 회전·크기 조절이 돼요. 스티커를 다시 누르거나 다른 곳을 누르면 선택이 풀려요.</p><div class="optf"><button type="button" class="lnk" data-q="delstk">선택한 스티커 삭제</button></div>`}
 async function savePreviewImage(btn){const old=btn?btn.innerHTML:'';if(btn){btn.disabled=true;btn.textContent='이미지 만드는 중…'}try{const c=await drawCard({ret:1});if(!c)throw new Error('draw');const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw new Error('blob');const f=new File([blob],'ggomo-invite.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ggomo-invite.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toastMsg('이미지를 저장했어요')}catch(e){if(!e||e.name!=='AbortError')toastMsg('이미지를 만들지 못했어요. 다시 시도해 주세요')}finally{if(btn&&document.contains(btn)){btn.disabled=false;btn.innerHTML=old}}}
 function dupCurrent(){try{const c=JSON.parse(JSON.stringify(stampDesign(S)));delete c.pid;c.did=Date.now().toString(36)+Math.random().toString(36).slice(2,6);c.title=(String(c.title||'').trim()||'제목 없는 초대장')+' 복사본';c.savedAt=Date.now();const a=getDrafts();a.unshift(c);setDrafts(a);toastMsg('복사본을 보관함에 저장했어요 · 내 초대장에서 열 수 있어요')}catch(e){toastMsg('복사하지 못했어요')}}
 function infoSummary(){return [V('title'),fmt(),plc()].filter(Boolean)}
@@ -1055,7 +1055,7 @@ function recommend(){if(media){try{URL.revokeObjectURL(media.u)}catch(_){}media=
  sel=null;S.touched=true;P();if(tool)renderOpts();const st=$('#recst');if(st)st.textContent=`‘${tp.n}’ 디자인을 적용했어요`;toastUndo('랜덤 디자인을 적용했어요')}
 $('#recbtn').addEventListener('click',recommend);
 function resetDesign(){pushUndo();if(media){try{URL.revokeObjectURL(media.u)}catch(_){}media=null}sel=null;S.bgmSet=false;Object.assign(S,{dd:'tag',mm:'full',fit:'auto',z:1,px:0,py:0,fr:'none'});applyTpl(Math.max(0,TPL.findIndex(t=>t.id===FEAT[0])));S.stk=[];closeSheet();tool=null;renderTools();P();toastUndo('디자인을 처음으로 되돌렸어요')}
-function addStk(o){pushUndo();recStk(o);const r=Math.random;S.stk.push(Object.assign({x:.25+r()*.5,y:.15+r()*.4,s:o.k==='e'?.16:.14,r:Math.round(r()*24-12)},o));sel=S.stk.length-1;P();const pr=$('#pst').getBoundingClientRect();if(pr.top<0||pr.bottom>innerHeight)$('#pst').scrollIntoView({behavior:'smooth',block:'start'})}
+function addStk(o){pushUndo();recStk(o);const r=Math.random;S.stk.push(Object.assign({x:.25+r()*.5,y:.15+r()*.4,s:o.k==='e'?.16:.14,r:Math.round(r()*24-12)},o));sel=S.stk.length-1;P()}
 function editStk(i){const t=S.stk[i],el=$('#pst').querySelector(`.stk[data-i="${i}"]`);if(!t||!el)return;sel=i;const pre=snapS(),oldV=t.v||'';
  el.querySelectorAll('.hd').forEach(h=>h.remove());el.textContent=t.v||'문구 입력';el.classList.add('editing','picked');
  try{el.contentEditable='plaintext-only'}catch(_){}if(el.contentEditable!=='plaintext-only')el.contentEditable='true';
@@ -1101,13 +1101,13 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#shbg').addEventListener('click',closeSheet);
 $('#shb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.occ!==undefined){fOcc=b.dataset.occ;if(fSty&&!TPL.some(t=>hasSty(t,fSty)&&(!fOcc||(t.occ||[]).includes(fOcc))))fSty=''}else if(b.dataset.sty!==undefined)fSty=b.dataset.sty;else return;shown=15;closeSheet();renderOpts()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-$('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.t;if(k==='bgchange'){openBgPicker();return}tool=tool===k?null:k;renderTools();if(tool){const o=$('#opts');requestAnimationFrame(()=>{const r=o.getBoundingClientRect();if(innerHeight<=480&&r.top>innerHeight-180)scrollBy({top:r.top-innerHeight+260,behavior:'smooth'});else window.scrollTo(0,0)})}});
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.t;if(k==='bgchange'){openBgPicker();return}tool=tool===k?null:k;renderTools()});
 
 /* ---------- 스티커 드래그 ---------- */
 const pst=$('#pst');
 pst.addEventListener('pointerdown',e=>{if(e.target.closest('.editing,.tag-done'))return;const el=e.target.closest('.stk');
 
- if(!el){if(sel!==null){sel=null;P();if(tool==='tag')renderOpts()}return}
+ if(!el){if(sel!==null){sel=null;P();if(tool==='tag'||tool==='stk')renderOpts()}return}
  const i=+el.dataset.i,t=S.stk[i],r=pst.getBoundingClientRect(),h=e.target.closest('.hd');
  if(h&&h.dataset.h==='del'){e.preventDefault();pushUndo();S.stk.splice(i,1);sel=null;P();toastUndo('스티커를 삭제했어요');if(tool==='tag'||tool==='stk')renderOpts();return}
  if(h&&h.dataset.h==='dup'){e.preventDefault();pushUndo();S.stk.push(Object.assign({},t,{x:Math.min(.95,t.x+.08),y:Math.min(.95,t.y+.06)}));sel=S.stk.length-1;P();return}
@@ -1123,10 +1123,11 @@ pst.addEventListener('pointermove',e=>{if(!drag)return;if(drag.rot){const d=drag
  const {t,r,el}=drag;if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<5)return;drag.moved=true;el.classList.add('busy');
  t.x=Math.min(1,Math.max(0,(e.clientX-drag.dx-r.left)/r.width));t.y=Math.min(1,Math.max(0,(e.clientY-drag.dy-r.top)/r.height));
  el.style.left=t.x*100+'%';el.style.top=t.y*100+'%'});
-const end=()=>{if(drag){const d=drag;d.el&&d.el.classList.remove('busy');drag=null;if((d.moved||d.rot)&&d.pre)pushUndoSnap(d.pre);save();updSave();if(d.rot&&(tool==='stk'||tool==='tag'))renderOpts();if(!d.rot&&!d.moved&&d.wasSel&&d.t&&d.t.k==='t')editStk(d.i)}};
+const end=()=>{if(drag){const d=drag;d.el&&d.el.classList.remove('busy');drag=null;if((d.moved||d.rot)&&d.pre)pushUndoSnap(d.pre);save();updSave();if(d.rot&&(tool==='stk'||tool==='tag'))renderOpts();if(!d.rot&&!d.moved&&d.wasSel&&d.t){if(d.t.k==='t')editStk(d.i);else{sel=null;P();if(tool==='stk'||tool==='tag')renderOpts()}}}};
 pst.addEventListener('pointerup',end);pst.addEventListener('pointercancel',end);
 
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;
+ if(b.dataset.q==='delstk'){if(sel===null||!S.stk[sel])return;pushUndo();S.stk.splice(sel,1);sel=null;P();toastUndo('스티커를 삭제했어요');if(tool)renderOpts();return}
  if(b.dataset.q==='unstk'){if(!S.stk.length)return;pushUndo();S.stk=[];sel=null;P();toastUndo('스티커를 모두 뗐어요');if(tool)renderOpts();return}
  if(b.dataset.q==='clear'){$('#shb').innerHTML=`<h4>꾸미기를 처음 상태로 되돌릴까요?</h4><p class="mini">템플릿·사진·스티커·효과가 처음으로 돌아가요. 파티 정보는 그대로 남아요.</p><button class="cta" type="button" id="rsok">처음으로 되돌리기</button><button class="cta ghost" type="button" style="margin-top:8px" onclick="closeSheet()">취소</button>`;$('#sheet').hidden=false;$('#rsok').addEventListener('click',resetDesign);return}if(b.dataset.q!=='rand')return;
  const r=Math.random,pick=a=>a[Math.floor(r()*a.length)];
@@ -2430,6 +2431,22 @@ body.toolopen #p0.on>.tools button{min-height:64px;font-size:14px;padding:7px 2p
 .home-photo-card .home-photo-plus{min-height:0!important}
 #opts .sl input{min-height:48px}
 .shx{width:48px;height:48px}
+</style>
+
+<style id="editor-scroll-lock-20261213">
+/* 편집 화면: 위아래 스크롤/스와이프로 페이지가 밀리거나 화면이 바뀌지 않게 고정.
+   도구 패널(#opts) 내부 스크롤만 허용한다. */
+html:has(>body[data-screen="0"]){height:100dvh;overflow:hidden;overscroll-behavior:none}
+body[data-screen="0"]{height:100dvh;overflow:hidden;overscroll-behavior:none}
+body[data-screen="0"] .app{height:100dvh;overflow:hidden;box-sizing:border-box}
+body[data-screen="0"] #p0.on>.stage,body[data-screen="0"] #pst,body[data-screen="0"] .rail,body[data-screen="0"] #p0.on>.tools{touch-action:none}
+body[data-screen="0"].toolopen #p0.on>#opts{touch-action:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-height:600px){
+ body[data-screen="0"] #p0.on,body[data-screen="0"].toolopen #p0.on{height:calc(100dvh - var(--top-h));min-height:0;overflow:hidden}
+ body[data-screen="0"]:not(.toolopen) #p0.on>.stage{flex:1 1 auto;height:auto;min-height:0}
+ body[data-screen="0"].toolopen #p0.on>.stage{flex:0 0 calc(27dvh + 8px);height:calc(27dvh + 8px)}
+ body[data-screen="0"].toolopen #p0.on>#opts{flex:1 1 0;height:auto;min-height:0}
+}
 </style>
 </body>
 </html>
