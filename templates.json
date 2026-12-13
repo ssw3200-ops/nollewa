@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-xmas-only-fixed",
+  "version": "2026-12-13-cc0-assets",
   "videos": [
     {
       "id": "xmas_live_01",
@@ -99,6 +99,471 @@
         "emo"
       ],
       "webm": "video/xmas_full_live_07.webm"
+    },
+    {
+      "id": "cc0_birthday_live_01",
+      "n": "생일 라이브 1",
+      "file": "video/cc0_birthday_live_01.mp4",
+      "poster": "video/cc0_birthday_live_01.jpg",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_birthday_live_02",
+      "n": "생일 라이브 2",
+      "file": "video/cc0_birthday_live_02.mp4",
+      "poster": "video/cc0_birthday_live_02.jpg",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_birthday_live_03",
+      "n": "생일 라이브 3",
+      "file": "video/cc0_birthday_live_03.mp4",
+      "poster": "video/cc0_birthday_live_03.jpg",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_party_live_01",
+      "n": "파티 라이브 1",
+      "file": "video/cc0_party_live_01.mp4",
+      "poster": "video/cc0_party_live_01.jpg",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_party_live_02",
+      "n": "파티 라이브 2",
+      "file": "video/cc0_party_live_02.mp4",
+      "poster": "video/cc0_party_live_02.jpg",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_party_live_03",
+      "n": "파티 라이브 3",
+      "file": "video/cc0_party_live_03.mp4",
+      "poster": "video/cc0_party_live_03.jpg",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_party_live_04",
+      "n": "파티 라이브 4",
+      "file": "video/cc0_party_live_04.mp4",
+      "poster": "video/cc0_party_live_04.jpg",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_travel_live_01",
+      "n": "여행 라이브 1",
+      "file": "video/cc0_travel_live_01.mp4",
+      "poster": "video/cc0_travel_live_01.jpg",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_travel_live_02",
+      "n": "여행 라이브 2",
+      "file": "video/cc0_travel_live_02.mp4",
+      "poster": "video/cc0_travel_live_02.jpg",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_travel_live_03",
+      "n": "여행 라이브 3",
+      "file": "video/cc0_travel_live_03.mp4",
+      "poster": "video/cc0_travel_live_03.jpg",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_travel_live_04",
+      "n": "여행 라이브 4",
+      "file": "video/cc0_travel_live_04.mp4",
+      "poster": "video/cc0_travel_live_04.jpg",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_travel_live_05",
+      "n": "여행 라이브 5",
+      "file": "video/cc0_travel_live_05.mp4",
+      "poster": "video/cc0_travel_live_05.jpg",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_meeting_live_01",
+      "n": "모임 라이브 1",
+      "file": "video/cc0_meeting_live_01.mp4",
+      "poster": "video/cc0_meeting_live_01.jpg",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_meeting_live_02",
+      "n": "모임 라이브 2",
+      "file": "video/cc0_meeting_live_02.mp4",
+      "poster": "video/cc0_meeting_live_02.jpg",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_meeting_live_03",
+      "n": "모임 라이브 3",
+      "file": "video/cc0_meeting_live_03.mp4",
+      "poster": "video/cc0_meeting_live_03.jpg",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_meeting_live_04",
+      "n": "모임 라이브 4",
+      "file": "video/cc0_meeting_live_04.mp4",
+      "poster": "video/cc0_meeting_live_04.jpg",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_christmas_live_01",
+      "n": "크리스마스 라이브 1",
+      "file": "video/cc0_christmas_live_01.mp4",
+      "poster": "video/cc0_christmas_live_01.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_christmas_live_02",
+      "n": "크리스마스 라이브 2",
+      "file": "video/cc0_christmas_live_02.mp4",
+      "poster": "video/cc0_christmas_live_02.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_christmas_live_03",
+      "n": "크리스마스 라이브 3",
+      "file": "video/cc0_christmas_live_03.mp4",
+      "poster": "video/cc0_christmas_live_03.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_christmas_live_04",
+      "n": "크리스마스 라이브 4",
+      "file": "video/cc0_christmas_live_04.mp4",
+      "poster": "video/cc0_christmas_live_04.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_christmas_live_05",
+      "n": "크리스마스 라이브 5",
+      "file": "video/cc0_christmas_live_05.mp4",
+      "poster": "video/cc0_christmas_live_05.jpg",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_newyear_live_01",
+      "n": "연말·새해 라이브 1",
+      "file": "video/cc0_newyear_live_01.mp4",
+      "poster": "video/cc0_newyear_live_01.jpg",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_newyear_live_02",
+      "n": "연말·새해 라이브 2",
+      "file": "video/cc0_newyear_live_02.mp4",
+      "poster": "video/cc0_newyear_live_02.jpg",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_newyear_live_03",
+      "n": "연말·새해 라이브 3",
+      "file": "video/cc0_newyear_live_03.mp4",
+      "poster": "video/cc0_newyear_live_03.jpg",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_anniversary_live_01",
+      "n": "기념일 라이브 1",
+      "file": "video/cc0_anniversary_live_01.mp4",
+      "poster": "video/cc0_anniversary_live_01.jpg",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_anniversary_live_02",
+      "n": "기념일 라이브 2",
+      "file": "video/cc0_anniversary_live_02.mp4",
+      "poster": "video/cc0_anniversary_live_02.jpg",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_anniversary_live_03",
+      "n": "기념일 라이브 3",
+      "file": "video/cc0_anniversary_live_03.mp4",
+      "poster": "video/cc0_anniversary_live_03.jpg",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_anniversary_live_04",
+      "n": "기념일 라이브 4",
+      "file": "video/cc0_anniversary_live_04.mp4",
+      "poster": "video/cc0_anniversary_live_04.jpg",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_anniversary_live_05",
+      "n": "기념일 라이브 5",
+      "file": "video/cc0_anniversary_live_05.mp4",
+      "poster": "video/cc0_anniversary_live_05.jpg",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_common_live_01",
+      "n": "감성 라이브 1",
+      "file": "video/cc0_common_live_01.mp4",
+      "poster": "video/cc0_common_live_01.jpg",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_common_live_02",
+      "n": "감성 라이브 2",
+      "file": "video/cc0_common_live_02.mp4",
+      "poster": "video/cc0_common_live_02.jpg",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_common_live_03",
+      "n": "감성 라이브 3",
+      "file": "video/cc0_common_live_03.mp4",
+      "poster": "video/cc0_common_live_03.jpg",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_common_live_04",
+      "n": "감성 라이브 4",
+      "file": "video/cc0_common_live_04.mp4",
+      "poster": "video/cc0_common_live_04.jpg",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
+    },
+    {
+      "id": "cc0_common_live_05",
+      "n": "감성 라이브 5",
+      "file": "video/cc0_common_live_05.mp4",
+      "poster": "video/cc0_common_live_05.jpg",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "live",
+        "emo"
+      ]
     }
   ],
   "featured": [
@@ -422,6 +887,816 @@
       "f": "xmas_full_38",
       "a": "#e5b15c",
       "legacy": "xmas26_38"
+    },
+    {
+      "n": "생일 배경 1",
+      "f": "cc0_birthday_01",
+      "a": "#8fabb7"
+    },
+    {
+      "n": "생일 배경 2",
+      "f": "cc0_birthday_02",
+      "a": "#cc9fb7"
+    },
+    {
+      "n": "생일 배경 3",
+      "f": "cc0_birthday_03",
+      "a": "#c6c5cb"
+    },
+    {
+      "n": "생일 배경 4",
+      "f": "cc0_birthday_04",
+      "a": "#9b999b"
+    },
+    {
+      "n": "생일 배경 5",
+      "f": "cc0_birthday_05",
+      "a": "#f1a1c9"
+    },
+    {
+      "n": "생일 배경 6",
+      "f": "cc0_birthday_06",
+      "a": "#726556"
+    },
+    {
+      "n": "생일 배경 7",
+      "f": "cc0_birthday_07",
+      "a": "#d5c2b9"
+    },
+    {
+      "n": "생일 배경 8",
+      "f": "cc0_birthday_08",
+      "a": "#d9eaef"
+    },
+    {
+      "n": "생일 배경 9",
+      "f": "cc0_birthday_09",
+      "a": "#989380"
+    },
+    {
+      "n": "생일 배경 10",
+      "f": "cc0_birthday_10",
+      "a": "#4d4842"
+    },
+    {
+      "n": "생일 배경 11",
+      "f": "cc0_birthday_11",
+      "a": "#bfb2ad"
+    },
+    {
+      "n": "생일 배경 12",
+      "f": "cc0_birthday_12",
+      "a": "#a7aab4"
+    },
+    {
+      "n": "생일 배경 13",
+      "f": "cc0_birthday_13",
+      "a": "#72604a"
+    },
+    {
+      "n": "생일 배경 14",
+      "f": "cc0_birthday_14",
+      "a": "#cb929d"
+    },
+    {
+      "n": "생일 배경 15",
+      "f": "cc0_birthday_15",
+      "a": "#5b5349"
+    },
+    {
+      "n": "생일 배경 16",
+      "f": "cc0_birthday_16",
+      "a": "#b19781"
+    },
+    {
+      "n": "생일 배경 17",
+      "f": "cc0_birthday_17",
+      "a": "#c8c1be"
+    },
+    {
+      "n": "생일 배경 18",
+      "f": "cc0_birthday_18",
+      "a": "#dfdde0"
+    },
+    {
+      "n": "생일 배경 19",
+      "f": "cc0_birthday_19",
+      "a": "#4f3220"
+    },
+    {
+      "n": "생일 배경 20",
+      "f": "cc0_birthday_20",
+      "a": "#717171"
+    },
+    {
+      "n": "파티 배경 1",
+      "f": "cc0_party_01",
+      "a": "#8b7973"
+    },
+    {
+      "n": "파티 배경 2",
+      "f": "cc0_party_02",
+      "a": "#0c5f8d"
+    },
+    {
+      "n": "파티 배경 3",
+      "f": "cc0_party_03",
+      "a": "#727578"
+    },
+    {
+      "n": "파티 배경 4",
+      "f": "cc0_party_04",
+      "a": "#353c56"
+    },
+    {
+      "n": "파티 배경 5",
+      "f": "cc0_party_05",
+      "a": "#777e81"
+    },
+    {
+      "n": "파티 배경 6",
+      "f": "cc0_party_06",
+      "a": "#7a3e74"
+    },
+    {
+      "n": "파티 배경 7",
+      "f": "cc0_party_07",
+      "a": "#635344"
+    },
+    {
+      "n": "파티 배경 8",
+      "f": "cc0_party_08",
+      "a": "#7b5d46"
+    },
+    {
+      "n": "파티 배경 9",
+      "f": "cc0_party_09",
+      "a": "#67646f"
+    },
+    {
+      "n": "파티 배경 10",
+      "f": "cc0_party_10",
+      "a": "#1d1c1d"
+    },
+    {
+      "n": "파티 배경 11",
+      "f": "cc0_party_11",
+      "a": "#2f242d"
+    },
+    {
+      "n": "파티 배경 12",
+      "f": "cc0_party_12",
+      "a": "#8e7580"
+    },
+    {
+      "n": "파티 배경 13",
+      "f": "cc0_party_13",
+      "a": "#ab926c"
+    },
+    {
+      "n": "파티 배경 14",
+      "f": "cc0_party_14",
+      "a": "#84a7a3"
+    },
+    {
+      "n": "파티 배경 15",
+      "f": "cc0_party_15",
+      "a": "#95805d"
+    },
+    {
+      "n": "파티 배경 16",
+      "f": "cc0_party_16",
+      "a": "#352e25"
+    },
+    {
+      "n": "파티 배경 17",
+      "f": "cc0_party_17",
+      "a": "#3b2d23"
+    },
+    {
+      "n": "파티 배경 18",
+      "f": "cc0_party_18",
+      "a": "#533628"
+    },
+    {
+      "n": "파티 배경 19",
+      "f": "cc0_party_19",
+      "a": "#2b0b65"
+    },
+    {
+      "n": "파티 배경 20",
+      "f": "cc0_party_20",
+      "a": "#423a30"
+    },
+    {
+      "n": "여행 배경 1",
+      "f": "cc0_travel_01",
+      "a": "#ab896c"
+    },
+    {
+      "n": "여행 배경 2",
+      "f": "cc0_travel_02",
+      "a": "#95959c"
+    },
+    {
+      "n": "여행 배경 3",
+      "f": "cc0_travel_03",
+      "a": "#897771"
+    },
+    {
+      "n": "여행 배경 4",
+      "f": "cc0_travel_04",
+      "a": "#413b35"
+    },
+    {
+      "n": "여행 배경 5",
+      "f": "cc0_travel_05",
+      "a": "#a9a6a7"
+    },
+    {
+      "n": "여행 배경 6",
+      "f": "cc0_travel_06",
+      "a": "#56605d"
+    },
+    {
+      "n": "여행 배경 7",
+      "f": "cc0_travel_07",
+      "a": "#847864"
+    },
+    {
+      "n": "여행 배경 8",
+      "f": "cc0_travel_08",
+      "a": "#767a7d"
+    },
+    {
+      "n": "여행 배경 9",
+      "f": "cc0_travel_09",
+      "a": "#89807d"
+    },
+    {
+      "n": "여행 배경 10",
+      "f": "cc0_travel_10",
+      "a": "#7d6f68"
+    },
+    {
+      "n": "여행 배경 11",
+      "f": "cc0_travel_11",
+      "a": "#a68a85"
+    },
+    {
+      "n": "여행 배경 12",
+      "f": "cc0_travel_12",
+      "a": "#160d11"
+    },
+    {
+      "n": "여행 배경 13",
+      "f": "cc0_travel_13",
+      "a": "#492e22"
+    },
+    {
+      "n": "여행 배경 14",
+      "f": "cc0_travel_14",
+      "a": "#225478"
+    },
+    {
+      "n": "여행 배경 15",
+      "f": "cc0_travel_15",
+      "a": "#6e727a"
+    },
+    {
+      "n": "여행 배경 16",
+      "f": "cc0_travel_16",
+      "a": "#877153"
+    },
+    {
+      "n": "여행 배경 17",
+      "f": "cc0_travel_17",
+      "a": "#3a7c8c"
+    },
+    {
+      "n": "여행 배경 18",
+      "f": "cc0_travel_18",
+      "a": "#868076"
+    },
+    {
+      "n": "여행 배경 19",
+      "f": "cc0_travel_19",
+      "a": "#c8c2d9"
+    },
+    {
+      "n": "여행 배경 20",
+      "f": "cc0_travel_20",
+      "a": "#578dca"
+    },
+    {
+      "n": "모임 배경 1",
+      "f": "cc0_meeting_01",
+      "a": "#59644c"
+    },
+    {
+      "n": "모임 배경 2",
+      "f": "cc0_meeting_02",
+      "a": "#867561"
+    },
+    {
+      "n": "모임 배경 3",
+      "f": "cc0_meeting_03",
+      "a": "#a27b77"
+    },
+    {
+      "n": "모임 배경 4",
+      "f": "cc0_meeting_04",
+      "a": "#8c7f75"
+    },
+    {
+      "n": "모임 배경 5",
+      "f": "cc0_meeting_05",
+      "a": "#c4c1b3"
+    },
+    {
+      "n": "모임 배경 6",
+      "f": "cc0_meeting_06",
+      "a": "#594a3c"
+    },
+    {
+      "n": "모임 배경 7",
+      "f": "cc0_meeting_07",
+      "a": "#656056"
+    },
+    {
+      "n": "모임 배경 8",
+      "f": "cc0_meeting_08",
+      "a": "#8d806a"
+    },
+    {
+      "n": "모임 배경 9",
+      "f": "cc0_meeting_09",
+      "a": "#d3bdc2"
+    },
+    {
+      "n": "모임 배경 10",
+      "f": "cc0_meeting_10",
+      "a": "#977767"
+    },
+    {
+      "n": "모임 배경 11",
+      "f": "cc0_meeting_11",
+      "a": "#665e3e"
+    },
+    {
+      "n": "모임 배경 12",
+      "f": "cc0_meeting_12",
+      "a": "#645348"
+    },
+    {
+      "n": "모임 배경 13",
+      "f": "cc0_meeting_13",
+      "a": "#55453b"
+    },
+    {
+      "n": "모임 배경 14",
+      "f": "cc0_meeting_14",
+      "a": "#d4c4ad"
+    },
+    {
+      "n": "모임 배경 15",
+      "f": "cc0_meeting_15",
+      "a": "#a56049"
+    },
+    {
+      "n": "모임 배경 16",
+      "f": "cc0_meeting_16",
+      "a": "#c2aa9c"
+    },
+    {
+      "n": "모임 배경 17",
+      "f": "cc0_meeting_17",
+      "a": "#97878a"
+    },
+    {
+      "n": "모임 배경 18",
+      "f": "cc0_meeting_18",
+      "a": "#9794a2"
+    },
+    {
+      "n": "모임 배경 19",
+      "f": "cc0_meeting_19",
+      "a": "#716460"
+    },
+    {
+      "n": "모임 배경 20",
+      "f": "cc0_meeting_20",
+      "a": "#6e675e"
+    },
+    {
+      "n": "크리스마스 배경 1",
+      "f": "cc0_christmas_01",
+      "a": "#9d6f5b"
+    },
+    {
+      "n": "크리스마스 배경 2",
+      "f": "cc0_christmas_02",
+      "a": "#807867"
+    },
+    {
+      "n": "크리스마스 배경 3",
+      "f": "cc0_christmas_03",
+      "a": "#19120d"
+    },
+    {
+      "n": "크리스마스 배경 4",
+      "f": "cc0_christmas_04",
+      "a": "#0e2142"
+    },
+    {
+      "n": "크리스마스 배경 5",
+      "f": "cc0_christmas_05",
+      "a": "#9a9897"
+    },
+    {
+      "n": "크리스마스 배경 6",
+      "f": "cc0_christmas_06",
+      "a": "#d1ceb1"
+    },
+    {
+      "n": "크리스마스 배경 7",
+      "f": "cc0_christmas_07",
+      "a": "#7c674d"
+    },
+    {
+      "n": "크리스마스 배경 8",
+      "f": "cc0_christmas_08",
+      "a": "#530b07"
+    },
+    {
+      "n": "크리스마스 배경 9",
+      "f": "cc0_christmas_09",
+      "a": "#756452"
+    },
+    {
+      "n": "크리스마스 배경 10",
+      "f": "cc0_christmas_10",
+      "a": "#615b50"
+    },
+    {
+      "n": "크리스마스 배경 11",
+      "f": "cc0_christmas_11",
+      "a": "#c8d4cd"
+    },
+    {
+      "n": "크리스마스 배경 12",
+      "f": "cc0_christmas_12",
+      "a": "#b45342"
+    },
+    {
+      "n": "크리스마스 배경 13",
+      "f": "cc0_christmas_13",
+      "a": "#946a54"
+    },
+    {
+      "n": "크리스마스 배경 14",
+      "f": "cc0_christmas_14",
+      "a": "#544028"
+    },
+    {
+      "n": "크리스마스 배경 15",
+      "f": "cc0_christmas_15",
+      "a": "#90afd3"
+    },
+    {
+      "n": "크리스마스 배경 16",
+      "f": "cc0_christmas_16",
+      "a": "#817181"
+    },
+    {
+      "n": "크리스마스 배경 17",
+      "f": "cc0_christmas_17",
+      "a": "#938e7c"
+    },
+    {
+      "n": "크리스마스 배경 18",
+      "f": "cc0_christmas_18",
+      "a": "#814e28"
+    },
+    {
+      "n": "크리스마스 배경 19",
+      "f": "cc0_christmas_19",
+      "a": "#f7f5f1"
+    },
+    {
+      "n": "크리스마스 배경 20",
+      "f": "cc0_christmas_20",
+      "a": "#f8f4f2"
+    },
+    {
+      "n": "연말·새해 배경 1",
+      "f": "cc0_newyear_01",
+      "a": "#744148"
+    },
+    {
+      "n": "연말·새해 배경 2",
+      "f": "cc0_newyear_02",
+      "a": "#644d57"
+    },
+    {
+      "n": "연말·새해 배경 3",
+      "f": "cc0_newyear_03",
+      "a": "#1f1d13"
+    },
+    {
+      "n": "연말·새해 배경 4",
+      "f": "cc0_newyear_04",
+      "a": "#755c5c"
+    },
+    {
+      "n": "연말·새해 배경 5",
+      "f": "cc0_newyear_05",
+      "a": "#624774"
+    },
+    {
+      "n": "연말·새해 배경 6",
+      "f": "cc0_newyear_06",
+      "a": "#333239"
+    },
+    {
+      "n": "연말·새해 배경 7",
+      "f": "cc0_newyear_07",
+      "a": "#5d5b5e"
+    },
+    {
+      "n": "연말·새해 배경 8",
+      "f": "cc0_newyear_08",
+      "a": "#3c2a39"
+    },
+    {
+      "n": "연말·새해 배경 9",
+      "f": "cc0_newyear_09",
+      "a": "#7f675d"
+    },
+    {
+      "n": "연말·새해 배경 10",
+      "f": "cc0_newyear_10",
+      "a": "#cf9964"
+    },
+    {
+      "n": "연말·새해 배경 11",
+      "f": "cc0_newyear_11",
+      "a": "#514f4b"
+    },
+    {
+      "n": "연말·새해 배경 12",
+      "f": "cc0_newyear_12",
+      "a": "#110e0c"
+    },
+    {
+      "n": "연말·새해 배경 13",
+      "f": "cc0_newyear_13",
+      "a": "#3b3642"
+    },
+    {
+      "n": "연말·새해 배경 14",
+      "f": "cc0_newyear_14",
+      "a": "#585661"
+    },
+    {
+      "n": "연말·새해 배경 15",
+      "f": "cc0_newyear_15",
+      "a": "#123356"
+    },
+    {
+      "n": "연말·새해 배경 16",
+      "f": "cc0_newyear_16",
+      "a": "#936b7a"
+    },
+    {
+      "n": "연말·새해 배경 17",
+      "f": "cc0_newyear_17",
+      "a": "#d6c3b9"
+    },
+    {
+      "n": "연말·새해 배경 18",
+      "f": "cc0_newyear_18",
+      "a": "#2f2737"
+    },
+    {
+      "n": "연말·새해 배경 19",
+      "f": "cc0_newyear_19",
+      "a": "#100b08"
+    },
+    {
+      "n": "연말·새해 배경 20",
+      "f": "cc0_newyear_20",
+      "a": "#774a24"
+    },
+    {
+      "n": "기념일 배경 1",
+      "f": "cc0_anniversary_01",
+      "a": "#e8e1e3"
+    },
+    {
+      "n": "기념일 배경 2",
+      "f": "cc0_anniversary_02",
+      "a": "#9a637a"
+    },
+    {
+      "n": "기념일 배경 3",
+      "f": "cc0_anniversary_03",
+      "a": "#9f8d93"
+    },
+    {
+      "n": "기념일 배경 4",
+      "f": "cc0_anniversary_04",
+      "a": "#84505b"
+    },
+    {
+      "n": "기념일 배경 5",
+      "f": "cc0_anniversary_05",
+      "a": "#82786a"
+    },
+    {
+      "n": "기념일 배경 6",
+      "f": "cc0_anniversary_06",
+      "a": "#c9c8cf"
+    },
+    {
+      "n": "기념일 배경 7",
+      "f": "cc0_anniversary_07",
+      "a": "#9d8378"
+    },
+    {
+      "n": "기념일 배경 8",
+      "f": "cc0_anniversary_08",
+      "a": "#9d8484"
+    },
+    {
+      "n": "기념일 배경 9",
+      "f": "cc0_anniversary_09",
+      "a": "#ca8d98"
+    },
+    {
+      "n": "기념일 배경 10",
+      "f": "cc0_anniversary_10",
+      "a": "#b39195"
+    },
+    {
+      "n": "기념일 배경 11",
+      "f": "cc0_anniversary_11",
+      "a": "#905378"
+    },
+    {
+      "n": "기념일 배경 12",
+      "f": "cc0_anniversary_12",
+      "a": "#795f4a"
+    },
+    {
+      "n": "기념일 배경 13",
+      "f": "cc0_anniversary_13",
+      "a": "#553c33"
+    },
+    {
+      "n": "기념일 배경 14",
+      "f": "cc0_anniversary_14",
+      "a": "#897a73"
+    },
+    {
+      "n": "기념일 배경 15",
+      "f": "cc0_anniversary_15",
+      "a": "#7f736a"
+    },
+    {
+      "n": "기념일 배경 16",
+      "f": "cc0_anniversary_16",
+      "a": "#8e6c5a"
+    },
+    {
+      "n": "기념일 배경 17",
+      "f": "cc0_anniversary_17",
+      "a": "#b5b3ac"
+    },
+    {
+      "n": "기념일 배경 18",
+      "f": "cc0_anniversary_18",
+      "a": "#885847"
+    },
+    {
+      "n": "기념일 배경 19",
+      "f": "cc0_anniversary_19",
+      "a": "#d6b7b7"
+    },
+    {
+      "n": "기념일 배경 20",
+      "f": "cc0_anniversary_20",
+      "a": "#a78983"
+    },
+    {
+      "n": "감성 배경 1",
+      "f": "cc0_common_01",
+      "a": "#a58d9c"
+    },
+    {
+      "n": "감성 배경 2",
+      "f": "cc0_common_02",
+      "a": "#979ba2"
+    },
+    {
+      "n": "감성 배경 3",
+      "f": "cc0_common_03",
+      "a": "#715a71"
+    },
+    {
+      "n": "감성 배경 4",
+      "f": "cc0_common_04",
+      "a": "#8a4d6a"
+    },
+    {
+      "n": "감성 배경 5",
+      "f": "cc0_common_05",
+      "a": "#845e52"
+    },
+    {
+      "n": "감성 배경 6",
+      "f": "cc0_common_06",
+      "a": "#926e7b"
+    },
+    {
+      "n": "감성 배경 7",
+      "f": "cc0_common_07",
+      "a": "#6c4959"
+    },
+    {
+      "n": "감성 배경 8",
+      "f": "cc0_common_08",
+      "a": "#685766"
+    },
+    {
+      "n": "감성 배경 9",
+      "f": "cc0_common_09",
+      "a": "#976886"
+    },
+    {
+      "n": "감성 배경 10",
+      "f": "cc0_common_10",
+      "a": "#cabab1"
+    },
+    {
+      "n": "감성 배경 11",
+      "f": "cc0_common_11",
+      "a": "#a19bb3"
+    },
+    {
+      "n": "감성 배경 12",
+      "f": "cc0_common_12",
+      "a": "#888380"
+    },
+    {
+      "n": "감성 배경 13",
+      "f": "cc0_common_13",
+      "a": "#565c6a"
+    },
+    {
+      "n": "감성 배경 14",
+      "f": "cc0_common_14",
+      "a": "#7e5f82"
+    },
+    {
+      "n": "감성 배경 15",
+      "f": "cc0_common_15",
+      "a": "#686469"
+    },
+    {
+      "n": "감성 배경 16",
+      "f": "cc0_common_16",
+      "a": "#69567a"
+    },
+    {
+      "n": "감성 배경 17",
+      "f": "cc0_common_17",
+      "a": "#3a3c67"
+    },
+    {
+      "n": "감성 배경 18",
+      "f": "cc0_common_18",
+      "a": "#835284"
+    },
+    {
+      "n": "감성 배경 19",
+      "f": "cc0_common_19",
+      "a": "#afb3b4"
+    },
+    {
+      "n": "감성 배경 20",
+      "f": "cc0_common_20",
+      "a": "#b18985"
+    },
+    {
+      "n": "감성 배경 21",
+      "f": "cc0_common_21",
+      "a": "#a67c6a"
+    },
+    {
+      "n": "감성 배경 22",
+      "f": "cc0_common_22",
+      "a": "#cfcccb"
     }
   ],
   "templates": [
@@ -1146,6 +2421,3192 @@
       "fx": "snow",
       "stk": [],
       "added": "2026-12-12"
+    },
+    {
+      "id": "t101",
+      "n": "생일 배경 1",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_01",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t102",
+      "n": "생일 배경 2",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_02",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t103",
+      "n": "생일 배경 3",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_03",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t104",
+      "n": "생일 배경 4",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_04",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t105",
+      "n": "생일 배경 5",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_05",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t106",
+      "n": "생일 배경 6",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_06",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t107",
+      "n": "생일 배경 7",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_07",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t108",
+      "n": "생일 배경 8",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_08",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t109",
+      "n": "생일 배경 9",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_09",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t110",
+      "n": "생일 배경 10",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_10",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t111",
+      "n": "생일 배경 11",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_11",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t112",
+      "n": "생일 배경 12",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_12",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t113",
+      "n": "생일 배경 13",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_13",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t114",
+      "n": "생일 배경 14",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_14",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t115",
+      "n": "생일 배경 15",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_15",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t116",
+      "n": "생일 배경 16",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_16",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t117",
+      "n": "생일 배경 17",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_17",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t118",
+      "n": "생일 배경 18",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_18",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t119",
+      "n": "생일 배경 19",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_19",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t120",
+      "n": "생일 배경 20",
+      "occ": [
+        "birthday"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_birthday_20",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "confetti",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t121",
+      "n": "파티 배경 1",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_01",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t122",
+      "n": "파티 배경 2",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_02",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t123",
+      "n": "파티 배경 3",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_03",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t124",
+      "n": "파티 배경 4",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_04",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t125",
+      "n": "파티 배경 5",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_05",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t126",
+      "n": "파티 배경 6",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_06",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t127",
+      "n": "파티 배경 7",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_07",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t128",
+      "n": "파티 배경 8",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_08",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t129",
+      "n": "파티 배경 9",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_09",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t130",
+      "n": "파티 배경 10",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_10",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t131",
+      "n": "파티 배경 11",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_11",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t132",
+      "n": "파티 배경 12",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_12",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t133",
+      "n": "파티 배경 13",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_13",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t134",
+      "n": "파티 배경 14",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_14",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t135",
+      "n": "파티 배경 15",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_15",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t136",
+      "n": "파티 배경 16",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_16",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t137",
+      "n": "파티 배경 17",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_17",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t138",
+      "n": "파티 배경 18",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_18",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t139",
+      "n": "파티 배경 19",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_19",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t140",
+      "n": "파티 배경 20",
+      "occ": [
+        "home"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_party_20",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t141",
+      "n": "여행 배경 1",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_01",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t142",
+      "n": "여행 배경 2",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_02",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t143",
+      "n": "여행 배경 3",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_03",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t144",
+      "n": "여행 배경 4",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_04",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t145",
+      "n": "여행 배경 5",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_05",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t146",
+      "n": "여행 배경 6",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_06",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t147",
+      "n": "여행 배경 7",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_07",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t148",
+      "n": "여행 배경 8",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_08",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t149",
+      "n": "여행 배경 9",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_09",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t150",
+      "n": "여행 배경 10",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_10",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t151",
+      "n": "여행 배경 11",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_11",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t152",
+      "n": "여행 배경 12",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_12",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t153",
+      "n": "여행 배경 13",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_13",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t154",
+      "n": "여행 배경 14",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_14",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t155",
+      "n": "여행 배경 15",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_15",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t156",
+      "n": "여행 배경 16",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_16",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t157",
+      "n": "여행 배경 17",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_17",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t158",
+      "n": "여행 배경 18",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_18",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t159",
+      "n": "여행 배경 19",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_19",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t160",
+      "n": "여행 배경 20",
+      "occ": [
+        "travel"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_travel_20",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t161",
+      "n": "모임 배경 1",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_01",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t162",
+      "n": "모임 배경 2",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_02",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t163",
+      "n": "모임 배경 3",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_03",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t164",
+      "n": "모임 배경 4",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_04",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t165",
+      "n": "모임 배경 5",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_05",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t166",
+      "n": "모임 배경 6",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_06",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t167",
+      "n": "모임 배경 7",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_07",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t168",
+      "n": "모임 배경 8",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_08",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t169",
+      "n": "모임 배경 9",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_09",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t170",
+      "n": "모임 배경 10",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_10",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t171",
+      "n": "모임 배경 11",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_11",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t172",
+      "n": "모임 배경 12",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_12",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t173",
+      "n": "모임 배경 13",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_13",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t174",
+      "n": "모임 배경 14",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_14",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t175",
+      "n": "모임 배경 15",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_15",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t176",
+      "n": "모임 배경 16",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_16",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t177",
+      "n": "모임 배경 17",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_17",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t178",
+      "n": "모임 배경 18",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_18",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t179",
+      "n": "모임 배경 19",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_19",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t180",
+      "n": "모임 배경 20",
+      "occ": [
+        "drink"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_meeting_20",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "bubble",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t181",
+      "n": "크리스마스 배경 1",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_01",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t182",
+      "n": "크리스마스 배경 2",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_02",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t183",
+      "n": "크리스마스 배경 3",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_03",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t184",
+      "n": "크리스마스 배경 4",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_04",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t185",
+      "n": "크리스마스 배경 5",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_05",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t186",
+      "n": "크리스마스 배경 6",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_06",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t187",
+      "n": "크리스마스 배경 7",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_07",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t188",
+      "n": "크리스마스 배경 8",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_08",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t189",
+      "n": "크리스마스 배경 9",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_09",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t190",
+      "n": "크리스마스 배경 10",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_10",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t191",
+      "n": "크리스마스 배경 11",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_11",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t192",
+      "n": "크리스마스 배경 12",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_12",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t193",
+      "n": "크리스마스 배경 13",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_13",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t194",
+      "n": "크리스마스 배경 14",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_14",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t195",
+      "n": "크리스마스 배경 15",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_15",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t196",
+      "n": "크리스마스 배경 16",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_16",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t197",
+      "n": "크리스마스 배경 17",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_17",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t198",
+      "n": "크리스마스 배경 18",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_18",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t199",
+      "n": "크리스마스 배경 19",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_19",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t200",
+      "n": "크리스마스 배경 20",
+      "occ": [
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_christmas_20",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "snow",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t201",
+      "n": "연말·새해 배경 1",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_01",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t202",
+      "n": "연말·새해 배경 2",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_02",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t203",
+      "n": "연말·새해 배경 3",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_03",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t204",
+      "n": "연말·새해 배경 4",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_04",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t205",
+      "n": "연말·새해 배경 5",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_05",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t206",
+      "n": "연말·새해 배경 6",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_06",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t207",
+      "n": "연말·새해 배경 7",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_07",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t208",
+      "n": "연말·새해 배경 8",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_08",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t209",
+      "n": "연말·새해 배경 9",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_09",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t210",
+      "n": "연말·새해 배경 10",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_10",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t211",
+      "n": "연말·새해 배경 11",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_11",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t212",
+      "n": "연말·새해 배경 12",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_12",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t213",
+      "n": "연말·새해 배경 13",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_13",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t214",
+      "n": "연말·새해 배경 14",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_14",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t215",
+      "n": "연말·새해 배경 15",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_15",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t216",
+      "n": "연말·새해 배경 16",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_16",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t217",
+      "n": "연말·새해 배경 17",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_17",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t218",
+      "n": "연말·새해 배경 18",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_18",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t219",
+      "n": "연말·새해 배경 19",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_19",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t220",
+      "n": "연말·새해 배경 20",
+      "occ": [
+        "newyear",
+        "xmas"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_newyear_20",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t221",
+      "n": "기념일 배경 1",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_01",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t222",
+      "n": "기념일 배경 2",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_02",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t223",
+      "n": "기념일 배경 3",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_03",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t224",
+      "n": "기념일 배경 4",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_04",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t225",
+      "n": "기념일 배경 5",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_05",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t226",
+      "n": "기념일 배경 6",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_06",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t227",
+      "n": "기념일 배경 7",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_07",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t228",
+      "n": "기념일 배경 8",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_08",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t229",
+      "n": "기념일 배경 9",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_09",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t230",
+      "n": "기념일 배경 10",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_10",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t231",
+      "n": "기념일 배경 11",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_11",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t232",
+      "n": "기념일 배경 12",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_12",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t233",
+      "n": "기념일 배경 13",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_13",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t234",
+      "n": "기념일 배경 14",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_14",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t235",
+      "n": "기념일 배경 15",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_15",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t236",
+      "n": "기념일 배경 16",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_16",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t237",
+      "n": "기념일 배경 17",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_17",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t238",
+      "n": "기념일 배경 18",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_18",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t239",
+      "n": "기념일 배경 19",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_19",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t240",
+      "n": "기념일 배경 20",
+      "occ": [
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_anniversary_20",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "heart",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t241",
+      "n": "감성 배경 1",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_01",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t242",
+      "n": "감성 배경 2",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_02",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t243",
+      "n": "감성 배경 3",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_03",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t244",
+      "n": "감성 배경 4",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_04",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t245",
+      "n": "감성 배경 5",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_05",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t246",
+      "n": "감성 배경 6",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_06",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t247",
+      "n": "감성 배경 7",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_07",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t248",
+      "n": "감성 배경 8",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_08",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t249",
+      "n": "감성 배경 9",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_09",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t250",
+      "n": "감성 배경 10",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_10",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t251",
+      "n": "감성 배경 11",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_11",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t252",
+      "n": "감성 배경 12",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_12",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t253",
+      "n": "감성 배경 13",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_13",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t254",
+      "n": "감성 배경 14",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_14",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t255",
+      "n": "감성 배경 15",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_15",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t256",
+      "n": "감성 배경 16",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_16",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t257",
+      "n": "감성 배경 17",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_17",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t258",
+      "n": "감성 배경 18",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_18",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t259",
+      "n": "감성 배경 19",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_19",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t260",
+      "n": "감성 배경 20",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_20",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t261",
+      "n": "감성 배경 21",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_21",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
+    },
+    {
+      "id": "t262",
+      "n": "감성 배경 22",
+      "occ": [
+        "birthday",
+        "home",
+        "travel",
+        "drink",
+        "formal"
+      ],
+      "style": [
+        "photo",
+        "emo"
+      ],
+      "bg": "cc0_common_22",
+      "font": 0,
+      "tc": 0,
+      "sh": "shadow",
+      "fr": "none",
+      "fx": "spark",
+      "stk": [],
+      "added": "2026-12-13"
     }
   ]
 }
