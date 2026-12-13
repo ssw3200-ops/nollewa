@@ -2123,5 +2123,44 @@ body.toolopen #p0.on>#opts{flex:1 1 0;min-height:96px;overflow-y:auto}
  body[data-step="2"].toolopen #p0.on>.stage>.poster{width:min(88%,calc(34dvh * .8))}
 }
 </style>
+
+<style id="home-hero-polish-20261213">
+/* ===== 홈 최상단 폴리시: 에디토리얼 무드 통일 ===== */
+/* 홈 화면만 예전 보라 브랜드색이 남아 제목 강조·내비가 튀던 것 → 딥그린/크림으로 통일 */
+body[data-screen=s]{--brand:#173f35;--brand2:light-dark(#ece5d3,#24382f)}
+/* 상단 바: 로고와 아이콘 정렬, 아이콘은 은은한 원형 버튼으로 */
+body[data-screen=s] .top{min-height:56px;align-items:center}
+body[data-screen=s] .top .logo{font-size:22px;letter-spacing:.1em;line-height:1}
+body[data-screen=s] .home-icon{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink)}
+body[data-screen=s] .home-icon svg{width:19px;height:19px}
+body[data-screen=s] .top .tacts{gap:8px}
+/* 히어로: 여백·타이포 위계·은은한 배경 블롭 */
+#ps .home-hero{position:relative;padding:34px 2px 26px;border-bottom:1px solid var(--line);margin-bottom:22px}
+#ps .home-hero::before{content:'';position:absolute;top:-14px;right:-30px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 35%,light-dark(rgba(122,31,43,.14),rgba(122,31,43,.30)),transparent 68%);pointer-events:none}
+#ps .home-hero::after{content:'';position:absolute;top:56px;right:64px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 40%,light-dark(rgba(23,63,53,.13),rgba(23,63,53,.34)),transparent 68%);pointer-events:none}
+#ps .home-hero>*{position:relative;z-index:1;animation:hero-in .55s ease both}
+#ps .home-hero h2{animation-delay:.06s}
+#ps .home-hero .home-sub{animation-delay:.12s}
+@keyframes hero-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#ps .home-hero .home-kicker{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--wine);font:700 10.5px/1.4 var(--sys);letter-spacing:.32em}
+#ps .home-hero .home-kicker::before{content:'';width:26px;height:1px;background:var(--wine);flex:none}
+#ps .home-hero h2{margin:0;font-size:clamp(33px,8.8vw,43px);line-height:1.24;font-weight:700;letter-spacing:-.015em}
+#ps .home-hero h2 span{color:var(--brand);box-shadow:inset 0 -.30em 0 light-dark(#e7dfc6,#2c3a2a)}
+#ps .home-hero .home-sub{margin:16px 0 0;max-width:29em;font-size:14.5px;line-height:1.7;color:var(--sub)}
+/* 추천 템플릿 섹션: 제목 행과 카드가 히어로와 자연스럽게 이어지게 */
+.home-create .home-section{align-items:baseline;margin:0 0 14px}
+.home-create .home-heading{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.home-create .home-note{font:600 11.5px var(--sys);letter-spacing:.06em;color:var(--sub)}
+.home-pop{gap:14px;padding:2px 2px 14px;scroll-padding-left:2px}
+.home-pop-card{width:146px;border-radius:12px;border:1px solid var(--line);box-shadow:0 16px 30px -22px rgba(40,32,20,.55);transition:transform .18s ease}
+.home-pop-card:active{transform:scale(.98)}
+.home-pop-card span{padding:30px 10px 11px;background:linear-gradient(to top,rgba(20,16,12,.60),rgba(20,16,12,.14) 62%,transparent);font-size:13px;font-weight:700;text-align:left;letter-spacing:.01em}
+@media(max-width:360px){
+ #ps .home-hero{padding:28px 2px 22px}
+ #ps .home-hero h2{font-size:31px}
+ .home-pop-card{width:132px}
+}
+@media(prefers-reduced-motion:reduce){#ps .home-hero>*{animation:none}.home-pop-card{transition:none}}
+</style>
 </body>
 </html>
