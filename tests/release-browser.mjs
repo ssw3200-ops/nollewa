@@ -177,6 +177,40 @@ try{
  if(errors.length)throw Error(errors.join('\n'));
  await ctx.close();
 
+ // Optional invitation details: offline preview and mocked online publishing.
+ const opt=await newPage(390,844,1),op=opt.page;
+ await op.locator('[data-occ-new="xmas"]').click();
+ await op.locator('#p0 [data-go="1"]').click();await op.locator('#p1.on').waitFor();
+ if(await op.locator('#pst2 h2,#pst2 .meta,#info > div').count())throw Error('Empty info should not render');
+ await op.locator('#pvdock [data-go="0"]').click();
+ await op.locator('#infobar').click();await op.locator('#i_addr').fill('서울 마포구 동교로 123');await op.locator('#infook').click();
+ await op.locator('#p0 [data-go="1"]').click();await op.locator('#p1.on').waitFor();
+ if(!(await op.locator('#info').innerText()).includes('서울 마포구 동교로 123')||await op.locator('#info a').count()!==1||await op.locator('#pst2 .meta').count())throw Error('Address-only invitation failed');
+ if(opt.errors.length)throw Error(opt.errors.join('\n'));await opt.ctx.close();
+ const pub=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ let payload=null;const testApi='https://ggomo-test.invalid';
+ await pub.addInitScript(()=>{localStorage.setItem('nw_onb','1');localStorage.setItem('nw_terms_v1','yes')});
+ await pub.route('**/*',async route=>{
+  const u=route.request().url();
+  if(u===base+'config.js')return route.fulfill({contentType:'text/javascript',body:'window.NOLLEWA_CFG={url:"'+testApi+'",key:"test-key"};'});
+  if(u.startsWith(testApi+'/rest/v1/')){
+   const fn=u.split('/').pop();
+   if(fn==='create_party'){payload=route.request().postDataJSON().p_data;return route.fulfill({json:{id:'optional-test',token:'mock-token'}})}
+   if(fn==='get_party')return route.fulfill({json:{id:'optional-test',data:payload||{},rsvps:[],comments:[]}});
+   return route.fulfill({json:null});
+  }
+  if(u.startsWith(testApi+'/storage/'))return route.fulfill({status:403});
+  if(u.startsWith(base))return route.continue();
+  return route.abort();
+ });
+ const pp=await pub.newPage();const pe=[];pp.on('pageerror',e=>pe.push(String(e)));
+ await pp.goto(base);await pp.locator('[data-occ-new="xmas"]').click();await pp.locator('#p0 [data-go="1"]').click();await pp.locator('#pvgo').click();await pp.locator('#p3.on').waitFor({timeout:20000});
+ if(!payload||['title','date','time','place','addr','host','msg'].some(k=>payload[k]))throw Error('Empty information publish failed');
+ await pp.goto(base+'?i=optional-test');await pp.locator('#p1.on').waitFor();
+ if(await pp.locator('#pst2 h2,#pst2 .meta,#info > div').count()||await pp.locator('#report-party').count()!==1)throw Error('Empty guest invitation or reporting broken');
+ if(pe.length)throw Error(pe.join('\n'));await pub.close();
+ console.log('Optional info: blank preview, address-only map, empty publish and guest rendering passed (mock API).');
+
  // Simulate the real guest RPC without writing any public database records.
  const gctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
  const api='https://ggomo-test.invalid';
