@@ -271,7 +271,6 @@ textarea{min-height:76px;resize:vertical}
   <div class="recrow"><button type="button" class="rec undo" data-undo aria-label="되돌리기" disabled>↩ 되돌리기</button><button type="button" class="rec" id="recbtn"></button><button type="button" class="rec undo" data-redo aria-label="다시 실행" disabled>↪ 다시</button></div>
   <nav class="tools" id="tools" aria-label="꾸미기 도구"></nav>
   <div class="opts" id="opts" hidden></div>
-  <div class="dock"><button class="cta" data-go="1" type="button">미리보기 · 공유하기</button></div>
 </section>
 
 <style>
@@ -1304,7 +1303,7 @@ function renderTop(){const i=cur,el=$('#top'),logo=brandLogo();
  if(GUEST){el.innerHTML=logo;return}
  const editorLogo=brandLogo(true);
  const acct=!ONLINE?'':AUTH.user?`<button type="button" class="tlink" data-acct="1">${esc(uname())}님</button>`:`<button type="button" class="tlink klog" data-login="1">카카오 로그인</button>`;
- el.innerHTML=i==='s'?editorLogo+`<span class="tacts"><button type="button" class="home-icon" data-home-alert aria-label="알림">${homeIcon('bell')}</button><button type="button" class="home-icon" data-home-page="my" aria-label="마이페이지">${homeIcon('user')}</button></span>` :i===0?editorLogo+`<span class="tacts"><button type="button" class="tlink tsave${isSaved()&&S.did?' done':''}" data-save="1" aria-label="보관함에 저장${saveTimeStr()?' · 자동저장 '+saveTimeStr():''}">${isSaved()&&S.did?'저장됨':'저장'}${saveTimeStr()?' · '+saveTimeStr():''}</button><button type="button" class="tlink" data-nav="s">처음 화면</button></span>`
+ el.innerHTML=i==='s'?editorLogo+`<span class="tacts"><button type="button" class="home-icon" data-home-alert aria-label="알림">${homeIcon('bell')}</button><button type="button" class="home-icon" data-home-page="my" aria-label="마이페이지">${homeIcon('user')}</button></span>` :i===0?editorLogo+`<span class="tacts"><button type="button" class="tlink tsave${isSaved()&&S.did?' done':''}" data-save="1" aria-label="보관함에 저장${saveTimeStr()?' · 자동저장 '+saveTimeStr():''}">${isSaved()&&S.did?'저장됨':'저장'}${saveTimeStr()?' · '+saveTimeStr():''}</button><button type="button" class="topcta" data-go="1" aria-label="미리보기 · 공유하기">미리보기 · 공유하기</button></span>`
   :i===1?back(0,'다시 꾸미기')+`<span class="ttl">${S.pid?'내 초대장':'받는 사람 화면 미리보기'}</span>`
   :i===3?back(1,'초대장')+`<span class="ttl">공유하기</span>`
   :i===2?(S.pid?back(3,'공유하기'):back(1,'초대장'))+`<span class="ttl">스토리 이미지</span>`:logo}
@@ -1966,6 +1965,34 @@ body{background:var(--bg)}
 .cont{border-radius:12px}
 .mine-card{border-radius:10px}
 @media(prefers-reduced-motion:reduce){.home-create-grid button,.cta{transition:none}}
+</style>
+
+<style id="layout-big-poster-20261213">
+/* 편집 화면: 포스터 크게, 미리보기·공유 CTA는 상단 바, 하단은 도구만 */
+.top .topcta{flex:none;white-space:nowrap;min-height:44px;padding:0 15px;border:0;border-radius:999px;background:var(--brand);color:#f7f2e9;font:800 14px/1 var(--sys);letter-spacing:.01em;box-shadow:0 8px 18px -10px rgba(23,63,53,.65);cursor:pointer}
+.top .topcta:active{transform:scale(.97)}
+.top .tacts{gap:6px}
+#p0.on{height:calc(100dvh - 56px - 10px - env(safe-area-inset-bottom));min-height:0;overflow:hidden}
+body.toolopen #p0.on{height:calc(100dvh - 56px - 10px - env(safe-area-inset-bottom))}
+#p0.on>.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 0}
+body:not(.toolopen) #p0.on>.stage>.poster{width:min(100%,calc((100dvh - 190px) * .8),440px)}
+body.toolopen #p0.on>.stage{flex:0 0 auto;padding:4px 0 8px}
+body.toolopen #p0.on>.stage>.poster{width:min(94%,calc(46dvh * .8),440px)}
+#p0.on>.recrow{flex-shrink:0;margin:4px 0 0}
+#p0.on>.tools{flex-shrink:0;margin-top:6px;padding-bottom:2px}
+body.toolopen #p0.on>#opts{flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 12px 12px;box-shadow:0 -14px 34px -22px rgba(40,32,20,.5)}
+/* 템플릿 썸네일: 가로 스크롤 작은 카드 → 2열 큰 카드 */
+#opts .tpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;padding:2px 0 8px}
+#opts .tpls .tp,#opts .tpls .more{width:auto;flex:none}
+#opts .tpls .tp b{border-radius:12px}
+@media(max-height:600px){
+ body:not(.toolopen) #p0.on>.stage>.poster{width:min(96%,calc((100dvh - 178px) * .8))}
+ body.toolopen #p0.on>.stage>.poster{width:min(88%,calc(40dvh * .8))}
+}
+@media(max-width:360px){
+ .top .topcta{padding:0 11px;font-size:13px}
+ .top .tlink.tsave{font-size:12px;padding:0 2px}
+}
 </style>
 </body>
 </html>
