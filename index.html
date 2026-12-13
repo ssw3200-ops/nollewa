@@ -1569,8 +1569,7 @@ function homeProfile(){const signed=!!AUTH.user,desc=signed?'카카오 계정으
 function homeCatCount(id){return TPL.filter(t=>homeVisible(t)&&(t.occ||[]).some(o=>(HOME_GROUPS[id]||[]).includes(o))).length}
 function homeCreate(){const cats=HOME_CREATE.filter(([id])=>!TPL.length||homeCatCount(id)>0);
  const pop=(HOME_FEATURE().map(id=>TPL.findIndex(t=>t.id===id)).filter(i=>i>=0&&homeVisible(TPL[i])).map(i=>[TPL[i],i]).concat(TPL.map((t,i)=>[t,i]).filter(([t])=>homeVisible(t)))).filter((x,idx,a)=>a.findIndex(y=>y[1]===x[1])===idx).slice(0,10);
- const thumb=id=>{const t=TPL.find(x=>homeVisible(x)&&(x.occ||[]).some(o=>(HOME_GROUPS[id]||[]).includes(o)));return t?URL_[tplBg(t)]:''};
- return `<section class="home-create" aria-labelledby="home-create-title">${pop.length?`<div class="home-section"><h2 class="home-heading" id="home-create-title">추천 템플릿</h2><span class="home-note">먼저 이 중에서</span></div><div class="home-pop">${pop.map(([t,i])=>`<button type="button" class="home-pop-card" data-home-tpl="${i}" aria-label="${esc(t.n)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,rgba(20,16,12,.55),transparent 55%),url('${URL_[tplBg(t)]}')"><span>${esc(t.n)}</span></button>`).join('')}</div>`:''}<h2 class="home-heading" style="margin:26px 0 6px">모임 종류로 찾기</h2><p class="mini" style="margin:0 0 12px">종류를 고르면 추천부터 보여드려요.</p><div class="home-create-grid">${cats.map(([id,n,k])=>`<button type="button" data-occ-new="${id}"><span class="cat-thumb" style="background-image:url('${thumb(id)}')" aria-hidden="true"></span><span class="cat-name">${n}</span></button>`).join('')}</div><button type="button" class="home-blank" data-blank><span aria-hidden="true">＋</span> 빈 초대장 · 내 사진으로 시작하기</button>${homeFav.size?`<button type="button" class="home-favlink" data-home-favs>♥ 찜한 디자인 모아보기</button>`:''}</section>`}
+ return `<section class="home-create classic" aria-labelledby="home-create-title"><h2 class="home-heading classic-heading" id="home-create-title">새 초대장 만들기</h2><div class="home-create-grid">${cats.map(([id,n,k])=>`<button type="button" data-occ-new="${id}" aria-label="${n} 초대장 만들기">${homeIcon(k)}<span class="cat-name">${n}</span></button>`).join('')}</div><button type="button" class="home-blank" data-blank><span aria-hidden="true">＋</span> 빈 초대장으로 시작하기</button>${homeFav.size?`<button type="button" class="home-favlink" data-home-favs>♥ 찜한 디자인 모아보기</button>`:''}${pop.length?`<div class="home-section classic-rec"><h2 class="home-heading">추천 템플릿</h2><span class="home-note">먼저 이 중에서</span></div><div class="home-pop">${pop.map(([t,i])=>`<button type="button" class="home-pop-card" data-home-tpl="${i}" aria-label="${esc(t.n)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,rgba(20,16,12,.55),transparent 55%),url('${URL_[tplBg(t)]}')"><span>${esc(t.n)}</span></button>`).join('')}</div>`:''}</section>`}
 function homeGallery(){const priority=HOME_FEATURE(),rank=t=>{const n=priority.indexOf(t.id);return n<0?999:n};
  const list=TPL.map((t,i)=>[t,i]).filter(([t])=>homeVisible(t)&&homeMatches(t)&&(!homeOnlyFav||homeFav.has(t.id))).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]);
  const cards=list.slice(0,homeLimit).map(([t,i])=>{const label=homeCat==='birthday'&&t.id!=='t030'?t.n:HOME_LABEL[t.id]||t.n,fav=homeFav.has(t.id);return `<article class="home-card"><button type="button" class="home-preview" data-home-tpl="${i}" aria-label="${esc(label)} 템플릿으로 시작" style="background-image:linear-gradient(0deg,rgba(20,16,12,.55),transparent 50%),url('${URL_[tplBg(t)]}')"><span>${esc(label)}</span></button><button type="button" class="home-fav" data-fav="${esc(t.id)}" aria-label="${esc(label)} 찜하기" aria-pressed="${fav}">${homeIcon('heart')}</button></article>`}).join('');
@@ -1597,7 +1596,7 @@ function mineCard(d,k,remote=false,hidden=false){
 function renderStart(){
  const nm=s=>esc(String(s.title||'').trim()||'제목 없는 초대장'),drafts=getDrafts(),showCurrent=hasContent(S)&&(homeTab==='home'||homeTab==='mine');
  $('#ps').dataset.homeLayout=homeTab==='home'?(showCurrent?'resume':'spacious'):homeTab;
- $('#homehero').innerHTML=homeTab==='home'?'<div class="home-hero editorial"><p class="home-kicker">GGOMO &nbsp;·&nbsp; INVITATION</p><h2 id="ps-h">초대장은<br><span>차분하게, 선명하게.</span></h2><p class="home-sub">추천 템플릿에서 고르고, 제목과 날짜만 넣으면 완성돼요.</p></div>':homeTab==='mine'?'<h2 class="home-heading" id="ps-h">내 초대장</h2>':'';
+ $('#homehero').innerHTML=homeTab==='home'?'<div class="home-hero classic"><div class="home-hero-copy"><p class="home-kicker">초대장은 힙하게, 모임은 완벽하게</p><h2 id="ps-h">어떤 모임의<br><span>초대장</span>을 만들까요? <span class="home-eyes" aria-hidden="true">👀</span></h2></div><div class="home-envelope" aria-hidden="true"><i>♥</i><b></b><em>✦</em></div></div>':homeTab==='mine'?'<h2 class="home-heading" id="ps-h">내 초대장</h2>':'';
  $('#stcont').innerHTML=showCurrent?`<div class="cont"><div class="cont-pv"><div class="poster" id="pst0"></div></div><div class="cont-tx"><p class="t-cap">작성 중인 초대장${isSaved()?' · 저장됨':' · 저장 안 됨'}</p><p class="cont-t">${nm(S)}</p><button class="cta" type="button" id="resume">이어서 꾸미기</button></div></div>`:'';
  if(showCurrent){poster($('#pst0'),0);$('#resume').onclick=()=>{step=2;tool=null;renderTools();show(0)}}
  $('#stmine').innerHTML=homeTab==='mine'&&!MINE.length&&!drafts.length&&!showCurrent?`<div class="library-empty mine-empty"><span aria-hidden="true">${homeIcon('mail')}</span><strong>아직 만든 초대장이 없어요</strong><p>첫 모임을 위한 초대장을 만들어 보세요.</p><button type="button" class="cta" data-home-page="home">새 초대장 만들기</button></div>`:'';
@@ -1625,7 +1624,7 @@ $('#stlist').addEventListener('click',e=>{if(e.target.closest('summary'))return;
  if(home){if(home.hasAttribute('data-home-cat')){homeCat=home.dataset.homeCat;homeLimit=24;renderStart()}else if(home.hasAttribute('data-home-tpl'))startHomeTemplate(+home.dataset.homeTpl);else if(home.hasAttribute('data-fav')){const id=home.dataset.fav;homeFav.has(id)?homeFav.delete(id):homeFav.add(id);ls('nw_home_fav',JSON.stringify([...homeFav]));renderStart();const next=[...document.querySelectorAll('[data-fav]')].find(x=>x.dataset.fav===id);if(next)next.focus({preventScroll:true})}else if(home.hasAttribute('data-home-page'))homePage(home.dataset.homePage);else if(home.hasAttribute('data-blank'))startHomeTemplate(-1);else if(home.hasAttribute('data-favs-only')){homeOnlyFav=!homeOnlyFav;homeLimit=24;renderStart()}else if(home.hasAttribute('data-home-more')){homeLimit+=24;renderStart()}else if(home.hasAttribute('data-home-favs')){homePage('templates');homeOnlyFav=true;homeLimit=24;renderStart()}else if(home.hasAttribute('data-home-account'))AUTH.user?openAcct():openLogin('');else if(home.hasAttribute('data-home-block'))confirmClearBlocks();return}
 if(e.target.closest('[data-login]'))return openLogin('');const mb=e.target.closest('[data-mine]');if(mb)return openMine(+mb.dataset.mine);const b=e.target.closest('button');if(!b)return;if(swMoved){swMoved=false;e.preventDefault();return}if(b.dataset.dupDraft!==undefined)return dupDraft(+b.dataset.dupDraft);if(b.dataset.del!==undefined)return delDraft(+b.dataset.del);
  const sw=b.closest('.swipe');if(sw&&sw.classList.contains('open')){sw.classList.remove('open');b.style.transform='';return}
- if(b.dataset.draft!==undefined)return resumeDraft(+b.dataset.draft);if(b.dataset.occNew!==undefined){if(b.dataset.occNew){homeCat=b.dataset.occNew;homePage('templates')}else startNew('')}});
+ if(b.dataset.draft!==undefined)return resumeDraft(+b.dataset.draft);if(b.dataset.occNew!==undefined){startNew(b.dataset.occNew)}});
 $('#homeNav').addEventListener('click',e=>{const b=e.target.closest('[data-home-page]');if(b)homePage(b.dataset.homePage)});
 /* 첫 방문 온보딩: 기존 완료 키 유지, 초대받은 손님은 기존 boot 분기에서 제외 */
 /* COMO first-visit motion demo. No network or user data required. */
@@ -2183,6 +2182,54 @@ body[data-screen="0"] .opth{top:107px}
  .top .home-icon{width:36px}
  .top-sub .back{font-size:14px}
  .top-sub .ttl{font-size:14.5px}
+}
+</style>
+
+<style id="home-classic-main-20261213">
+/* ===== 홈 메인 예전 버전 복원: 어떤 모임의 초대장 + 파스텔 카테고리 + 보라 버튼 ===== */
+body[data-screen=s]{--brand:#6d45c8;--brand2:light-dark(#eee5ff,#34265e)}
+#ps .home-hero.classic{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:112px;padding:18px 2px 20px;margin:0}
+#ps .home-hero.classic .home-hero-copy{min-width:0;flex:1}
+#ps .home-hero.classic .home-kicker{margin:0 0 8px;color:var(--sub);font:600 13px/1.35 var(--sys);letter-spacing:-.02em}
+#ps .home-hero.classic h2{margin:0;font-family:var(--sys);font-size:clamp(27px,7.4vw,34px);line-height:1.28;font-weight:850;letter-spacing:-.045em;color:var(--ink);word-break:keep-all}
+#ps .home-hero.classic h2 span:not(.home-eyes){color:inherit;background:linear-gradient(transparent 68%,light-dark(#e4d4ff,#5b4396) 68%,light-dark(#e4d4ff,#5b4396) 94%,transparent 94%)}
+#ps .home-hero.classic .home-eyes{font-size:.82em;letter-spacing:0}
+#ps .home-hero.classic .home-envelope{width:86px;height:82px;flex:none;position:relative;isolation:isolate;margin-right:2px;transform:rotate(-7deg)}
+#ps .home-hero.classic .home-envelope i{position:absolute;left:13px;right:13px;top:2px;height:58px;display:grid;place-items:center;background:#fff;border-radius:9px;color:#f19ab9;font:normal 31px/1 system-ui;box-shadow:0 2px 8px rgba(128,96,195,.28);z-index:1}
+#ps .home-hero.classic .home-envelope b{position:absolute;inset:29px 0 0;background:linear-gradient(125deg,#c3b2fb,#9d7ee9);border-radius:9px;box-shadow:0 8px 15px rgba(128,96,195,.24);clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);z-index:2}
+#ps .home-hero.classic .home-envelope em{position:absolute;right:-3px;top:0;color:#eab34b;font:normal 20px system-ui;z-index:3}
+.home-create.classic .classic-heading{margin:4px 0 14px;font-family:var(--sys);font-size:22px;font-weight:850;letter-spacing:-.04em}
+.home-create.classic .home-create-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-create.classic .home-create-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;min-height:116px;padding:16px 4px;border:1px solid rgba(0,0,0,.035);border-radius:22px;box-shadow:0 4px 12px rgba(84,44,134,.06);font:800 17px/1.2 var(--sys);overflow:hidden;cursor:pointer;touch-action:manipulation}
+.home-create.classic .home-create-grid button svg{width:38px;height:38px;stroke-width:1.55}
+.home-create.classic .home-create-grid button[data-occ-new=birthday]{background:#ffe6ed;color:#a32b50}
+.home-create.classic .home-create-grid button[data-occ-new=home]{background:#fff0d6;color:#87511e}
+.home-create.classic .home-create-grid button[data-occ-new=travel]{background:#e3efff;color:#325d92}
+.home-create.classic .home-create-grid button[data-occ-new=drink]{background:#ece5ff;color:#5039a1}
+.home-create.classic .home-create-grid button[data-occ-new=xmas]{background:#e1f5e9;color:#28674b}
+.home-create.classic .home-create-grid button[data-occ-new=formal]{background:#ffe9df;color:#99472e}
+.home-create.classic .home-create-grid .cat-name{display:block;padding:0}
+.home-create.classic .home-blank{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:16px;border:0;border-radius:17px;background:linear-gradient(105deg,#995fda,#5b3acb);color:#fff;box-shadow:0 7px 17px rgba(109,69,200,.28);font:800 17px/1.2 var(--sys)}
+.home-create.classic .home-blank span{font-size:25px;font-weight:400;line-height:1}
+.home-create.classic .classic-rec{margin:30px 0 12px}
+.home-create.classic .classic-rec .home-heading{margin:0;font-family:var(--sys);font-size:20px;font-weight:850}
+@media(max-width:390px){
+ #ps .home-hero.classic{min-height:104px;padding:15px 1px 17px}
+ #ps .home-hero.classic h2{font-size:27px}
+ #ps .home-hero.classic .home-envelope{width:76px;height:74px}
+ .home-create.classic .home-create-grid{gap:10px}
+ .home-create.classic .home-create-grid button{min-height:106px;border-radius:20px;font-size:16px}
+ .home-create.classic .home-create-grid button svg{width:34px;height:34px}
+}
+@media(max-width:360px){
+ #ps .home-hero.classic .home-kicker{font-size:12px}
+ #ps .home-hero.classic h2{font-size:25px}
+ #ps .home-hero.classic .home-envelope{width:68px;height:68px}
+ #ps .home-hero.classic .home-envelope i{left:10px;right:10px;height:50px;font-size:27px}
+ #ps .home-hero.classic .home-envelope b{inset:25px 0 0}
+ .home-create.classic .home-create-grid{gap:8px}
+ .home-create.classic .home-create-grid button{min-height:98px;gap:9px;font-size:15px}
+ .home-create.classic .home-blank{min-height:56px;font-size:16px}
 }
 </style>
 </body>
