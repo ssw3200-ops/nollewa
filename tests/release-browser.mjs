@@ -78,7 +78,9 @@ try{
  if(await hp.locator('#top .logo [data-logo-home]').count()!==1)throw Error('Template library must preserve the shared home logo');
  const cats=await hp.locator('.library-cats [data-home-cat]').allTextContents();
  if(JSON.stringify(cats)!==JSON.stringify(['생일','파티','여행','모임','연말','기념일']))throw Error('Home and template category labels differ');
- for(const id of ['birthday','home','travel','drink','formal']){await hp.locator('[data-home-cat="'+id+'"]').click();if(await hp.locator('.home-preview').count()||!await hp.locator('.library-empty').count())throw Error('Empty category should not show unrelated templates '+id)}
+ const homeCatalog=JSON.parse(readFileSync('templates.json','utf8'));
+ const groups={birthday:['birthday'],home:['home'],travel:['travel'],drink:['drink','outdoor','cinema'],xmas:['xmas','newyear'],formal:['formal']};
+ for(const [id,group] of Object.entries(groups)){await hp.locator('[data-home-cat="'+id+'"]').click();const expected=homeCatalog.templates.filter(t=>t.occ.some(o=>group.includes(o))),actual=await hp.locator('.home-preview').evaluateAll(els=>els.map(e=>+e.dataset.homeTpl));if(actual.length!==Math.min(expected.length,24)||actual.some(i=>!homeCatalog.templates[i]?.occ.some(o=>group.includes(o)))||Boolean(await hp.locator('.library-empty').count())!==!expected.length)throw Error('Wrong category results '+id)}
  await hp.locator('[data-home-cat="xmas"]').click();if(!await hp.locator('.home-preview').count())throw Error('Year-end templates missing');
  await hp.screenshot({path:'release-artifacts/template-library.png',animations:'disabled'});
  await hp.locator('[data-home-cat="all"]').click();
@@ -102,16 +104,16 @@ try{
  // Real Christmas catalog: only today's photo and video backgrounds, no inset media.
  const christmas=await newPage(390,844,1),cp=christmas.page;
  const catalog=JSON.parse(readFileSync('templates.json','utf8'));
- const xmas=catalog.templates.filter(t=>t.occ.includes('xmas'));
- if(catalog.photos.length!==38||catalog.templates.length!==38||xmas.length!==38||xmas.some(t=>!/^xmas_full_\d{2}$/.test(t.bg)||t.color))throw Error('Old Christmas templates still selectable');
+ const xmasAll=catalog.templates.filter(t=>t.occ.includes('xmas')),xmas=xmasAll.filter(t=>/^xmas_full_\d{2}$/.test(t.bg));
+ if(xmas.length!==38||xmas.some(t=>t.color)||xmasAll.some(t=>!/^xmas_full_\d{2}$|^cc0_(?:xmas|newyear)_\d{2}$/.test(t.bg)||t.color))throw Error('Christmas catalog contains invalid background');
  if(catalog.photos.filter(p=>p.legacy).length!==38||new Set(xmas.map(t=>t.bg)).size!==38)throw Error('Christmas photo replacement mapping invalid');
- const clips=catalog.videos.filter(t=>t.occ.includes('xmas'));
- if(clips.length!==7||clips.some(t=>!/^video\/xmas_full_live_\d{2}\.mp4$/.test(t.file)))throw Error('Old Christmas live backgrounds still selectable');
+ const clipsAll=catalog.videos.filter(t=>t.occ.includes('xmas')),clips=clipsAll.filter(t=>/^video\/xmas_full_live_\d{2}\.mp4$/.test(t.file));
+ if(clips.length!==7||clipsAll.some(t=>!/^video\/(?:xmas_full_live|cc0_(?:xmas|newyear)_live)_\d{2}\.mp4$/.test(t.file)))throw Error('Christmas live background catalog invalid');
  await cp.locator('[data-occ-new="xmas"]').click();
  await cp.locator('#tools [data-t="bg"]').click();
- if(!(await cp.locator('#tcount').textContent()).includes('38개'))throw Error('Christmas editor photo count mismatch');
- if(await cp.locator('[data-video-bg]').count()!==7)throw Error('Christmas editor video count mismatch');
- const assets=await cp.evaluate(async paths=>Promise.all(paths.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth===800&&im.naturalHeight===1000);im.onerror=()=>resolve(false);im.src=src}))),xmas.map(t=>'ph/'+t.bg+'.jpg'));
+ if(!(await cp.locator('#tcount').textContent()).includes(xmasAll.length+'개'))throw Error('Christmas editor photo count mismatch');
+ if(await cp.locator('[data-video-bg]').count()!==clipsAll.length)throw Error('Christmas editor video count mismatch');
+ const assets=await cp.evaluate(async paths=>Promise.all(paths.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth===800&&im.naturalHeight===1000);im.onerror=()=>resolve(false);im.src=src}))),xmasAll.map(t=>'ph/'+t.bg+'.jpg'));
  if(assets.some(x=>!x))throw Error('Christmas full bleed photo file missing or incorrect dimensions');
  const xmasBg=await cp.locator('#pst .bg').evaluate(el=>({size:getComputedStyle(el).backgroundSize,w:el.offsetWidth,h:el.offsetHeight,url:el.style.backgroundImage}));
  if(xmasBg.size!=='cover'||Math.abs(xmasBg.w/xmasBg.h-.8)>.01||!xmasBg.url.includes('xmas_full_'))throw Error('Christmas cover layout invalid '+JSON.stringify(xmasBg));
